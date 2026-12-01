@@ -686,35 +686,6 @@ export const ALL_FACULTY_MEMBERS: FacultyMemberData[] = [
     ]
   },
   {
-    id: 'prof-marriam-gill',
-    numericId: 13,
-    name: 'Marriam Gill',
-    designation: 'Lecturer',
-    department: 'Department of Computer Science',
-    highestDegree: 'MSCS (Computer Science) • Ph.D. Scholar (Islamia University Bahawalpur)',
-    experienceYears: '3 Years (IUB, UE & CTI)',
-    specialization: 'Web Technologies (HTML/CSS), Project Management, Complex Problem Solving & E-Commerce',
-    intro: 'Lecturer in Computer Science Department at UCP Bahawalpur. Holds an MSCS in Computer Science and is pursuing Ph.D. at The Islamia University of Bahawalpur. Academic experience across IUB, University of Education, and CTI.',
-    photoUrl: 'https://ik.imagekit.io/Muffins/image%20(31).png',
-    fallbackPhotoUrl: '/assets/faculty/prof-marriam-gill.jpg',
-    objectPosition: 'object-top',
-    qualifications: [
-      'MSCS — Computer Science',
-      'Ph.D. Scholar (in progress) — The Islamia University of Bahawalpur (IUB)'
-    ],
-    experienceDetails: [
-      '1 Year Experience in Islamia University Bahawalpur (IUB)',
-      '1 Year Experience in University of Education (UE)',
-      'Experience as a College Teacher Intern (CTI)'
-    ],
-    coreTechnicalSkills: [
-      'Familiar with HTML / CSS',
-      'Project Management',
-      'Complex Problem Solver',
-      'E-Commerce'
-    ]
-  },
-  {
     id: 'prof-humra-owj',
     numericId: 14,
     name: 'Humra Owj',
