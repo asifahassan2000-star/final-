@@ -42,22 +42,22 @@ const PROGRAMME_IMAGE_MAP: Record<string, string> = {
   'bs-business-analytics': 'https://ik.imagekit.io/Muffins/analytics-hero-1600x900.jpg',
   'bba': 'https://ik.imagekit.io/Muffins/Business-Adm.png?updatedAt=1793273174499',
   'bs-accounting-finance': 'https://ik.imagekit.io/Muffins/AdobeStock_589427987.jpeg',
-  'bs-computer-science': '/images/V0QdQKgG_images-1.jpg',
-  'bs-psychology': '/images/zWQVBLTD_shutterstock-158110544-scaled.jpg',
-  'bs-english': '/images/cKvTywH6_360-F-409187796-W9bg-IQAKZYs-Wkc9g-Xt-Pbs5h-YAWXd6z1-T.jpg',
+  'bs-computer-science': 'https://ik.imagekit.io/Muffins/Texas-Southmost-College-computer-science-2-scaled.jpg',
+  'bs-psychology': 'https://ik.imagekit.io/Muffins/images%20(6).jpg',
+  'bs-english': 'https://ik.imagekit.io/Muffins/images%20(7).jpg',
   'bs-physics': 'https://ik.imagekit.io/Muffins/Quantum-Entanglement-Particle-Pair-Concept.webp',
-  'bs-biochemistry': '/images/VW7jZHDF_pipette-over-test-tube-dropping-sample-chemical-into-sample-plant-scaled-jpg.webp',
-  'bs-biotechnology': '/images/wFZF6w95_Biotechnology-1000x600px.jpg',
-  'bs-chemistry': '/images/h1fDTVTm_p0f776fj.png',
+  'bs-biochemistry': 'https://ik.imagekit.io/Muffins/images%20(9).jpg',
+  'bs-biotechnology': 'https://ik.imagekit.io/Muffins/Biotechnology-1000x600px.jpg',
+  'bs-chemistry': 'https://ik.imagekit.io/Muffins/chemical-technology-1920x1080.webp',
   'bs-mathematics': 'https://ik.imagekit.io/Muffins/360_F_1146454775_ZN9j3EP1tLvVuiwzYWn4k5tSr16cvS3x.jpg',
-  'bs-zoology': '/images/hFKgG2vw_Zoology.png',
+  'bs-zoology': 'https://ik.imagekit.io/Muffins/OIP%20(3).webp',
   'adp-psychology': 'https://ik.imagekit.io/Muffins/Understanding_counselling_psychology________________________________________________________________________________________.webp?updatedAt=1793272235206',
   'adp-english': 'https://ik.imagekit.io/Muffins/images.jpg?updatedAt=1793272251425',
   'adp-business-analytics': 'https://ik.imagekit.io/Muffins/images%20(1).jpg?updatedAt=1793272249785',
   'adp-business-administration': 'https://ik.imagekit.io/Muffins/business-administration-certificate-scaled.jpg?updatedAt=1793272260977',
   'adp-biotechnology': 'https://ik.imagekit.io/Muffins/images%20(2).jpg?updatedAt=1793273171854',
   'adp-accounting-finance': 'https://ik.imagekit.io/Muffins/accounting.webp?updatedAt=1793273171995',
-  'adp-computer-science': 'https://ik.imagekit.io/Muffins/OnlineLearning_SouthAsia_Learning_Indoor_GettyImages-1071652068.jpg?updatedAt=1793273172106',
+  'adp-computer-science': 'https://ik.imagekit.io/Muffins/images%20(8).jpg',
   'ads-zoology-botany-chemistry': 'https://ik.imagekit.io/Muffins/endofbotany.jpg?updatedAt=1793273172064',
   'ads-math-physics': 'https://ik.imagekit.io/Muffins/pngtree-mathematical-representation-of-quantum-physics-image_21182772.webp?updatedAt=1793273172056',
   'adp-software-engineering': 'https://ik.imagekit.io/Muffins/Aug-21-software-engineering-program-opt.jpg?updatedAt=1793273171951',
@@ -82,14 +82,23 @@ const getProgrammeImageCustomClass = (progId: string): string => {
       return 'scale-[1.10] group-hover:scale-[1.16] object-center origin-center';
     case 'adp-biotechnology':
       return 'scale-[1.09] group-hover:scale-[1.15] object-center origin-center';
-    case 'adp-computer-science':
-      return 'scale-[1.08] group-hover:scale-[1.14] object-center origin-center';
     case 'adp-business-administration':
       return 'scale-105 group-hover:scale-110 object-[center_35%] origin-center';
     default:
       return 'group-hover:scale-105 object-center';
   }
 };
+
+const INSTANT_BS_PROGRAMME_IDS = new Set([
+  'bs-computer-science',
+  'bs-psychology',
+  'bs-english',
+  'bs-biochemistry',
+  'bs-biotechnology',
+  'bs-chemistry',
+  'bs-zoology',
+  'adp-computer-science',
+]);
 
 const resolveProgrammeImageSrc = (prog: BahawalpurProgramme | { id: string; image?: any }): string => {
   let url = '/hero-featured-campus.jpg';
@@ -357,9 +366,18 @@ Campus Phone: 062-2202030 / 062-2202050
         <section className="relative bg-[#0A1931] text-white overflow-hidden border-0">
           {/* Full-width continuous background image with Ken-Burns animation, anchored right for clear visibility */}
           <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
-            <img loading="lazy" decoding="async" src={resolveProgrammeImageSrc(prog)}
+            <img
+              loading={INSTANT_BS_PROGRAMME_IDS.has(prog.id) ? 'eager' : 'lazy'}
+              decoding={INSTANT_BS_PROGRAMME_IDS.has(prog.id) ? 'sync' : 'async'}
+              fetchPriority={INSTANT_BS_PROGRAMME_IDS.has(prog.id) ? 'high' : undefined}
+              src={resolveProgrammeImageSrc(prog)}
               alt={prog.name}
               referrerPolicy="no-referrer"
+              style={
+                INSTANT_BS_PROGRAMME_IDS.has(prog.id)
+                  ? { width: '100%', height: '100%', minHeight: '100%', objectFit: 'cover' }
+                  : undefined
+              }
               onError={(e) => handleProgrammeImgError(e, prog.id)}
               className={`w-full h-full object-cover object-center md:object-right animate-hero-kenburns brightness-[1.1] contrast-[1.05] ${
                 prog.id === 'adp-business-administration' ? 'object-[center_35%]' : ''
@@ -872,9 +890,15 @@ Campus Phone: 062-2202030 / 062-2202050
                     <img
                       src={resolveProgrammeImageSrc(prog)}
                       alt={prog.name}
-                      loading="lazy"
-                      decoding="async"
+                      loading={INSTANT_BS_PROGRAMME_IDS.has(prog.id) ? 'eager' : 'lazy'}
+                      decoding={INSTANT_BS_PROGRAMME_IDS.has(prog.id) ? 'sync' : 'async'}
+                      fetchPriority={INSTANT_BS_PROGRAMME_IDS.has(prog.id) ? 'high' : undefined}
                       referrerPolicy="no-referrer"
+                      style={
+                        INSTANT_BS_PROGRAMME_IDS.has(prog.id)
+                          ? { width: '100%', height: '100%', minHeight: '100%', objectFit: 'cover' }
+                          : undefined
+                      }
                       onError={(e) => handleProgrammeImgError(e, prog.id)}
                       className={`block w-full h-full object-cover transition-transform duration-500 ease-out m-0 p-0 align-bottom select-none ${getProgrammeImageCustomClass(
                         prog.id
@@ -956,9 +980,15 @@ Campus Phone: 062-2202030 / 062-2202050
                     <img
                       src={resolveProgrammeImageSrc(prog)}
                       alt={prog.name}
-                      loading="lazy"
-                      decoding="async"
+                      loading={INSTANT_BS_PROGRAMME_IDS.has(prog.id) ? 'eager' : 'lazy'}
+                      decoding={INSTANT_BS_PROGRAMME_IDS.has(prog.id) ? 'sync' : 'async'}
+                      fetchPriority={INSTANT_BS_PROGRAMME_IDS.has(prog.id) ? 'high' : undefined}
                       referrerPolicy="no-referrer"
+                      style={
+                        INSTANT_BS_PROGRAMME_IDS.has(prog.id)
+                          ? { width: '100%', height: '100%', minHeight: '100%', objectFit: 'cover' }
+                          : undefined
+                      }
                       onError={(e) => handleProgrammeImgError(e, prog.id)}
                       className={`block w-full h-full object-cover transition-transform duration-500 ease-out m-0 p-0 align-bottom select-none ${getProgrammeImageCustomClass(
                         prog.id
