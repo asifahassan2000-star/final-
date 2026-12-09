@@ -61,9 +61,11 @@ export function useSeoMetadata(pageId: string, overrides?: Partial<PageSeoConfig
       setMetaTag('keywords', config.keywords);
     }
 
-    // 3. Robots directive (e.g. noindex for secret route)
+    // 3. Robots directives (keep googlebot/bingbot aligned with page robots rule, e.g. noindex for 404/developer)
     const robotsContent = config.robots || 'index, follow';
     setMetaTag('robots', robotsContent);
+    setMetaTag('googlebot', robotsContent);
+    setMetaTag('bingbot', robotsContent);
 
     // 4. Canonical URL resolution (Strictly enforces canonical production domain)
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
@@ -110,11 +112,11 @@ export function useSeoMetadata(pageId: string, overrides?: Partial<PageSeoConfig
       setMetaTag('twitter:image:alt', config.ogImageAlt);
     }
 
-    // 7. Route-specific Schema.org JSON-LD Script
+    // 7. Route-specific Schema.org JSON-LD Script (skip on 'home' to avoid duplicating index.html's static @graph)
     const SCRIPT_ID = 'ucp-route-dynamic-schema';
     let scriptElement = document.getElementById(SCRIPT_ID) as HTMLScriptElement | null;
 
-    if (config.schema) {
+    if (config.schema && pageId !== 'home') {
       if (!scriptElement) {
         scriptElement = document.createElement('script');
         scriptElement.id = SCRIPT_ID;

@@ -662,7 +662,7 @@ export const ScholarshipsPage: React.FC<ScholarshipsPageProps> = ({
       {/* =========================================================================
           4. RECTANGULAR EXCEL STYLE TABLES (NO RED BORDERS, NO RED BOXES)
           ========================================================================= */}
-      <main className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-9">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-9">
 
         {/* -----------------------------------------------------------------------
             SECTION 1: MERIT SCHOLARSHIPS — BS DEGREE PROGRAMS
@@ -1447,7 +1447,7 @@ export const ScholarshipsPage: React.FC<ScholarshipsPageProps> = ({
           </div>
         </div>
 
-      </main>
+      </div>
 
     </div>
   );

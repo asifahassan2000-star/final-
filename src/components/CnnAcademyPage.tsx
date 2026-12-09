@@ -156,7 +156,7 @@ export const CnnAcademyPage: React.FC<CnnAcademyPageProps> = ({
       </header>
 
       {/* 3. Main Content Container (Classic WordPress Academic Layout) */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         
         {/* ====================================================================
             TAB 1: OFFICIAL OVERVIEW
@@ -647,7 +647,7 @@ export const CnnAcademyPage: React.FC<CnnAcademyPageProps> = ({
           </div>
         </section>
 
-      </main>
+      </div>
     </div>
   );
 };

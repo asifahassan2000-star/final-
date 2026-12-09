@@ -310,7 +310,7 @@ export const AsifaSecretPage: React.FC<AsifaSecretPageProps> = ({ onBackToHome }
       </header>
 
       {/* Center: Minimal Elite Terminal Layout */}
-      <main className="relative z-10 w-full max-w-xl my-auto flex flex-col items-center text-center py-6">
+      <div className="relative z-10 w-full max-w-xl my-auto flex flex-col items-center text-center py-6">
         
         {/* Minimal Elite HUD Console - Completely Borderless, Pure Terminal Presentation */}
         <div className="w-full bg-black/75 backdrop-blur-md p-6 sm:p-8 flex flex-col items-center text-center select-none border-0 shadow-none">
@@ -421,7 +421,7 @@ export const AsifaSecretPage: React.FC<AsifaSecretPageProps> = ({ onBackToHome }
           </div>
 
         </div>
-      </main>
+      </div>
 
       {/* Small Minimalist Footer: 11px gray */}
       <footer className="relative z-10 w-full max-w-4xl flex items-center justify-between text-[11px] text-[#444444] font-mono border-t border-[#141414] pt-3">

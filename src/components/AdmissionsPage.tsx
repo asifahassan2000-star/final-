@@ -82,6 +82,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
       <AdmissionsExperienceSection
         onOpenApply={onOpenApply}
         onOpenFee={onOpenFee}
+        headingLevel="h1"
       />
     </div>
   );

@@ -1,152 +1,99 @@
 # University of Central Punjab (UCP) Bahawalpur Campus — Full Knowledge Dossier (llms-full.txt)
 
-> Comprehensive, unabridged context file designed for deep retrieval-augmented generation (RAG), AI search crawlers, LLMs, and academic directories. Contains full program specifications, faculty directories, leadership vision, scholarship rules, fee structures, and campus facility details for UCP Bahawalpur Campus.
+> Authoritative, unabridged reference manifest for AI search engines, retrieval-augmented generation (RAG), and LLM indexing of the University of Central Punjab (UCP) Bahawalpur Campus (`https://ucpbwp.pk/`). All facts, programme figures, and contact channels below match verified campus records.
 
 ---
 
-## 1. Institutional Identity & Verification
-- **Institution Name**: University of Central Punjab, Bahawalpur Campus
-- **Campus Status**: Constituent College of University of Central Punjab (UCP Lahore)
-- **Charter & Recognition**: Chartered by Government of Punjab, recognized by Higher Education Commission (HEC) of Pakistan, accredited by National Computing Education Accreditation Council (NCEAC).
-- **Network**: Punjab Group of Colleges (PGC) — Pakistan's largest educational network established in 1985.
-- **Physical Campus**: Constituent College, UCP Campus, Airport Road, Bahawalpur, Punjab, Pakistan.
-- **Coordinates**: Latitude 29.3544° N, Longitude 71.6918° E
-- **Postal Code**: 63100
-- **Parent University Portal**: https://ucp.edu.pk
-- **Live Campus Website**: https://ucpbwp.pk
-- **Toll-Free Phone**: 0800-00827
-- **Direct Phone Numbers**: +92 62 2202030, +92 62 2202050
-- **Email Contact**: info@ucp.edu.pk, admissions@ucp.edu.pk
+## 1. Institutional Identity & Official Status
+- **Official Campus Name**: University of Central Punjab (UCP) Bahawalpur Campus
+- **Legal / Operational Designation**: Constituent College, UCP Campus Bahawalpur
+- **Recognized Variations**: UCP Bahawalpur, UCP BWP, UCP Bahawalpur Campus, UCP BWP Campus, University of Central Punjab Bahawalpur, Constituent College UCP Campus Bahawalpur
+- **Parent University & Network**: Constituent college of the University of Central Punjab (UCP), Lahore (`https://ucp.edu.pk`) — chartered by the Government of Punjab and recognized by the Higher Education Commission (HEC) of Pakistan — operating under the Punjab Group of Colleges (PGC, established 1985).
+- **Physical Campus Address**: Constituent College, UCP Campus, Airport Road, Bahawalpur, Punjab, Pakistan (Postal Code: 63100)
+- **Map Reference**: Yazman Rd, New Islami Colony, Bahawalpur, Pakistan (Plus Code: `9M5V+7P4`; Coordinates: `29.3544° N, 71.6918° E` / `29.3581° N, 71.6943° E`)
+- **Telephone Lines**: `+92 (062) 2202030`, `+92 (062) 2202050`
+- **Official Emails**: `Principal.bahawalpur@ucp.edu.pk`, `admissions.bwp@ucp.edu.pk`
+- **Office Hours**: Monday – Friday, 8:00 AM – 4:00 PM PKT
+- **Live Campus Website**: `https://ucpbwp.pk/`
+- **Official Campus Facebook Page**: `https://www.facebook.com/profile.php?id=61583228356324`
+- **Google Maps Pin**: `https://maps.app.goo.gl/ud9Sz3ZLR7zt9aiT7`
 
 ---
 
-## 2. Executive Leadership & Vision
-
-### Chairman: Mian Amer Mahmood
-Mian Amer Mahmood is the Chairman of Punjab Group of Colleges and Founder of the University of Central Punjab. His vision revolutionized private higher education across Pakistan, introducing state-of-the-art campuses, affordable excellence, and merit-based empowerment for thousands of youths across Punjab and beyond.
-
-### Executive Director: Prof. Sohail Afzal
-Prof. Sohail Afzal serves as Executive Director of Punjab Group of Colleges and UCP. He oversees academic strategy, institutional governance, digital curriculum modernization, and campus expansion, ensuring UCP graduates excel in global corporate and research domains.
-
-### Director (PGC & UCP Bahawalpur Cluster): Prof. Hamid Iqbal
-Prof. Hamid Iqbal leads the Punjab Group of Colleges and UCP Bahawalpur Cluster, supervising higher education growth, faculty development, institutional standards, and youth welfare in the Bahawalpur division.
-
-### Principal: Prof. Dr. Aurangzaib Virk
-Prof. Dr. Aurangzaib Virk steers academic and administrative standards at UCP Bahawalpur Campus, fostering an environment of research rigor, ethical leadership, and student-centered mentorship.
-
-### Assistant Professor: Ms. Uzma Zulqarnain
-Ms. Uzma Zulqarnain is an Assistant Professor and a PhD Scholar in Education with 27 years of rich academic and administrative experience. She efficiently manages university-wide events, faculty affairs, and academic operations. Known for her exceptional organizational skills and dedication, she plays a pivotal role in ensuring smooth academic and institutional excellence.
+## 2. Executive & Campus Leadership
+- **Mian Amer Mahmood — Chairman**: Founder and Chairman of Punjab Group of Colleges and the University of Central Punjab.
+- **Prof. Sohail Afzal — Executive Director**: Executive Director of Punjab Group, overseeing academic operations and serving on the UCP Board of Governors.
+- **Prof. Hamid Iqbal — Director (PGC & UCP Bahawalpur Cluster)**: Leads Punjab Group of Colleges and UCP Bahawalpur regional operations, faculty enrichment, and student engagement.
+- **Dr. Aurangzaib Virk — Principal**: Principal of Constituent College UCP Campus Bahawalpur, guiding academic standards and campus administration.
+- **Ms. Uzma Zulqarnain — Assistant Professor**: PhD Scholar in Education with 27 years of academic and administrative experience managing university events, faculty affairs, and academic operations.
 
 ---
 
-## 3. Comprehensive Academic Degree Programs
+## 3. Complete Official Programme & Fee Schedule (25 Accredited Programmes)
 
-### Faculty of Information Technology & Computer Science (FOIT)
-1. **BS Computer Science (BSCS)**
-   - Duration: 4 Years (8 Semesters)
-   - Total Credits: 130–136 Credit Hours
-   - Core Areas: Programming Fundamentals (C++/Python/Java), Object Oriented Programming, Data Structures & Algorithms, Operating Systems, Database Systems, Computer Networks, Software Engineering, Artificial Intelligence, Theory of Automata, Web & Cloud Computing.
-   - Eligibility: Minimum 50% marks in Intermediate (FSc Pre-Engineering, Pre-Medical with Additional Math, ICS, or equivalent A-Levels / DAE).
-2. **ADP Artificial Intelligence (ADP AI)**
-   - Duration: 2 Years (4 Semesters)
-   - Total Credits: 75 Credit Hours
-   - Focus: Python for Machine Learning, Linear Algebra for AI, Neural Networks, Computer Vision, Natural Language Processing, Prompt Engineering, Applied AI Projects.
-   - Eligibility: Minimum 50% in Intermediate (ICS, FSc, or equivalent).
-3. **ADP Software Engineering (ADP SE)**
-   - Duration: 2 Years (4 Semesters)
-   - Total Credits: 68 Credit Hours
-   - Focus: Agile Software Development, Requirements Engineering, Software Design & Architecture, Mobile App Development, Software Quality Assurance.
-4. **ADP Cyber Security**
-   - Duration: 2 Years (4 Semesters)
-   - Total Credits: 68 Credit Hours
-   - Focus: Network Security Fundamentals, Ethical Hacking & Penetration Testing, Cryptography, Defensive Cyber Operations, Digital Forensics.
-5. **ADP Data Science**
-   - Duration: 2 Years (4 Semesters)
-   - Total Credits: 68 Credit Hours
-   - Focus: Data Exploration & Visualization, Statistical Computing with R & Python, SQL/NoSQL databases, Predictive Modeling, Business Intelligence.
+All 25 programmes listed below correspond to `https://ucpbwp.pk/programs` and `https://ucpbwp.pk/fee-structure`:
 
-### Faculty of Management Studies (FMS)
-1. **Bachelor of Business Administration — BBA (Honors)**
-   - Duration: 4 Years (8 Semesters), ~130 Credit Hours
-   - Specializations: Marketing, Finance, Human Resource Management, Entrepreneurship.
-   - Core Modules: Financial Accounting, Managerial Economics, Marketing Management, Corporate Finance, Business Law, Organizational Behavior, Strategic Management.
-2. **BS Business Analytics**
-   - Duration: 4 Years (8 Semesters)
-   - Modules: Business Statistics, Predictive Analytics, Financial Analytics, Supply Chain Optimization, Tableau & PowerBI, Machine Learning for Business.
-3. **BS Accounting & Finance**
-   - Duration: 4 Years (8 Semesters)
-   - Professional Alignment: ACCA exemptions, ICAP, CIMA pathways.
-   - Modules: Taxation Law, Auditing & Assurance, Corporate Reporting, Financial Modeling, Investment Analysis.
+### A. Undergraduate BS & BBA Programmes (12 Programmes — 4 Years / 8 Semesters)
+1. **BS Business Analytics** — 133 Credit Hours | Tuition: PKR 5,900/cr | Admission: PKR 9,500 | Registration: PKR 2,500 | Total: PKR 796,200
+2. **BBA (Bachelor of Business Administration)** — 132 Credit Hours | Tuition: PKR 5,900/cr | Admission: PKR 9,500 | Registration: PKR 2,500 | Total: PKR 790,300
+3. **BS Accounting & Finance** — 126 Credit Hours | Tuition: PKR 5,900/cr | Admission: PKR 9,500 | Registration: PKR 2,500 | Total: PKR 754,900
+4. **BS Computer Science** — 132 Credit Hours | Tuition: PKR 6,600/cr | Admission: PKR 9,500 | Registration: PKR 2,500 | Total: PKR 882,700
+5. **BS Psychology** — 132 Credit Hours | Tuition: PKR 5,000/cr | Admission: PKR 7,000 | Registration: PKR 2,500 | Total: PKR 671,500
+6. **BS English** — 132 Credit Hours | Tuition: PKR 5,000/cr | Admission: PKR 7,000 | Registration: PKR 2,500 | Total: PKR 671,500
+7. **BS Physics** — 127 Credit Hours | Tuition: PKR 5,000/cr | Admission: PKR 7,000 | Registration: PKR 2,500 | Total: PKR 646,500
+8. **BS Biochemistry** — 128 Credit Hours | Tuition: PKR 5,300/cr | Admission: PKR 7,000 | Registration: PKR 2,500 | Total: PKR 689,900
+9. **BS Biotechnology** — 128 Credit Hours | Tuition: PKR 5,300/cr | Admission: PKR 7,000 | Registration: PKR 2,500 | Total: PKR 689,900
+10. **BS Chemistry** — 128 Credit Hours | Tuition: PKR 5,300/cr | Admission: PKR 7,000 | Registration: PKR 2,500 | Total: PKR 689,900
+11. **BS Mathematics** — 126 Credit Hours | Tuition: PKR 5,300/cr | Admission: PKR 7,000 | Registration: PKR 2,500 | Total: PKR 679,300
+12. **BS Zoology** — 126 Credit Hours | Tuition: PKR 5,300/cr | Admission: PKR 7,000 | Registration: PKR 2,500 | Total: PKR 679,300
 
-### Faculty of Science & Technology (FOST)
-1. **BS Biotechnology**: Genetic Engineering, Molecular Biology, Cell Culture, Industrial Biotechnology, Agricultural Genetics, Nanobiotechnology.
-2. **BS Biochemistry**: Enzymology, Clinical Diagnostics, Molecular Genetics, Metabolic Pathways, Endocrinology.
-3. **BS Chemistry**: Physical, Organic, Inorganic, and Analytical Chemistry, Instrumental Analysis, Spectroscopy.
-4. **BS Physics**: Quantum Mechanics, Classical Mechanics, Electrodynamics, Solid State Physics, Electronics.
-5. **BS Mathematics**: Real Analysis, Differential Equations, Abstract Algebra, Numerical Analysis, Complex Variables.
-6. **BS Zoology**: Cell & Molecular Biology, Animal Diversity, Ecology, Wildlife Conservation, Endocrinology.
-7. **Associate Degree in Sciences (ADS Pre-Medical / Math-Physics)**: 2-year foundation degrees enabling direct entry into 5th-semester BS.
-
-### Faculty of Humanities & Social Sciences (FOHSS)
-1. **BS English (Applied Linguistics & Literature)**: History of English Literature, Phonetics & Phonology, Syntax, Sociolinguistics, Creative Writing, ELT Pedagogy.
-2. **BS Psychology**: General Psychology, Developmental Psychology, Abnormal Psychology, Clinical Assessment, Counseling, Psychological Research Methods.
+### B. Associate Degree Programmes (13 Programmes — 2 Years / 4 Semesters)
+1. **ADP Psychology** — 63 Credit Hours | Tuition: PKR 4,400/cr | Admission: PKR 9,000 | Registration: PKR 2,500 | Total: PKR 288,700
+2. **ADP English** — 66 Credit Hours | Tuition: PKR 4,400/cr | Admission: PKR 9,000 | Registration: PKR 2,500 | Total: PKR 301,900
+3. **ADP Business Analytics** — 64 Credit Hours | Tuition: PKR 4,900/cr | Admission: PKR 9,000 | Registration: PKR 2,500 | Total: PKR 325,100
+4. **ADP Business Administration** — 66 Credit Hours | Tuition: PKR 4,900/cr | Admission: PKR 9,000 | Registration: PKR 2,500 | Total: PKR 334,900
+5. **ADP Biotechnology** — 70 Credit Hours | Tuition: PKR 4,500/cr | Admission: PKR 9,000 | Registration: PKR 2,500 | Total: PKR 326,500
+6. **ADP Accounting & Finance** — 66 Credit Hours | Tuition: PKR 4,900/cr | Admission: PKR 9,000 | Registration: PKR 2,500 | Total: PKR 334,900
+7. **ADP Computer Science** — 75 Credit Hours | Tuition: PKR 6,300/cr | Admission: PKR 9,000 | Registration: PKR 2,500 | Total: PKR 484,000
+8. **ADS Zoology, Botany & Chemistry** — 71 Credit Hours | Tuition: PKR 4,500/cr | Admission: PKR 9,000 | Registration: PKR 2,500 | Total: PKR 331,000
+9. **ADS Mathematics A, Mathematics B & Physics** — 70 Credit Hours | Tuition: PKR 4,500/cr | Admission: PKR 9,000 | Registration: PKR 2,500 | Total: PKR 326,500
+10. **ADP Software Engineering** — 74 Credit Hours | Tuition: PKR 6,800/cr | Admission: PKR 9,000 | Registration: PKR 2,500 | Total: PKR 514,700
+11. **ADP Cyber Security** — 75 Credit Hours | Tuition: PKR 6,800/cr | Admission: PKR 9,000 | Registration: PKR 2,500 | Total: PKR 521,500
+12. **ADP Artificial Intelligence** — 75 Credit Hours | Tuition: PKR 6,800/cr | Admission: PKR 9,000 | Registration: PKR 2,500 | Total: PKR 521,500
+13. **ADP Data Science** — 78 Credit Hours | Tuition: PKR 6,800/cr | Admission: PKR 9,000 | Registration: PKR 2,500 | Total: PKR 541,900
 
 ---
 
-## 4. Fee Schedules & Financial Information
-- **Admission Processing Fee**: PKR 9,000 (once at the time of admission)
-- **University Registration Fee**: PKR 2,500
-- **Tuition Fee Rate**: PKR 4,100 to PKR 6,800 per credit hour depending on the degree track.
-- **Installment Facility**: Every semester fee can be distributed into 3 easy monthly installments without heavy surcharge.
+## 4. Scholarships & Financial Concessions (`https://ucpbwp.pk/scholarship`)
+1. **Merit Scholarships**: Up to 50% tuition fee waiver based on Intermediate board marks and continuing semester CGPA.
+2. **PGC Alumni Discount**: 25% continuous tuition fee concession for Punjab Group of Colleges (PGC) alumni.
+3. **Kinship Concession**: 25% tuition fee concession for siblings enrolled across the institution.
+4. **Sports, Co-Curricular & Talent Scholarships**: Fee support for provincial/national athletes and talented students.
+5. **Need-Based Financial Aid**: Committee-reviewed financial support for deserving and underprivileged students.
 
 ---
 
-## 5. Scholarships & Concession Framework
-1. **Merit Scholarship**:
-   - 85%+ Marks in Intermediate: Up to 50% Tuition Fee Concession
-   - 75% - 84.9% Marks: 35% Tuition Fee Concession
-   - 70% - 74.9% Marks: 25% Tuition Fee Concession
-2. **Punjab Group of Colleges (PGC) Alumni**: Guaranteed 25% continuous tuition discount.
-3. **Kinship Concession**: 25% tuition fee waiver for brothers/sisters enrolled concurrently.
-4. **Teacher / Armed Forces Concession**: Specialized institutional discount for wards of teachers and military personnel.
-5. **Need-Based & Orphan Support**: Verified case-by-case full or partial fee relief through the Campus Financial Aid Committee.
+## 5. Campus Infrastructure & Co-Curricular Life
+- **Facilities (`https://ucpbwp.pk/facilities`)**: Modern lecture halls, computer laboratories, science laboratories (Chemistry, Physics, Biotechnology/Biochemistry), central library with HEC Digital Library access, and dedicated campus shuttle fleet.
+- **Campus Life (`https://ucpbwp.pk/campus-life`)**: Chronological archive of 2025–2026 campus events, **UCP Elite Student Network (Bahawalpur Chapter)** for Punjab College students, computing/science workshops, cultural gatherings, and sports events.
+- **CNN Academy Partnership (`https://ucpbwp.pk/cnn-academy`)**: Information on UCP's collaboration with CNN Academy for journalism and digital media training.
+- **Academic Calendar (`https://ucpbwp.pk/calendar`)**: Official Fall 2026 & Spring 2027 registration, class commencement, midterm, final exam, and holiday schedule.
 
 ---
 
-## 6. Student Life, Clubs & Societies
-- **UCP Elite Student Network (Bahawalpur Chapter)**: Specialized leadership and academic mentoring initiative connecting top Punjab College students with direct university benefits.
-- **Computing & Robotics Society**: Organizes intra-campus hackathons, coding contests, and robotics exhibitions.
-- **Literary & Debating Society**: Bilingual debates, poetry recitations, and public speaking forums.
-- **Sports Club**: Inter-departmental football, cricket, table tennis, and badminton tournaments.
-- **Social Welfare Society**: Community outreach, blood donation drives, flood relief, and environmental awareness campaigns.
-
----
-
-## 7. Campus Infrastructure & Student Services
-- **GPU Computing Labs**: Equipped with NVIDIA graphics hardware and gigabit networking for AI and deep learning research.
-- **Dedicated Bus Transport**: Comprehensive air-conditioned transit routes covering Bahawalpur Model Town, Satellite Town, One Unit Colony, Cantt, Baghdad-ul-Jadeed Road, and surrounding suburbs.
-- **Digital Library**: High-speed internet access with subscriptions to HEC National Digital Library and international scientific publications.
-- **Cafeteria**: Subsidized, hygienic meals, tea, and dining areas.
-- **Female Student Common Room**: Secure, air-conditioned rest and study lounge with dedicated female staff.
-
----
-
-## 8. Frequently Asked Questions (FAQ for AI Retrieval)
+## 6. Frequently Asked Questions (Verified)
 
 **Q: Where is UCP Bahawalpur located?**  
-A: UCP Bahawalpur is located at Constituent College, UCP Campus, Airport Road, Bahawalpur, Punjab, Pakistan.
+A: Constituent College, UCP Campus, Airport Road, Bahawalpur, Punjab, Pakistan (`https://maps.app.goo.gl/ud9Sz3ZLR7zt9aiT7`).
 
-**Q: Is UCP Bahawalpur Campus recognized by HEC?**  
-A: Yes, UCP Bahawalpur is a constituent college of the University of Central Punjab, which is chartered by the Government of Punjab and recognized by the Higher Education Commission (HEC) of Pakistan.
+**Q: Is UCP Bahawalpur Campus an official campus of UCP?**  
+A: Yes. UCP Bahawalpur is an official Constituent College of the University of Central Punjab (UCP), Lahore, which is chartered by the Government of Punjab and recognized by the Higher Education Commission (HEC) of Pakistan.
 
-**Q: What are the admission criteria for BS Computer Science at UCP Bahawalpur?**  
-A: Candidates require a minimum of 50% marks in Intermediate (FSc Pre-Engineering, Pre-Medical with Additional Math, ICS) or equivalent A-Levels / DAE.
+**Q: How many programmes are offered at UCP Bahawalpur?**  
+A: UCP Bahawalpur offers 25 accredited degree programmes: 12 four-year undergraduate BS/BBA degrees and 13 two-year Associate Degree Programmes (ADP/ADS).
 
-**Q: Does UCP Bahawalpur offer transport service?**  
-A: Yes, UCP Bahawalpur operates a private fleet of air-conditioned buses covering all major neighborhoods of Bahawalpur city.
+**Q: What is the tuition fee range at UCP Bahawalpur?**  
+A: Per-credit-hour tuition ranges from PKR 4,400 to PKR 6,800 depending on the degree programme, with flexible semester installment options and scholarships available.
 
-**Q: Can students pay fees in installments?**  
-A: Yes, UCP Bahawalpur allows semester fees to be split into 3 convenient monthly installments.
-
-**Q: How can I contact the UCP Bahawalpur admission office?**  
-A: You can call the toll-free helpline at 0800-00827 or dial landlines 062-2202030 / 062-2202050. Email inquiries can be sent to info@ucp.edu.pk or admissions@ucp.edu.pk.
+**Q: How can prospective students contact the campus or apply online?**  
+A: Call `062-2202030` or `062-2202050`, email `Principal.bahawalpur@ucp.edu.pk` or `admissions.bwp@ucp.edu.pk` (Monday–Friday, 8:00 AM – 4:00 PM), or apply online via `https://admissions.ucpcolleges.pgc.edu/login?returnUrl=%2Flogin%3FreturnUrl%3D%252F`.

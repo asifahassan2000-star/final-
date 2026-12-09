@@ -272,7 +272,7 @@ const MinimalEventItem: React.FC<MinimalEventItemProps> = ({ event, onOpenLightb
                   >
                     <img 
                       src={optimizeImageUrl(img.src, { format: 'webp', quality: 75, width: 240 })} 
-                      alt=""
+                      alt={img.alt || img.caption || `${event.title} photo ${imgIdx + 1}`}
                       loading="lazy"
                       style={{
                         transform: img.zoom 
@@ -417,83 +417,8 @@ export const CampusLifePage: React.FC<CampusLifePageProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeLightbox, currentLightboxEvent]);
 
-  // Schema.org Structured Data (JSON-LD for Google Rich Results & Ranking)
-  const structuredData = useMemo(() => {
-    return {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebPage",
-          "@id": "https://ucpbwp.pk/campus-life#webpage",
-          "url": "https://ucpbwp.pk/campus-life",
-          "name": "Campus Life & Events Archive (2025–2026) | UCP Bahawalpur",
-          "description": "Chronological official archive of 22 collegiate events at University of Central Punjab Bahawalpur Campus.",
-          "isPartOf": {
-            "@type": "WebSite",
-            "name": "University of Central Punjab (UCP) Bahawalpur",
-            "url": "https://ucpbwp.pk/"
-          }
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://ucpbwp.pk/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Campus Life & Events",
-              "item": "https://ucpbwp.pk/campus-life"
-            }
-          ]
-        },
-        {
-          "@type": "ItemList",
-          "name": "UCP Bahawalpur Official Campus Events (2025 - 2026)",
-          "numberOfItems": CAMPUS_EVENTS_DATA.length,
-          "itemListElement": CAMPUS_EVENTS_DATA.map((ev, index) => ({
-            "@type": "Event",
-            "position": index + 1,
-            "name": `${ev.title} — UCP Bahawalpur`,
-            "description": ev.description,
-            "startDate": `${ev.year}-01-01`,
-            "eventStatus": "https://schema.org/EventScheduled",
-            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-            "location": {
-              "@type": "Place",
-              "name": "University of Central Punjab (UCP) Bahawalpur Campus",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "Bahawalpur Campus",
-                "addressLocality": "Bahawalpur",
-                "addressRegion": "Punjab",
-                "addressCountry": "PK"
-              }
-            },
-            "image": ev.images.map(img => img.src),
-            "organizer": {
-              "@type": "CollegeOrUniversity",
-              "name": "University of Central Punjab (UCP) Bahawalpur Campus",
-              "url": "https://ucpbwp.pk/"
-            }
-          }))
-        }
-      ]
-    };
-  }, []);
-
   return (
     <div className="min-h-screen bg-white dark:bg-[#07192F] text-[#0A1931] dark:text-white transition-colors duration-200 font-sans selection:bg-[#C8102E] selection:text-white">
-      
-      {/* Schema.org JSON-LD Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
 
       {/* =======================================================================
           HERO SECTION: Big Centered "Campus Life & Events" with Campus Panorama Background
@@ -584,7 +509,7 @@ export const CampusLifePage: React.FC<CampusLifePageProps> = ({
       </section>
 
       {/* 3. Event List (2025 on Top, Then 2026) */}
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         
         {/* ====================================================================
             2025 EVENTS ON TOP (EVENTS 1 TO 6)
@@ -699,7 +624,7 @@ export const CampusLifePage: React.FC<CampusLifePageProps> = ({
           </div>
         )}
 
-      </main>
+      </div>
 
       {/* =======================================================================
           CAMPUS LIFE GRAND FINALE SECTION: Full-size Flagship Campus Panorama

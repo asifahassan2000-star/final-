@@ -53,14 +53,14 @@ export const CampusFacilitiesPage: React.FC<CampusFacilitiesPageProps> = ({
       </div>
 
       {/* 2. Entire 'Learning Environment, Library and Laboratories' Section (100% as-is) */}
-      <main>
+      <div>
         <FacilitiesSection 
           onOpenApply={onOpenApply}
           onOpenCampusLifePage={onOpenCampusLifePage}
           onOpenFacultyPage={onOpenFacultyPage}
           isStandalone={true}
         />
-      </main>
+      </div>
 
     </div>
   );

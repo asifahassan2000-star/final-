@@ -145,7 +145,7 @@ export const FacultyPage: React.FC<FacultyPageProps> = ({
       </section>
 
       {/* 2. Main Content Container */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16">
         
         {/* =========================================================================
             SECTION A: ACADEMIC FACULTY DIRECTORY (ON TOP)
@@ -362,7 +362,7 @@ export const FacultyPage: React.FC<FacultyPageProps> = ({
           </section>
         )}
 
-      </main>
+      </div>
 
       {/* 3. Our Faculty Glimpse — Apple-Style Sticky Scroll */}
       <FacultyStickyGallery />

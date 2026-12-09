@@ -9,6 +9,7 @@ import { UCP_CONTACT } from '../data/ucpData';
 interface AdmissionsExperienceSectionProps {
   onOpenApply: () => void;
   onOpenFee: () => void;
+  headingLevel?: 'h1' | 'h2';
 }
 
 const GOOGLE_MAPS_PIN_URL = 'https://maps.app.goo.gl/ud9Sz3ZLR7zt9aiT7';
@@ -19,7 +20,9 @@ const UCP_FULL_ADDRESS = '9M5V+7P4, Yazman Rd, New Islami Colony, Bahawalpur, Pa
 export const AdmissionsExperienceSection: React.FC<AdmissionsExperienceSectionProps> = ({
   onOpenApply,
   onOpenFee,
+  headingLevel = 'h2',
 }) => {
+  const HeadingTag = headingLevel === 'h1' ? motion.h1 : motion.h2;
 
   return (
     <section 
@@ -45,7 +48,7 @@ export const AdmissionsExperienceSection: React.FC<AdmissionsExperienceSectionPr
           </div>
 
           <div className="overflow-hidden">
-            <motion.h2
+            <HeadingTag
               id="admissions-heading"
               initial={{ y: '100%', opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
@@ -54,7 +57,7 @@ export const AdmissionsExperienceSection: React.FC<AdmissionsExperienceSectionPr
               className="text-3xl sm:text-4xl lg:text-[46px] font-['Playfair_Display',serif] font-bold text-[#0F2C61] dark:text-white tracking-tight leading-[1.18]"
             >
               Begin Your Journey — Visit Our Campus
-            </motion.h2>
+            </HeadingTag>
           </div>
 
           <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-sans max-w-2xl">
