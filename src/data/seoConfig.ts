@@ -103,8 +103,8 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
     keywords: 'ucp bahawalpur programmes, bs computer science bahawalpur, bba bahawalpur, adp computer science bahawalpur, degree programs ucp bwp, artificial intelligence bahawalpur',
     canonicalPath: '/programs',
     ogType: 'website',
-    ogImage: `${BASE_SITE_URL}/assets/campus/computer_science_ai_lab.webp`,
-    ogImageAlt: 'UCP Bahawalpur Computing and Artificial Intelligence Lab',
+    ogImage: `${BASE_SITE_URL}/assets/campus/11_academics_classroom.webp`,
+    ogImageAlt: 'UCP Bahawalpur Academic Programmes and Lecture Classrooms',
     robots: 'index, follow',
     schema: {
       '@context': 'https://schema.org',
@@ -173,7 +173,7 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
     keywords: 'ucp bahawalpur faculty, professors ucp bwp, computer science teachers bahawalpur, faculty directory ucp bahawalpur',
     canonicalPath: '/faculty',
     ogType: 'website',
-    ogImage: `${BASE_SITE_URL}/assets/campus/faculty_office_mentorship.webp`,
+    ogImage: `${BASE_SITE_URL}/assets/campus/faculty_foit.webp`,
     ogImageAlt: 'UCP Bahawalpur Faculty Mentorship and Academic Guidance',
     robots: 'index, follow',
     schema: {
@@ -282,7 +282,7 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
     keywords: 'ucp bahawalpur scholarships, merit scholarship bahawalpur, pgc alumni fee concession, financial aid ucp bwp',
     canonicalPath: '/scholarship',
     ogType: 'website',
-    ogImage: `${BASE_SITE_URL}/assets/campus/convocation_hall_ceremony.webp`,
+    ogImage: `${BASE_SITE_URL}/assets/campus/4_admissions_entrance_red_carpet.webp`,
     ogImageAlt: 'UCP Bahawalpur Scholarships and Academic Honors',
     robots: 'index, follow',
     schema: {
@@ -348,7 +348,7 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
     keywords: 'ucp bahawalpur legacy, punjab group of colleges history, ucp lahore constituent college, pgc education heritage',
     canonicalPath: '/legacy',
     ogType: 'website',
-    ogImage: `${BASE_SITE_URL}/assets/campus/historic_founders_hall.webp`,
+    ogImage: `${BASE_SITE_URL}/assets/campus/14_closing_dramatic_campus.webp`,
     ogImageAlt: 'UCP Bahawalpur Institutional Heritage and Academic Founders',
     robots: 'index, follow',
     schema: {
@@ -375,8 +375,8 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
     keywords: 'cnn academy ucp, journalism masterclass bahawalpur, media studies partnership ucp bahawalpur, cnn news training',
     canonicalPath: '/cnn-academy',
     ogType: 'website',
-    ogImage: `${BASE_SITE_URL}/assets/campus/broadcast_media_studio.webp`,
-    ogImageAlt: 'UCP Bahawalpur Broadcast Studio and CNN Academy Partnership',
+    ogImage: `${BASE_SITE_URL}/assets/campus/12_about_architecture_exterior.webp`,
+    ogImageAlt: 'UCP Bahawalpur Campus and CNN Academy Partnership',
     robots: 'index, follow',
     schema: {
       '@context': 'https://schema.org',
@@ -429,7 +429,7 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
     keywords: 'ucp bahawalpur campus facilities, library ucp bwp, computer labs bahawalpur, transport facility ucp bahawalpur',
     canonicalPath: '/facilities',
     ogType: 'website',
-    ogImage: `${BASE_SITE_URL}/assets/campus/central_library_modern.webp`,
+    ogImage: `${BASE_SITE_URL}/assets/facilities/library-main-large-new.jpg`,
     ogImageAlt: 'UCP Bahawalpur Modern Central Library and Study Spaces',
     robots: 'index, follow',
     schema: {
