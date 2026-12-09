@@ -135,7 +135,11 @@ export const UcpChatbot: React.FC<UcpChatbotProps> = ({ onNavigate }) => {
         (window as any).__ucpNavigate(url);
       } else {
         window.dispatchEvent(new CustomEvent('ucp-navigate', { detail: { url } }));
-        window.location.hash = url.startsWith('#') ? url : `#${url}`;
+        if (url.startsWith('/')) {
+          window.history.pushState(null, '', url);
+        } else {
+          window.location.hash = url.startsWith('#') ? url : `#${url}`;
+        }
       }
     }
   };
@@ -485,13 +489,13 @@ export const UcpChatbot: React.FC<UcpChatbotProps> = ({ onNavigate }) => {
       window.location.hostname.includes('github.io') || 
       window.location.pathname.startsWith('/final')
     );
-    const LIVE_VERCEL_ORIGIN = 'https://ucp-bahawalpur-campus.vercel.app';
+    const LIVE_PRODUCTION_ORIGIN = 'https://ucpbwp.pk';
 
-    // Prioritize working live Vercel backend when deployed on GitHub Pages
+    // Prioritize working live production backend when deployed on static/mirror origins
     const candidateEndpoints = isGitHubPages
       ? [
-          `${LIVE_VERCEL_ORIGIN}/api/chat?stream=true`,
-          `${LIVE_VERCEL_ORIGIN}/api/chat`,
+          `${LIVE_PRODUCTION_ORIGIN}/api/chat?stream=true`,
+          `${LIVE_PRODUCTION_ORIGIN}/api/chat`,
           '/api/chat/stream',
           '/api/chat'
         ]
@@ -499,7 +503,7 @@ export const UcpChatbot: React.FC<UcpChatbotProps> = ({ onNavigate }) => {
           '/api/chat/stream',
           '/api/chat?stream=true',
           '/api/chat',
-          `${LIVE_VERCEL_ORIGIN}/api/chat`
+          `${LIVE_PRODUCTION_ORIGIN}/api/chat`
         ];
 
     // Try candidate endpoints sequentially until one successfully streams or returns JSON

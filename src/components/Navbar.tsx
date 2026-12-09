@@ -29,8 +29,10 @@ interface NavbarProps {
   onOpenCalendar?: () => void;
   onOpenCampusFacilitiesPage?: () => void;
   onOpenAboutUsPage?: () => void;
+  onOpenAdmissionsPage?: () => void;
+  onOpenContactPage?: () => void;
   onBackToHome?: () => void;
-  currentPage?: 'home' | 'faculty' | 'programmes' | 'legacy' | 'campus-life' | 'scholarships' | 'fee-structure' | 'cnn-academy' | 'calendar' | 'campus-facilities' | 'about-us';
+  currentPage?: 'home' | 'faculty' | 'programmes' | 'legacy' | 'campus-life' | 'scholarships' | 'fee-structure' | 'cnn-academy' | 'calendar' | 'campus-facilities' | 'about-us' | 'admissions' | 'contact' | 'developer' | 'not-found';
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -49,6 +51,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenCalendar,
   onOpenCampusFacilitiesPage,
   onOpenAboutUsPage,
+  onOpenAdmissionsPage,
+  onOpenContactPage,
   onBackToHome,
   currentPage = 'home',
 }) => {
@@ -170,7 +174,10 @@ export const Navbar: React.FC<NavbarProps> = ({
       if (currentPage !== 'home') {
         if (currentPage === 'programmes') setActiveNav('programs');
         else if (currentPage === 'campus-life') setActiveNav('campus-life');
-        else if (currentPage === 'faculty' || currentPage === 'legacy') setActiveNav('about');
+        else if (currentPage === 'campus-facilities') setActiveNav('facilities');
+        else if (currentPage === 'admissions' || currentPage === 'fee-structure' || currentPage === 'scholarships') setActiveNav('admissions');
+        else if (currentPage === 'contact') setActiveNav('contact');
+        else if (currentPage === 'faculty' || currentPage === 'legacy' || currentPage === 'about-us') setActiveNav('about');
         return;
       }
 
@@ -316,25 +323,38 @@ export const Navbar: React.FC<NavbarProps> = ({
     },
     {
       id: 'page-admissions',
-      title: 'Apply Online (Admissions Portal)',
+      title: 'Admissions Fall 2026 & Campus Visit',
       category: 'Pages',
-      description: 'Official UCP & PGC online application portal for Fall 2026 admissions',
-      icon: ExternalLink,
+      description: 'Eligibility criteria, campus tour schedule, counseling, and official online application',
+      icon: GraduationCap,
       action: () => {
         setIsSearchOpen(false);
-        onOpenApply();
+        if (onOpenAdmissionsPage) onOpenAdmissionsPage();
+        else onOpenApply();
       }
     },
     {
       id: 'page-campus-life',
-      title: 'Campus Life & Facilities',
+      title: 'Campus Life & Events',
       category: 'Pages',
-      description: 'Advanced computer & AI labs, library stacks, air-conditioned buses, and sports complex',
+      description: 'Student societies, sports galas, academic symposiums, and university traditions',
       icon: Compass,
       action: () => {
         setIsSearchOpen(false);
         if (onOpenCampusLifePage) onOpenCampusLifePage();
         else handleNavClick('beyond-the-classroom-section');
+      }
+    },
+    {
+      id: 'page-facilities',
+      title: 'Campus Facilities & Labs',
+      category: 'Pages',
+      description: 'Advanced computer & AI labs, library stacks, air-conditioned buses, and sports complex',
+      icon: Building2,
+      action: () => {
+        setIsSearchOpen(false);
+        if (onOpenCampusFacilitiesPage) onOpenCampusFacilitiesPage();
+        else handleNavClick('facilities-section');
       }
     },
     {
@@ -362,16 +382,17 @@ export const Navbar: React.FC<NavbarProps> = ({
     },
     {
       id: 'page-contact',
-      title: 'Campus Contacts & Location',
+      title: 'Contact Us & Campus Location',
       category: 'Pages',
       description: 'Constituent College, Airport Road, Bahawalpur · Phone: 062-2202030 / 062-2202050',
       icon: PhoneCall,
       action: () => {
         setIsSearchOpen(false);
-        handleNavClick('footer-section');
+        if (onOpenContactPage) onOpenContactPage();
+        else handleNavClick('footer-section');
       }
     }
-  ], [onOpenProgrammesPage, onOpenFee, onOpenScholarshipsPage, onOpenLegacyPage, onOpenCalendar, onOpenInfo, onOpenApply, onOpenCampusLifePage, onOpenFacultyPage]);
+  ], [onOpenProgrammesPage, onOpenFee, onOpenScholarshipsPage, onOpenLegacyPage, onOpenCalendar, onOpenInfo, onOpenApply, onOpenAdmissionsPage, onOpenCampusLifePage, onOpenCampusFacilitiesPage, onOpenFacultyPage, onOpenContactPage]);
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -429,10 +450,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="hidden lg:flex items-center space-x-2 xl:space-x-4 text-[14px] font-medium text-white whitespace-nowrap shrink-0"
           >
             
-            {/* 1. Home Button */}
-            <button
+            {/* 1. Home Link */}
+            <a
               id="nav-home-btn"
-              onClick={() => {
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
                 if (currentPage !== 'home' && onBackToHome) {
                   onBackToHome();
                 } else {
@@ -445,12 +468,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <Home size={15} className="text-white shrink-0" />
               <span className="text-white whitespace-nowrap">Home</span>
-            </button>
+            </a>
 
-            {/* 2. Academics Button — Directly opens Programs section */}
-            <button
+            {/* 2. Academics Link — Directly opens Programs section */}
+            <a
               id="nav-academics-btn"
-              onClick={() => {
+              href="/programs"
+              onClick={(e) => {
+                e.preventDefault();
                 if (onOpenProgrammesPage) {
                   onOpenProgrammesPage();
                 } else {
@@ -463,7 +488,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <GraduationCap size={15} className="text-white shrink-0" />
               <span className="text-white whitespace-nowrap">Academics</span>
-            </button>
+            </a>
 
             {/* 2. Admissions Dropdown */}
             <div 
@@ -479,7 +504,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setActiveDropdown(activeDropdown === 'admissions' ? null : 'admissions');
                 }}
                 className={`px-2.5 py-1.5 transition-colors flex items-center gap-1.5 text-white hover:text-white/80 focus:outline-none focus:ring-0 border-0 bg-transparent shadow-none cursor-pointer whitespace-nowrap shrink-0 ${
-                  activeDropdown === 'admissions' ? 'font-bold' : 'font-medium'
+                  activeDropdown === 'admissions' || currentPage === 'admissions' ? 'font-bold' : 'font-medium'
                 }`}
               >
                 <span className="text-white whitespace-nowrap">Admissions</span>
@@ -497,6 +522,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                     onClick={(e) => e.stopPropagation()}
                   >
                     <a
+                      href="/admissions"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setActiveDropdown(null);
+                        if (onOpenAdmissionsPage) onOpenAdmissionsPage();
+                        else handleNavClick('admissions-section');
+                      }}
+                      className="w-full text-left px-4 py-2.5 text-[13.5px] font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/5 hover:text-[#C8102E] dark:hover:text-[#F3D368] transition-colors block border-b border-[#f3f4f6] dark:border-white/10 cursor-pointer"
+                    >
+                      Admissions &amp; Campus Visit
+                    </a>
+
+                    <a
                       href="https://admissions.ucpcolleges.pgc.edu/login?returnUrl=%2Flogin%3FreturnUrl%3D%252F"
                       target="_blank"
                       rel="noopener noreferrer"
@@ -506,20 +544,22 @@ export const Navbar: React.FC<NavbarProps> = ({
                       Apply Online
                     </a>
 
-                    <button
-                      type="button"
-                      onClick={() => {
+                    <a
+                      href="/fee-structure"
+                      onClick={(e) => {
+                        e.preventDefault();
                         setActiveDropdown(null);
                         onOpenFee();
                       }}
                       className="w-full text-left px-4 py-2.5 text-[13.5px] font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/5 hover:text-[#C8102E] dark:hover:text-[#F3D368] transition-colors block border-b border-[#f3f4f6] dark:border-white/10 cursor-pointer"
                     >
                       Fee Structure &amp; Programs
-                    </button>
+                    </a>
 
-                    <button
-                      type="button"
-                      onClick={() => {
+                    <a
+                      href="/scholarship"
+                      onClick={(e) => {
+                        e.preventDefault();
                         setActiveDropdown(null);
                         if (onOpenScholarshipsPage) onOpenScholarshipsPage();
                         else window.open('https://ucpcolleges.pgc.edu/scholarship/', '_blank', 'noopener,noreferrer');
@@ -527,11 +567,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                       className="w-full text-left px-4 py-2.5 text-[13.5px] font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/5 hover:text-[#C8102E] dark:hover:text-[#F3D368] transition-colors block border-b border-[#f3f4f6] dark:border-white/10 cursor-pointer"
                     >
                       Scholarships &amp; Concessions
-                    </button>
+                    </a>
 
-                    <button
-                      type="button"
-                      onClick={() => { 
+                    <a
+                      href="/programs"
+                      onClick={(e) => { 
+                        e.preventDefault();
                         setActiveDropdown(null); 
                         if (onOpenProgrammesPage) onOpenProgrammesPage();
                         else onOpenInfo('merit-list'); 
@@ -539,11 +580,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                       className="w-full text-left px-4 py-2.5 text-[13.5px] font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/5 hover:text-[#C8102E] dark:hover:text-[#F3D368] transition-colors block border-b border-[#f3f4f6] dark:border-white/10 cursor-pointer"
                     >
                       Academic Programs
-                    </button>
+                    </a>
 
-                    <button
-                      type="button"
-                      onClick={() => {
+                    <a
+                      href="/calendar"
+                      onClick={(e) => {
+                        e.preventDefault();
                         setActiveDropdown(null);
                         if (onOpenCalendar) onOpenCalendar();
                         else onOpenInfo('academic-calendar');
@@ -551,7 +593,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       className="w-full text-left px-4 py-2.5 text-[13.5px] font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/5 hover:text-[#C8102E] dark:hover:text-[#F3D368] transition-colors block border-b border-[#f3f4f6] dark:border-white/10 cursor-pointer"
                     >
                       Academic Calendar
-                    </button>
+                    </a>
 
                     <button
                       type="button"
@@ -573,9 +615,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             {/* 3. Our Faculty (UCP Bahawalpur) - Dedicated Page */}
-            <button
+            <a
               id="nav-faculty-btn"
-              onClick={() => {
+              href="/faculty"
+              onClick={(e) => {
+                e.preventDefault();
                 if (onOpenFacultyPage) {
                   onOpenFacultyPage();
                 } else {
@@ -587,12 +631,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               <span className="text-white whitespace-nowrap inline-block">Our Faculty</span>
-            </button>
+            </a>
 
             {/* 3b. Our Legacy (UCP Bahawalpur) - Dedicated Page */}
-            <button
+            <a
               id="nav-legacy-btn"
-              onClick={() => {
+              href="/legacy"
+              onClick={(e) => {
+                e.preventDefault();
                 if (onOpenLegacyPage) {
                   onOpenLegacyPage();
                 }
@@ -602,7 +648,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               <span className="text-white whitespace-nowrap inline-block">Our Legacy</span>
-            </button>
+            </a>
 
             {/* 4. About Dropdown (All items organized in this folder) */}
             <div 
@@ -618,7 +664,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setActiveDropdown(activeDropdown === 'about' ? null : 'about');
                 }}
                 className={`px-2.5 py-1.5 transition-colors flex items-center gap-1.5 text-white hover:text-white/80 focus:outline-none focus:ring-0 border-0 bg-transparent shadow-none cursor-pointer whitespace-nowrap shrink-0 ${
-                  activeDropdown === 'about' ? 'font-bold' : 'font-medium'
+                  activeDropdown === 'about' || currentPage === 'about-us' || currentPage === 'contact' ? 'font-bold' : 'font-medium'
                 }`}
               >
                 <span className="text-white whitespace-nowrap">About</span>
@@ -635,10 +681,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                     className="absolute left-0 xl:left-auto xl:right-0 mt-2 w-[295px] bg-white dark:bg-[#071322] rounded-md shadow-xl border border-slate-200 dark:border-white/10 overflow-hidden z-[110] font-sans"
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <button
+                    <a
                       id="nav-dropdown-about-us-btn"
-                      type="button"
-                      onClick={() => { 
+                      href="/about"
+                      onClick={(e) => { 
+                        e.preventDefault();
                         setActiveDropdown(null); 
                         if (onOpenAboutUsPage) {
                           onOpenAboutUsPage();
@@ -647,7 +694,24 @@ export const Navbar: React.FC<NavbarProps> = ({
                       className="w-full text-left px-4 py-2.5 text-[13.5px] font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/5 hover:text-[#C8102E] dark:hover:text-[#F3D368] transition-colors block border-b border-[#f3f4f6] dark:border-white/10 cursor-pointer"
                     >
                       About Us (Our Story &amp; Vision)
-                    </button>
+                    </a>
+
+                    <a
+                      id="nav-dropdown-contact-btn"
+                      href="/contact"
+                      onClick={(e) => { 
+                        e.preventDefault();
+                        setActiveDropdown(null); 
+                        if (onOpenContactPage) {
+                          onOpenContactPage();
+                        } else {
+                          handleNavClick('location-section');
+                        }
+                      }}
+                      className="w-full text-left px-4 py-2.5 text-[13.5px] font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/5 hover:text-[#C8102E] dark:hover:text-[#F3D368] transition-colors block border-b border-[#f3f4f6] dark:border-white/10 cursor-pointer"
+                    >
+                      Contact Us &amp; Campus Map
+                    </a>
 
                     <button
                       id="nav-dropdown-location-btn"
@@ -674,10 +738,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                       Vision &amp; Rankings
                     </button>
 
-                    <button
+                    <a
                       id="nav-dropdown-campus-facilities-btn"
-                      type="button"
-                      onClick={() => { 
+                      href="/facilities"
+                      onClick={(e) => { 
+                        e.preventDefault();
                         setActiveDropdown(null); 
                         if (onOpenCampusFacilitiesPage) {
                           onOpenCampusFacilitiesPage();
@@ -688,11 +753,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                       className="w-full text-left px-4 py-2.5 text-[13.5px] font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/5 hover:text-[#C8102E] dark:hover:text-[#F3D368] transition-colors block border-b border-[#f3f4f6] dark:border-white/10 cursor-pointer"
                     >
                       Campus Facilities
-                    </button>
+                    </a>
 
-                    <button
-                      type="button"
-                      onClick={() => { 
+                    <a
+                      href="/campus-life"
+                      onClick={(e) => { 
+                        e.preventDefault();
                         setActiveDropdown(null); 
                         if (onOpenCampusLifePage) {
                           onOpenCampusLifePage();
@@ -703,19 +769,20 @@ export const Navbar: React.FC<NavbarProps> = ({
                       className="w-full text-left px-4 py-2.5 text-[13.5px] font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/5 hover:text-[#C8102E] dark:hover:text-[#F3D368] transition-colors block border-b border-[#f3f4f6] dark:border-white/10 cursor-pointer"
                     >
                       Campus Life &amp; Activities
-                    </button>
+                    </a>
 
-                    <button
+                    <a
                       id="nav-dropdown-our-legacy-btn"
-                      type="button"
-                      onClick={() => { 
+                      href="/legacy"
+                      onClick={(e) => { 
+                        e.preventDefault();
                         setActiveDropdown(null); 
                         if (onOpenLegacyPage) onOpenLegacyPage(); 
                       }}
                       className="w-full text-left px-4 py-2.5 text-[13.5px] font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/5 hover:text-[#C8102E] dark:hover:text-[#F3D368] transition-colors block border-b border-[#f3f4f6] dark:border-white/10 cursor-pointer"
                     >
                       Our Legacy
-                    </button>
+                    </a>
 
                     <button
                       type="button"
@@ -1115,6 +1182,34 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="w-full text-left text-[15px] font-semibold text-[#0B1A3A] dark:text-slate-100 p-4 border-b border-[#f3f4f6] dark:border-white/10 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
               >
                 <span>Vision &amp; Rankings</span>
+                <ChevronRight size={16} className="text-[#6B7280] dark:text-slate-400" />
+              </button>
+
+              {/* Admissions & Campus Visit */}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  if (onOpenAdmissionsPage) onOpenAdmissionsPage();
+                  else onOpenApply();
+                }}
+                className="w-full text-left text-[15px] font-semibold text-[#0B1A3A] dark:text-slate-100 p-4 border-b border-[#f3f4f6] dark:border-white/10 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
+              >
+                <span>Admissions &amp; Campus Visit</span>
+                <ChevronRight size={16} className="text-[#6B7280] dark:text-slate-400" />
+              </button>
+
+              {/* Contact Us & Map */}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  if (onOpenContactPage) onOpenContactPage();
+                  else handleNavClick('location-section');
+                }}
+                className="w-full text-left text-[15px] font-semibold text-[#0B1A3A] dark:text-slate-100 p-4 border-b border-[#f3f4f6] dark:border-white/10 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
+              >
+                <span>Contact Us &amp; Location</span>
                 <ChevronRight size={16} className="text-[#6B7280] dark:text-slate-400" />
               </button>
 

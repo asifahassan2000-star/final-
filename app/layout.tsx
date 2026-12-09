@@ -20,15 +20,15 @@ export const metadata: Metadata = {
     'ADP Artificial Intelligence Bahawalpur',
   ],
   authors: [{ name: 'University of Central Punjab Bahawalpur Campus' }],
-  metadataBase: new URL('https://ucp-bahawalpur-campus.vercel.app'),
+  metadataBase: new URL('https://ucpbwp.pk'),
   alternates: {
-    canonical: 'https://ucp-bahawalpur-campus.vercel.app',
+    canonical: 'https://ucpbwp.pk/',
   },
   openGraph: {
     title: 'UCP Bahawalpur Campus | Programs, Admissions & Fees',
     description:
       'Official portal of UCP Bahawalpur Campus (UCP BWP), located on Airport Road, Bahawalpur. Explore recognized BS & ADP degree programs, online admissions, fee structure, scholarships, and modern campus facilities.',
-    url: 'https://ucp-bahawalpur-campus.vercel.app',
+    url: 'https://ucpbwp.pk/',
     siteName: 'UCP Bahawalpur Campus',
     locale: 'en_PK',
     type: 'website',

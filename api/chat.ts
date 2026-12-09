@@ -76,6 +76,8 @@ UCP Bahawalpur Campus Knowledge:
   * Final Exams: 15 March 2027 to 26 March 2027.
   * Results & Grades: Results submission 29 March 2027; Grades notification 31 March 2027.
   * Spring 2027: Registration 1–10 April 2027; Classes commence 12 April 2027.
+- Official Website: https://ucpbwp.pk
+- Navigation Paths: /programs (Academic Programmes), /faculty (Faculty Directory), /fee-structure (Fee Structure), /scholarship (Scholarships), /admissions (Admissions), /facilities (Campus Facilities), /campus-life (Campus Life), /about (About Us), /contact (Contact Us), /legacy (Our Legacy), /calendar (Academic Calendar)
 - Online Admission Portal: https://admissions.ucpcolleges.pgc.edu/login?returnUrl=%2Flogin%3FreturnUrl%3D%252F
 `;
 

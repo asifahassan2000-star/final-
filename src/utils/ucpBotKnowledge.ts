@@ -34,7 +34,7 @@ export interface BotResponse {
 export const QUICK_ACTION_RESPONSES: Record<string, BotResponse> = {
   fee: {
     reply: "💰 **UCP Bahawalpur Fee Structure & Installments**:\n• **Tuition**: Rs. 4,100 to Rs. 6,800 per credit hour depending on your degree programme.\n• **Admission Fee**: Rs. 9,000 (one-time) | **Registration**: Rs. 2,500.\n• **Semester Average**: ~Rs. 75,000 to Rs. 98,000 for standard 15–18 credit hours.\n• **Installment Plan**: Easy 3-part monthly installments available per semester to assist families! ✨",
-    actionLink: { label: "Calculate Fee & Details 💰", url: "#fee-structure" },
+    actionLink: { label: "Calculate Fee & Details 💰", url: "/fee-structure" },
     suggestions: ["Scholarships 🏆", "Open Admission Form 📝", "Degree Programmes 🎓"],
     isOfflineMatch: true
   },
@@ -46,31 +46,31 @@ export const QUICK_ACTION_RESPONSES: Record<string, BotResponse> = {
   },
   faculty: {
     reply: "👨‍🏫 **Distinguished Faculty at UCP Bahawalpur**:\nOur faculty consists of experienced PhDs, MPhil researchers, and industry specialists across Computing & AI, Business & Economics, Natural Sciences, and Humanities. They are committed to modern practical projects, interactive mentorship, and personalized academic guidance!",
-    actionLink: { label: "Meet the Faculty 👥", url: "#faculty" },
+    actionLink: { label: "Meet the Faculty 👥", url: "/faculty" },
     suggestions: ["Degree Programmes 🎓", "Leadership 🏛️", "Eligibility 📋"],
     isOfflineMatch: true
   },
   leadership: {
     reply: "🏛️ **Campus Leadership & Administration**:\n• **Founder & Chairman**: Mian Amer Mahmood (Punjab Group of Colleges)\n• **Director PGC & UCP Cluster**: Prof. Hamid Iqbal\n• **Principal UCP Bahawalpur**: Dr. Aurangzaib Virk (PhD Strategic Management)\n• **Executive Director**: Prof. Sohail Afzal\nOur visionary leaders are committed to elevating higher education standards across South Punjab!",
-    actionLink: { label: "View Campus Leadership 👔", url: "#leadership" },
+    actionLink: { label: "View Campus Leadership 👔", url: "/about" },
     suggestions: ["Principal Message 🎓", "Faculty Details 👨‍🏫", "Admissions 📝"],
     isOfflineMatch: true
   },
   programmes: {
     reply: "🎓 **Degree Programmes at UCP Bahawalpur**:\n• **Computing & IT**: BS Computer Science, ADP Artificial Intelligence (75 CH), ADP Software Engineering, ADP Cyber Security, ADP Data Science.\n• **Business**: BBA (Honors), BS Business Analytics, BS Accounting & Finance.\n• **Life & Natural Sciences**: BS Biotechnology, BS Biochemistry, BS Chemistry, BS Physics, BS Mathematics, BS Zoology, ADS Pre-Medical.\n• **Humanities**: BS English, BS Psychology.",
-    actionLink: { label: "Explore All Programmes 📚", url: "#programmes" },
+    actionLink: { label: "Explore All Programmes 📚", url: "/programs" },
     suggestions: ["ADP AI 🤖", "Fee Structure 💰", "Eligibility Criteria 📋"],
     isOfflineMatch: true
   },
   scholarship: {
     reply: "🏆 **Scholarships & Financial Aid**:\n• **Merit Scholarships**: Up to **50% tuition waiver** based on Intermediate marks!\n• **PGC Alumni Concession**: **25% discount** for Punjab College graduates.\n• **Kinship Discount**: **25% concession** for real siblings enrolled simultaneously.\n• **Need-Based Aid & Sports Quota**: Available upon application to the financial committee.",
-    actionLink: { label: "View Scholarship Details 🏆", url: "#scholarships" },
+    actionLink: { label: "View Scholarship Details 🏆", url: "/scholarship" },
     suggestions: ["View Fee 💰", "Eligibility Criteria 📋", "Open Admission Form 📝"],
     isOfflineMatch: true
   },
   scope: {
     reply: "📈 **Career Scope of All Programmes**:\n• **Computing & AI (BSCS, ADP AI, SE, Cyber)**: High industry demand in AI engineering, cloud computing, cybersecurity defense, and remote global freelancing.\n• **Business & Analytics (BBA, FinTech)**: Leadership tracks in corporate banking, multinational finance, market research, and startup ventures.\n• **Sciences (Biotech, Chemistry, Physics)**: Rapidly expanding roles in pharma R&D, clinical laboratories, quality assurance, and foreign postgraduate scholarships.\n• **Humanities (Psychology, English)**: Rewarding careers in clinical counseling, corporate HR, digital strategy, and civil services (CSS/PMS)!",
-    actionLink: { label: "Explore Degree Catalog 🚀", url: "#programmes" },
+    actionLink: { label: "Explore Degree Catalog 🚀", url: "/programs" },
     suggestions: ["Degree Programmes 🎓", "ADP AI 🤖", "Open Admission Form 📝"],
     isOfflineMatch: true
   },
@@ -82,31 +82,31 @@ export const QUICK_ACTION_RESPONSES: Record<string, BotResponse> = {
   },
   legacy: {
     reply: "⭐ **Legacy of UCP & Punjab Group of Colleges**:\nUCP Bahawalpur is a constituent campus of the University of Central Punjab and the prestigious Punjab Group of Colleges (PGC) network — Pakistan's largest educational family since 1985. With over 2,000,000 proud alumni leading across the globe, we bring world-class academic heritage to Bahawalpur!",
-    actionLink: { label: "Explore Our Legacy 🏛️", url: "#legacy" },
+    actionLink: { label: "Explore Our Legacy 🏛️", url: "/legacy" },
     suggestions: ["Leadership 🏛️", "Degree Programmes 🎓", "Admissions 📝"],
     isOfflineMatch: true
   },
   'adp-ai': {
     reply: "🤖 **ADP Artificial Intelligence (2 Years / 75 Credit Hours)**:\n• **Focus**: Hands-on Python programming, Machine Learning, Neural Networks, Computer Vision, and Natural Language Processing.\n• **Progression**: Smooth direct lateral transfer into the 5th semester of BS Computer Science or AI.\n• **Career Paths**: Junior AI Engineer, Machine Learning Associate, Data Specialist, Automation Developer.",
-    actionLink: { label: "View ADP AI Curriculum 🤖", url: "#programmes?category=Computing%20%26%20Technology&program=adp-artificial-intelligence" },
+    actionLink: { label: "View ADP AI Curriculum 🤖", url: "/programs?category=Computing%20%26%20Technology&program=adp-artificial-intelligence" },
     suggestions: ["Fee Structure 💰", "Eligibility Criteria 📋", "Open Admission Form 📝"],
     isOfflineMatch: true
   },
   facilities: {
     reply: "🔬 **Campus Facilities & Infrastructure**:\n• **Computing Labs**: Advanced GPU-powered computer labs equipped for AI and software development.\n• **Research Labs**: State-of-the-art physics, chemistry, and biotechnology facilities.\n• **Digital Library**: Comprehensive digital collection with access to international journals.\n• **Transport**: Dedicated fleet of air-conditioned buses covering all Bahawalpur routes.\n• **Student Life**: Cafeteria, sports grounds, and round-the-clock secure campus!",
-    actionLink: { label: "Explore Campus Facilities 🚌", url: "#facilities" },
+    actionLink: { label: "Explore Campus Facilities 🚌", url: "/facilities" },
     suggestions: ["Degree Programmes 🎓", "Admissions 📝", "Contact Helpline 📞"],
     isOfflineMatch: true
   },
   library: {
     reply: "📚 **Library Membership & Book Borrowing – UCP Bahawalpur**:\n\nStudents can obtain their library card by following the library registration procedure.\n\n**To get your Library Card**:\n1. Visit the Photoshop shop at UCP Bahawalpur for the Library Membership Form.\n2. Fill out the form and attach one recent passport-size photo.\n3. Submit to the Chairman of the Library along with your second photo.\n4. The Chairman will issue your library card with your photo.\n\n**Book Borrowing Rules**:\n• A maximum of two books can be borrowed at a time.\n• All borrowed books must be returned at the end of each semester.\n• Books must be returned in their original condition without damage.\n• Students are responsible for keeping borrowed books safe.\n\n*Important*: Bring both photographs (one attached to form, one submitted separately) and make sure to return all borrowed books before the semester ends.",
-    actionLink: { label: "Campus Facilities 📚", url: "#facilities" },
+    actionLink: { label: "Campus Facilities 📚", url: "/facilities" },
     suggestions: ["How to Get Library Card 💳", "Book Borrowing Rules 📖", "Campus Facilities 🔬"],
     isOfflineMatch: true
   },
   calendar: {
     reply: "📅 **UCP Academic Calendar – Fall 2026 (Oct 2026 – Mar 2027)**:\n\n• **Registration**: 22 Oct – 14 Nov 2026 (No late registration after 14 Nov)\n• **Classes Commence**: 16 Nov 2026 (Monday)\n• **Midterm Exams**: 11–16 Jan 2027 (Makeup exams NOT allowed)\n• **Course Withdrawal Deadline**: 20 Feb 2027\n• **Last Day of Classes**: 13 Mar 2027\n• **Final Exams**: 15–26 Mar 2027\n• **Submission of Results**: 29 Mar 2027\n• **Grades Notification**: 31 Mar 2027\n• **Spring 2027 Registration**: 1–10 April 2027\n• **Spring 2027 Classes Begin**: 12 April 2027\n\n*Attendance Rule*: Minimum 80% attendance is strictly compulsory.",
-    actionLink: { label: "View Academic Calendar 📅", url: "#calendar" },
+    actionLink: { label: "View Academic Calendar 📅", url: "/calendar" },
     suggestions: ["Midterms Schedule 📝", "Final Exams Schedule 📑", "Attendance Policy 📋"],
     isOfflineMatch: true
   }
@@ -270,7 +270,7 @@ export function getInstantBotResponse(userQuery: string): BotResponse {
       "Explain Quantum Physics ⚛️",
       "Python Code Example 💻"
     ],
-    actionLink: { label: "Explore Programmes 🎓", url: "#programmes" },
+    actionLink: { label: "Explore Programmes 🎓", url: "/programs" },
     isOfflineMatch: false
   };
 }

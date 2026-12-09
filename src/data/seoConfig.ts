@@ -12,13 +12,14 @@ export interface PageSeoConfig {
   ogImage?: string;
   ogImageAlt?: string;
   robots?: string;
+  omitCanonical?: boolean;
   schema?: Record<string, any>;
 }
 
-export const BASE_SITE_URL = 'https://ucp-bahawalpur-campus.vercel.app';
+export const BASE_SITE_URL = 'https://ucpbwp.pk';
 export const OFFICIAL_DOMAIN = 'https://ucp.edu.pk';
 export const SITE_NAME = 'UCP Bahawalpur Campus | University of Central Punjab';
-export const DEFAULT_OG_IMAGE = 'https://ucp-bahawalpur-campus.vercel.app/assets/campus/hero_campus_night_flagship.webp';
+export const DEFAULT_OG_IMAGE = 'https://ucpbwp.pk/assets/campus/hero_campus_night_flagship.webp';
 
 export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
   home: {
@@ -45,7 +46,7 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
             'Constituent College UCP Campus Bahawalpur',
             'University of Central Punjab Bahawalpur'
           ],
-          url: BASE_SITE_URL,
+          url: `${BASE_SITE_URL}/`,
           logo: `${BASE_SITE_URL}/assets/ucp-official-logo.png`,
           image: DEFAULT_OG_IMAGE,
           description: 'Official UCP Bahawalpur Campus (Constituent College) offering HEC-recognized undergraduate BS and Associate Degree (ADP) programs under the University of Central Punjab and Punjab Group of Colleges.',
@@ -85,7 +86,7 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
         {
           '@type': 'WebSite',
           '@id': `${BASE_SITE_URL}/#website`,
-          url: BASE_SITE_URL,
+          url: `${BASE_SITE_URL}/`,
           name: 'UCP Bahawalpur Campus | University of Central Punjab',
           publisher: {
             '@id': `${BASE_SITE_URL}/#university`
@@ -100,7 +101,7 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
     title: 'Academic Programmes (BS & ADP) | UCP Bahawalpur Campus',
     description: 'Explore accredited undergraduate BS and Associate Degree (ADP) programs at UCP Bahawalpur Campus across Computing, Business, Sciences, and Social Sciences.',
     keywords: 'ucp bahawalpur programmes, bs computer science bahawalpur, bba bahawalpur, adp computer science bahawalpur, degree programs ucp bwp, artificial intelligence bahawalpur',
-    canonicalPath: '/programmes',
+    canonicalPath: '/programs',
     ogType: 'website',
     ogImage: `${BASE_SITE_URL}/assets/campus/computer_science_ai_lab.webp`,
     ogImageAlt: 'UCP Bahawalpur Computing and Artificial Intelligence Lab',
@@ -108,9 +109,9 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
     schema: {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      '@id': `${BASE_SITE_URL}/programmes#webpage`,
+      '@id': `${BASE_SITE_URL}/programs#webpage`,
       name: 'Academic Programmes (BS & ADP) | UCP Bahawalpur Campus',
-      url: `${BASE_SITE_URL}/programmes`,
+      url: `${BASE_SITE_URL}/programs`,
       description: 'Undergraduate BS and Associate Degree programs in Artificial Intelligence, Computer Science, Software Engineering, Business, and Sciences at UCP Bahawalpur Campus.',
       isPartOf: {
         '@id': `${BASE_SITE_URL}/#website`
@@ -118,8 +119,8 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
       breadcrumb: {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_SITE_URL },
-          { '@type': 'ListItem', position: 2, name: 'Academic Programmes', item: `${BASE_SITE_URL}/programmes` }
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Academic Programmes', item: `${BASE_SITE_URL}/programs` }
         ]
       },
       mainEntity: {
@@ -186,10 +187,65 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
       breadcrumb: {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_SITE_URL}/` },
           { '@type': 'ListItem', position: 2, name: 'Faculty Directory', item: `${BASE_SITE_URL}/faculty` }
         ]
       }
+    }
+  },
+
+  admissions: {
+    title: 'Admissions Fall 2026 & Campus Visit | UCP Bahawalpur Campus',
+    description: 'Apply online for Fall 2026 admissions at UCP Bahawalpur Campus. Explore eligibility requirements, personalized campus tours, faculty counseling, and direct online registration.',
+    keywords: 'ucp bahawalpur admissions, apply online ucp bwp, ucp fall 2026 admissions, ucp bahawalpur eligibility, university admission bahawalpur',
+    canonicalPath: '/admissions',
+    ogType: 'website',
+    ogImage: DEFAULT_OG_IMAGE,
+    ogImageAlt: 'UCP Bahawalpur Admissions and Campus Experience',
+    robots: 'index, follow',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${BASE_SITE_URL}/admissions#webpage`,
+      name: 'Admissions Fall 2026 & Campus Visit | UCP Bahawalpur Campus',
+      url: `${BASE_SITE_URL}/admissions`,
+      description: 'Admissions process, campus tour guidance, eligibility requirements, and online application portal for UCP Bahawalpur Campus.',
+      isPartOf: { '@id': `${BASE_SITE_URL}/#website` },
+      breadcrumb: {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Admissions', item: `${BASE_SITE_URL}/admissions` }
+        ]
+      }
+    }
+  },
+
+  contact: {
+    title: 'Contact Us & Campus Location | UCP Bahawalpur Campus',
+    description: 'Contact UCP Bahawalpur Campus at Airport Road, Bahawalpur. Phone lines: 062-2202030 / 062-2202050, official email Principal.bahawalpur@ucp.edu.pk, campus map & visiting hours.',
+    keywords: 'ucp bahawalpur contact, ucp bwp phone number, ucp bahawalpur address, ucp airport road bahawalpur map, admissions office bahawalpur',
+    canonicalPath: '/contact',
+    ogType: 'website',
+    ogImage: DEFAULT_OG_IMAGE,
+    ogImageAlt: 'UCP Bahawalpur Campus Location and Contact Information',
+    robots: 'index, follow',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'ContactPage',
+      '@id': `${BASE_SITE_URL}/contact#webpage`,
+      name: 'Contact Us & Campus Location | UCP Bahawalpur Campus',
+      url: `${BASE_SITE_URL}/contact`,
+      description: 'Official phone numbers, email, visiting hours, and interactive campus map for University of Central Punjab Bahawalpur Campus.',
+      isPartOf: { '@id': `${BASE_SITE_URL}/#website` },
+      breadcrumb: {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Contact Us', item: `${BASE_SITE_URL}/contact` }
+        ]
+      },
+      mainEntity: { '@id': `${BASE_SITE_URL}/#university` }
     }
   },
 
@@ -213,7 +269,7 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
       breadcrumb: {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_SITE_URL}/` },
           { '@type': 'ListItem', position: 2, name: 'Campus Life', item: `${BASE_SITE_URL}/campus-life` }
         ]
       }
@@ -224,7 +280,7 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
     title: 'Scholarships & Merit Fee Concessions | UCP Bahawalpur Campus',
     description: 'Explore up to 50% merit-based scholarships, 25% PGC alumni concessions, kinship support, and need-based financial aid for undergraduate students at UCP Bahawalpur Campus.',
     keywords: 'ucp bahawalpur scholarships, merit scholarship bahawalpur, pgc alumni fee concession, financial aid ucp bwp',
-    canonicalPath: '/scholarships',
+    canonicalPath: '/scholarship',
     ogType: 'website',
     ogImage: `${BASE_SITE_URL}/assets/campus/convocation_hall_ceremony.webp`,
     ogImageAlt: 'UCP Bahawalpur Scholarships and Academic Honors',
@@ -232,16 +288,16 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
     schema: {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      '@id': `${BASE_SITE_URL}/scholarships#webpage`,
+      '@id': `${BASE_SITE_URL}/scholarship#webpage`,
       name: 'Scholarships & Merit Fee Concessions | UCP Bahawalpur Campus',
-      url: `${BASE_SITE_URL}/scholarships`,
+      url: `${BASE_SITE_URL}/scholarship`,
       description: 'Academic scholarships covering up to 50% tuition, 25% PGC alumni concession, kinship discounts, sports talent, and financial aid at UCP Bahawalpur Campus.',
       isPartOf: { '@id': `${BASE_SITE_URL}/#website` },
       breadcrumb: {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_SITE_URL },
-          { '@type': 'ListItem', position: 2, name: 'Scholarships', item: `${BASE_SITE_URL}/scholarships` }
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Scholarships', item: `${BASE_SITE_URL}/scholarship` }
         ]
       },
       mainEntity: {
@@ -273,7 +329,7 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
       breadcrumb: {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_SITE_URL}/` },
           { '@type': 'ListItem', position: 2, name: 'Fee Structure', item: `${BASE_SITE_URL}/fee-structure` }
         ]
       },
@@ -306,7 +362,7 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
       breadcrumb: {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_SITE_URL}/` },
           { '@type': 'ListItem', position: 2, name: 'Our Legacy', item: `${BASE_SITE_URL}/legacy` }
         ]
       }
@@ -333,7 +389,7 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
       breadcrumb: {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_SITE_URL}/` },
           { '@type': 'ListItem', position: 2, name: 'CNN Academy Partnership', item: `${BASE_SITE_URL}/cnn-academy` }
         ]
       }
@@ -360,7 +416,7 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
       breadcrumb: {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_SITE_URL}/` },
           { '@type': 'ListItem', position: 2, name: 'Academic Calendar', item: `${BASE_SITE_URL}/calendar` }
         ]
       }
@@ -371,7 +427,7 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
     title: 'Campus Facilities, Central Library & Tech Labs | UCP Bahawalpur Campus',
     description: 'Explore the modern purpose-built UCP Bahawalpur Campus: digital research library, high-performance computing labs, sports arena, cafeteria, and air-conditioned shuttle transport.',
     keywords: 'ucp bahawalpur campus facilities, library ucp bwp, computer labs bahawalpur, transport facility ucp bahawalpur',
-    canonicalPath: '/campus-facilities',
+    canonicalPath: '/facilities',
     ogType: 'website',
     ogImage: `${BASE_SITE_URL}/assets/campus/central_library_modern.webp`,
     ogImageAlt: 'UCP Bahawalpur Modern Central Library and Study Spaces',
@@ -379,16 +435,16 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
     schema: {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      '@id': `${BASE_SITE_URL}/campus-facilities#webpage`,
+      '@id': `${BASE_SITE_URL}/facilities#webpage`,
       name: 'Campus Facilities, Central Library & Tech Labs | UCP Bahawalpur Campus',
-      url: `${BASE_SITE_URL}/campus-facilities`,
+      url: `${BASE_SITE_URL}/facilities`,
       description: 'Purpose-built facilities including advanced computing labs, science laboratories, central digital library, sports facilities, and transport fleet at UCP Bahawalpur Campus.',
       isPartOf: { '@id': `${BASE_SITE_URL}/#website` },
       breadcrumb: {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_SITE_URL },
-          { '@type': 'ListItem', position: 2, name: 'Campus Facilities', item: `${BASE_SITE_URL}/campus-facilities` }
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Campus Facilities', item: `${BASE_SITE_URL}/facilities` }
         ]
       },
       mainEntity: {
@@ -410,7 +466,7 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
     title: 'About Us — Leadership, Vision & Mission | UCP Bahawalpur Campus',
     description: 'Discover UCP Bahawalpur Campus: our leadership council, HEC recognized academic charters, state-of-the-art campus infrastructure, and dedication to South Punjab development.',
     keywords: 'about ucp bahawalpur, ucp bwp vision and mission, university leadership bahawalpur, punjab university constituent campus',
-    canonicalPath: '/about-us',
+    canonicalPath: '/about',
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt: 'UCP Bahawalpur Campus Leadership and Administration',
@@ -418,16 +474,16 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
     schema: {
       '@context': 'https://schema.org',
       '@type': 'AboutPage',
-      '@id': `${BASE_SITE_URL}/about-us#webpage`,
+      '@id': `${BASE_SITE_URL}/about#webpage`,
       name: 'About UCP Bahawalpur Campus',
-      url: `${BASE_SITE_URL}/about-us`,
+      url: `${BASE_SITE_URL}/about`,
       description: 'Educational history, leadership, accreditations, charter status, and mission of UCP Bahawalpur Campus.',
       isPartOf: { '@id': `${BASE_SITE_URL}/#website` },
       breadcrumb: {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_SITE_URL },
-          { '@type': 'ListItem', position: 2, name: 'About Us', item: `${BASE_SITE_URL}/about-us` }
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'About Us', item: `${BASE_SITE_URL}/about` }
         ]
       }
     }
@@ -453,5 +509,17 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt: 'Asifa Portal Architect Profile',
     robots: 'noindex, nofollow'
+  },
+
+  'not-found': {
+    title: 'Page Not Found (404) | UCP Bahawalpur Campus',
+    description: 'The requested page could not be found on the University of Central Punjab (UCP) Bahawalpur Campus official portal.',
+    keywords: 'ucp bahawalpur, 404 page not found',
+    canonicalPath: '/404',
+    ogType: 'website',
+    ogImage: DEFAULT_OG_IMAGE,
+    ogImageAlt: 'UCP Bahawalpur Campus',
+    robots: 'noindex, nofollow',
+    omitCanonical: true
   }
 };

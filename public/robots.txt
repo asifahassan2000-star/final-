@@ -5,6 +5,7 @@ User-agent: *
 Allow: /
 Disallow: /developer
 Disallow: /asifa
+Disallow: /api/
 
 # Explicit Googlebot Directives
 User-agent: Googlebot
@@ -29,5 +30,5 @@ User-agent: ClaudeBot
 Allow: /
 
 # Canonical XML Sitemaps
-Sitemap: https://ucp-bahawalpur-campus.vercel.app/sitemap.xml
-Sitemap: https://ucp-bahawalpur-campus.vercel.app/sitemap-ucp.xml
+Sitemap: https://ucpbwp.pk/sitemap.xml
+Sitemap: https://ucpbwp.pk/sitemap-ucp.xml

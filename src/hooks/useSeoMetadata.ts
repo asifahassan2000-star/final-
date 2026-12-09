@@ -67,23 +67,30 @@ export function useSeoMetadata(pageId: string, overrides?: Partial<PageSeoConfig
 
     // 4. Canonical URL resolution (Strictly enforces canonical production domain)
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
     const cleanPath = config.canonicalPath.startsWith('/')
       ? config.canonicalPath
       : `/${config.canonicalPath}`;
-    const fullCanonicalUrl = `${BASE_SITE_URL}${cleanPath === '/' ? '' : cleanPath}`;
-    canonical.setAttribute('href', fullCanonicalUrl);
+    const fullCanonicalUrl = `${BASE_SITE_URL}${cleanPath === '/' ? '/' : cleanPath}`;
+
+    if (config.omitCanonical) {
+      if (canonical) {
+        canonical.remove();
+      }
+    } else {
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonical);
+      }
+      canonical.setAttribute('href', fullCanonicalUrl);
+    }
 
     // 5. OpenGraph Tags
     setPropertyTag('og:site_name', SITE_NAME);
     setPropertyTag('og:title', config.title);
     setPropertyTag('og:description', config.description);
     setPropertyTag('og:type', config.ogType || 'website');
-    setPropertyTag('og:url', fullCanonicalUrl);
+    setPropertyTag('og:url', config.omitCanonical ? `${BASE_SITE_URL}${window.location.pathname}` : fullCanonicalUrl);
 
     const ogImg = config.ogImage || DEFAULT_OG_IMAGE;
     const resolvedOgImg = ogImg.startsWith('http')

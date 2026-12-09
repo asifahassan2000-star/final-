@@ -4,17 +4,17 @@
 
   <!-- 1. Homepage & Flagship Campus Portal -->
   <url>
-    <loc>https://ucp-bahawalpur-campus.vercel.app/</loc>
-    <lastmod>2026-10-31T00:00:00+00:00</lastmod>
+    <loc>https://ucpbwp.pk/</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.00</priority>
     <image:image>
-      <image:loc>https://ucp-bahawalpur-campus.vercel.app/assets/campus/hero_campus_night_flagship.webp</image:loc>
+      <image:loc>https://ucpbwp.pk/assets/campus/hero_campus_night_flagship.webp</image:loc>
       <image:title>University of Central Punjab UCP Bahawalpur Campus Flagship Building</image:title>
       <image:caption>Official UCP Bahawalpur Campus portal on Airport Road, Bahawalpur</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://ucp-bahawalpur-campus.vercel.app/assets/ucp-official-logo.png</image:loc>
+      <image:loc>https://ucpbwp.pk/assets/ucp-official-logo.png</image:loc>
       <image:title>UCP Official Logo</image:title>
       <image:caption>University of Central Punjab Official Seal</image:caption>
     </image:image>
@@ -22,108 +22,124 @@
 
   <!-- 2. Academic Programmes (BS & ADP) -->
   <url>
-    <loc>https://ucp-bahawalpur-campus.vercel.app/programmes</loc>
-    <lastmod>2026-10-31T00:00:00+00:00</lastmod>
+    <loc>https://ucpbwp.pk/programs</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <image:image>
-      <image:loc>https://ucp-bahawalpur-campus.vercel.app/assets/campus/computer_science_ai_lab.webp</image:loc>
+      <image:loc>https://ucpbwp.pk/assets/campus/computer_science_ai_lab.webp</image:loc>
       <image:title>UCP Bahawalpur Academic Programmes and Computing Labs</image:title>
     </image:image>
   </url>
 
   <!-- 3. Faculty Directory -->
   <url>
-    <loc>https://ucp-bahawalpur-campus.vercel.app/faculty</loc>
-    <lastmod>2026-10-31T00:00:00+00:00</lastmod>
+    <loc>https://ucpbwp.pk/faculty</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
-      <image:loc>https://ucp-bahawalpur-campus.vercel.app/assets/campus/faculty_office_mentorship.webp</image:loc>
+      <image:loc>https://ucpbwp.pk/assets/campus/faculty_office_mentorship.webp</image:loc>
       <image:title>UCP Bahawalpur Faculty Directory and Professors</image:title>
     </image:image>
   </url>
 
-  <!-- 4. Fee Structure & Tuition -->
+  <!-- 4. Admissions & Campus Visit -->
   <url>
-    <loc>https://ucp-bahawalpur-campus.vercel.app/fee-structure</loc>
-    <lastmod>2026-10-31T00:00:00+00:00</lastmod>
+    <loc>https://ucpbwp.pk/admissions</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
 
-  <!-- 5. Scholarships & Financial Aid -->
+  <!-- 5. Fee Structure & Tuition -->
   <url>
-    <loc>https://ucp-bahawalpur-campus.vercel.app/scholarships</loc>
-    <lastmod>2026-10-31T00:00:00+00:00</lastmod>
+    <loc>https://ucpbwp.pk/fee-structure</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+
+  <!-- 6. Scholarships & Financial Aid -->
+  <url>
+    <loc>https://ucpbwp.pk/scholarship</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
-      <image:loc>https://ucp-bahawalpur-campus.vercel.app/assets/campus/convocation_hall_ceremony.webp</image:loc>
+      <image:loc>https://ucpbwp.pk/assets/campus/convocation_hall_ceremony.webp</image:loc>
       <image:title>UCP Bahawalpur Scholarships and Academic Honors</image:title>
     </image:image>
   </url>
 
-  <!-- 6. Campus Facilities & Labs -->
+  <!-- 7. Campus Facilities & Labs -->
   <url>
-    <loc>https://ucp-bahawalpur-campus.vercel.app/campus-facilities</loc>
-    <lastmod>2026-10-31T00:00:00+00:00</lastmod>
+    <loc>https://ucpbwp.pk/facilities</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.90</priority>
     <image:image>
-      <image:loc>https://ucp-bahawalpur-campus.vercel.app/assets/campus/central_library_modern.webp</image:loc>
+      <image:loc>https://ucpbwp.pk/assets/campus/central_library_modern.webp</image:loc>
       <image:title>UCP Bahawalpur Central Library and High-Tech Labs</image:title>
     </image:image>
   </url>
 
-  <!-- 7. Campus Life & Student Societies -->
+  <!-- 8. Campus Life & Student Societies -->
   <url>
-    <loc>https://ucp-bahawalpur-campus.vercel.app/campus-life</loc>
-    <lastmod>2026-10-31T00:00:00+00:00</lastmod>
+    <loc>https://ucpbwp.pk/campus-life</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
-      <image:loc>https://ucp-bahawalpur-campus.vercel.app/assets/campus-life/jeep-rally-main.jpg</image:loc>
+      <image:loc>https://ucpbwp.pk/assets/campus-life/jeep-rally-main.jpg</image:loc>
       <image:title>UCP Bahawalpur Campus Life and Student Activities</image:title>
     </image:image>
   </url>
 
-  <!-- 8. About Us & Leadership -->
+  <!-- 9. About Us & Leadership -->
   <url>
-    <loc>https://ucp-bahawalpur-campus.vercel.app/about-us</loc>
-    <lastmod>2026-10-31T00:00:00+00:00</lastmod>
+    <loc>https://ucpbwp.pk/about</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
 
-  <!-- 9. Institutional Legacy -->
+  <!-- 10. Contact Us & Campus Location -->
   <url>
-    <loc>https://ucp-bahawalpur-campus.vercel.app/legacy</loc>
-    <lastmod>2026-10-31T00:00:00+00:00</lastmod>
+    <loc>https://ucpbwp.pk/contact</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+
+  <!-- 11. Institutional Legacy -->
+  <url>
+    <loc>https://ucpbwp.pk/legacy</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://ucp-bahawalpur-campus.vercel.app/assets/campus/historic_founders_hall.webp</image:loc>
+      <image:loc>https://ucpbwp.pk/assets/campus/historic_founders_hall.webp</image:loc>
       <image:title>UCP Bahawalpur 40-Year Educational Legacy</image:title>
     </image:image>
   </url>
 
-  <!-- 10. Academic Calendar -->
+  <!-- 12. Academic Calendar -->
   <url>
-    <loc>https://ucp-bahawalpur-campus.vercel.app/calendar</loc>
-    <lastmod>2026-10-31T00:00:00+00:00</lastmod>
+    <loc>https://ucpbwp.pk/calendar</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
-  <!-- 11. CNN Academy International Partnership -->
+  <!-- 13. CNN Academy International Partnership -->
   <url>
-    <loc>https://ucp-bahawalpur-campus.vercel.app/cnn-academy</loc>
-    <lastmod>2026-10-31T00:00:00+00:00</lastmod>
+    <loc>https://ucpbwp.pk/cnn-academy</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.80</priority>
     <image:image>
-      <image:loc>https://ucp-bahawalpur-campus.vercel.app/assets/campus/broadcast_media_studio.webp</image:loc>
+      <image:loc>https://ucpbwp.pk/assets/campus/broadcast_media_studio.webp</image:loc>
       <image:title>UCP Bahawalpur CNN Academy Media Partnership</image:title>
     </image:image>
   </url>

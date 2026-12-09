@@ -33,7 +33,7 @@ app.use((req, res, next) => {
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   res.setHeader(
     'Content-Security-Policy',
-    "default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https: https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https: https://ik.imagekit.io https://images.unsplash.com https://i.ibb.co https://ibb.co https://upload.wikimedia.org https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://www.openstreetmap.org https://ucp.edu.pk; connect-src 'self' https: wss: https://generativelanguage.googleapis.com https://*.googleapis.com https://ucp-bahawalpur-campus.vercel.app https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://www.openstreetmap.org https://vitals.vercel-insights.com; frame-src 'self' https: https://*.google.com https://*.openstreetmap.org https://www.openstreetmap.org https://maps.google.com; media-src 'self' data: blob: https://ik.imagekit.io; object-src 'none'; base-uri 'self'; form-action 'self' https://admissions.ucpcolleges.pgc.edu https://mcom.pgc.edu.pk"
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https: https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https: https://ik.imagekit.io https://images.unsplash.com https://i.ibb.co https://ibb.co https://upload.wikimedia.org https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://www.openstreetmap.org https://ucp.edu.pk; connect-src 'self' https: wss: https://generativelanguage.googleapis.com https://*.googleapis.com https://ucpbwp.pk https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://www.openstreetmap.org https://vitals.vercel-insights.com; frame-src 'self' https: https://*.google.com https://*.openstreetmap.org https://www.openstreetmap.org https://maps.google.com; media-src 'self' data: blob: https://ik.imagekit.io; object-src 'none'; base-uri 'self'; form-action 'self' https://admissions.ucpcolleges.pgc.edu https://mcom.pgc.edu.pk"
   );
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -204,14 +204,17 @@ UCP Bahawalpur Campus Knowledge:
   * Semester Working Days: Total 118 days (16 Sundays, 5 holidays, 97 teaching days; Nov: 13, Dec: 26, Jan: 26, Feb: 23, Mar: 9).
   * University Instructions: Student trips and extracurricular activities must not be arranged at the expense of regular classes; Principal is responsible for makeup sessions; no calendar changes for individual campus.
 - Exact Navigation Links: When recommending or providing links, use the exact routes:
-  * Academic Calendar: #calendar (e.g. [Academic Calendar](#calendar))
-  * Degree Programmes: #programmes (e.g. [Explore Programmes](#programmes))
-  * Fee Structure: #fee-structure (e.g. [Fee Structure](#fee-structure))
-  * Scholarships: #scholarships (e.g. [Scholarships](#scholarships))
-  * Faculty: #faculty (e.g. [Meet Faculty](#faculty))
-  * Campus Facilities: #facilities (e.g. [Campus Facilities](#facilities))
-  * Legacy & Heritage: #legacy (e.g. [Our Legacy](#legacy))
-  * Campus Life: #campus-life (e.g. [Campus Life](#campus-life))
+  * Academic Calendar: /calendar (e.g. [Academic Calendar](/calendar))
+  * Degree Programmes: /programs (e.g. [Explore Programmes](/programs))
+  * Fee Structure: /fee-structure (e.g. [Fee Structure](/fee-structure))
+  * Scholarships: /scholarship (e.g. [Scholarships](/scholarship))
+  * Faculty: /faculty (e.g. [Meet Faculty](/faculty))
+  * Campus Facilities: /facilities (e.g. [Campus Facilities](/facilities))
+  * Admissions: /admissions (e.g. [Admissions](/admissions))
+  * About Us: /about (e.g. [About Us](/about))
+  * Contact Us: /contact (e.g. [Contact Us](/contact))
+  * Legacy & Heritage: /legacy (e.g. [Our Legacy](/legacy))
+  * Campus Life: /campus-life (e.g. [Campus Life](/campus-life))
   * Online Admission Portal: https://admissions.ucpcolleges.pgc.edu/login?returnUrl=%2Flogin%3FreturnUrl%3D%252F
 - Admissions rule: If asking about admissions, mention online admission portal is open and offer guidance.
 - Developer, Creator & Attribution rule: ONLY when someone asks who built/made/created you, who made this chatbot, or who made/built/developed/founded this website, provide the exact enhanced responses. Never mention Asifa unless specifically asked.

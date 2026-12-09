@@ -209,7 +209,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "what courses"
     ],
     category: "academics",
-    actionLink: { label: "Explore All Programmes 📚", url: "#programmes" },
+    actionLink: { label: "Explore All Programmes 📚", url: "/programs" },
     suggestions: ["BS Computer Science 💻", "ADP AI 🤖", "BBA 📊", "Fee Structure 💰"]
   },
 
@@ -275,7 +275,7 @@ export const UCP_KNOWLEDGE_BASE = [
     ],
     category: "academics",
     isAdmissionRelated: true,
-    actionLink: { label: "View BSCS Details 💻", url: "#programmes?category=Computing%20%26%20Technology&program=bs-computer-science" },
+    actionLink: { label: "View BSCS Details 💻", url: "/programs?category=Computing%20%26%20Technology&program=bs-computer-science" },
     suggestions: ["BSCS Fee 💰", "ADP Computer Science 🖥️", "Open Admission Form 📝"]
   },
 
@@ -293,7 +293,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "machine learning"
     ],
     category: "academics",
-    actionLink: { label: "View ADP AI Curriculum 🤖", url: "#programmes?category=Computing%20%26%20Technology&program=adp-artificial-intelligence" },
+    actionLink: { label: "View ADP AI Curriculum 🤖", url: "/programs?category=Computing%20%26%20Technology&program=adp-artificial-intelligence" },
     suggestions: ["ADP AI Fee 💰", "BS Computer Science 💻", "How to Apply 📝"]
   },
 
@@ -310,7 +310,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "se program"
     ],
     category: "academics",
-    actionLink: { label: "View ADP SE Details 💻", url: "#programmes?category=Computing%20%26%20Technology&program=adp-software-engineering" },
+    actionLink: { label: "View ADP SE Details 💻", url: "/programs?category=Computing%20%26%20Technology&program=adp-software-engineering" },
     suggestions: ["Computing Fee 💰", "BSCS Details 💻", "Admissions 📝"]
   },
 
@@ -328,7 +328,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "big data"
     ],
     category: "academics",
-    actionLink: { label: "Explore Computing Programs 💻", url: "#programmes?category=Computing%20%26%20Technology" },
+    actionLink: { label: "Explore Computing Programs 💻", url: "/programs?category=Computing%20%26%20Technology" },
     suggestions: ["Fee Structure 💰", "BS Computer Science 💻", "Apply Now 📝"]
   },
 
@@ -347,7 +347,7 @@ export const UCP_KNOWLEDGE_BASE = [
     ],
     category: "academics",
     isAdmissionRelated: true,
-    actionLink: { label: "View BBA Curriculum 📊", url: "#programmes?category=Business&program=bba" },
+    actionLink: { label: "View BBA Curriculum 📊", url: "/programs?category=Business&program=bba" },
     suggestions: ["BBA Fee 💰", "Accounting & Finance 📊", "Open Admission Form 📝"]
   },
 
@@ -367,7 +367,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "acca"
     ],
     category: "academics",
-    actionLink: { label: "View Accounting & Finance 💼", url: "#programmes?category=Business&program=bs-accounting-finance" },
+    actionLink: { label: "View Accounting & Finance 💼", url: "/programs?category=Business&program=bs-accounting-finance" },
     suggestions: ["Fee Structure 💰", "BBA Details 📊", "Apply Online 📝"]
   },
 
@@ -383,7 +383,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "analytics"
     ],
     category: "academics",
-    actionLink: { label: "View Business Analytics 📉", url: "#programmes?category=Business&program=bs-business-analytics" },
+    actionLink: { label: "View Business Analytics 📉", url: "/programs?category=Business&program=bs-business-analytics" },
     suggestions: ["Fee Breakdown 💰", "BBA 📊", "Apply Now 📝"]
   },
 
@@ -407,7 +407,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "pre medical"
     ],
     category: "academics",
-    actionLink: { label: "View Science Degrees 🧬", url: "#programmes?category=Science" },
+    actionLink: { label: "View Science Degrees 🧬", url: "/programs?category=Science" },
     suggestions: ["Biotech Details 🧬", "Science Fee 💰", "Admissions 📝"]
   },
 
@@ -428,7 +428,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "social sciences"
     ],
     category: "academics",
-    actionLink: { label: "View Humanities Degrees 📚", url: "#programmes?category=Humanities%20%26%20Social%20Sciences" },
+    actionLink: { label: "View Humanities Degrees 📚", url: "/programs?category=Humanities%20%26%20Social%20Sciences" },
     suggestions: ["BS Psychology 🧠", "BS English 📖", "Fee Details 💵"]
   },
 
@@ -469,7 +469,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "dues"
     ],
     category: "fee",
-    actionLink: { label: "Official Fee Structure", url: "#fee-structure" },
+    actionLink: { label: "Official Fee Structure", url: "/fee-structure" },
     suggestions: ["Scholarships 🏆", "PGC Discount 🎓", "Open Admission Form 📝"]
   },
 
@@ -491,7 +491,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "free education"
     ],
     category: "scholarships",
-    actionLink: { label: "View Scholarships Details", url: "#scholarships" },
+    actionLink: { label: "View Scholarships Details", url: "/scholarship" },
     suggestions: ["Eligibility for 50% 🏅", "Fee Structure 💰", "Apply Now 📝"]
   },
 
@@ -556,7 +556,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "owner"
     ],
     category: "leadership",
-    actionLink: { label: "Read Chairman's Message", url: "#welcome-ucp-section" },
+    actionLink: { label: "Read Chairman's Message", url: "/#welcome-ucp-section" },
     suggestions: ["Director Message 👔", "Campus Overview 🏛️", "Degree Roadmaps 📚"]
   },
 
@@ -574,7 +574,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "campus director"
     ],
     category: "leadership",
-    actionLink: { label: "View Director Profile", url: "#our-campus-section" },
+    actionLink: { label: "View Director Profile", url: "/#our-campus-section" },
     suggestions: ["Principal Message 🎓", "Leadership Profiles 👔", "Admissions 📝"]
   },
 
@@ -626,7 +626,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "who teaches"
     ],
     category: "faculty",
-    actionLink: { label: "Meet the Faculty", url: "#faculty" },
+    actionLink: { label: "Meet the Faculty", url: "/faculty" },
     suggestions: ["All Programs 🎓", "Computing Faculty 💻", "Admissions 📝"]
   },
 
@@ -648,7 +648,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "galas"
     ],
     category: "campus",
-    actionLink: { label: "Explore Campus Life", url: "#campus-life" },
+    actionLink: { label: "Explore Campus Life", url: "/campus-life" },
     suggestions: ["Facilities 🏛️", "Northern Tour 🏔️", "Admissions 📝"]
   },
 
@@ -692,7 +692,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "hostel"
     ],
     category: "campus",
-    actionLink: { label: "View Campus Facilities", url: "#facilities" },
+    actionLink: { label: "View Campus Facilities", url: "/facilities" },
     suggestions: ["Transport Routes 🚍", "Location Map 📍", "Admissions 📝"]
   },
 
@@ -730,7 +730,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "chairman of the library"
     ],
     category: "Library & Student Services",
-    actionLink: { label: "Campus Facilities 📚", url: "#facilities" },
+    actionLink: { label: "Campus Facilities 📚", url: "/facilities" },
     suggestions: ["Book Borrowing Rules 📚", "How many books can I borrow? 📖", "Campus Facilities 🔬"]
   },
 
@@ -760,7 +760,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "return all borrowed books"
     ],
     category: "Library & Student Services",
-    actionLink: { label: "Campus Facilities 📚", url: "#facilities" },
+    actionLink: { label: "Campus Facilities 📚", url: "/facilities" },
     suggestions: ["How to Get Library Card 💳", "Campus Facilities 🔬", "Degree Programmes 🎓"]
   },
 
@@ -787,7 +787,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "academic calendar fall 2026"
     ],
     category: "Academic Calendar",
-    actionLink: { label: "View Academic Calendar 📅", url: "#calendar" },
+    actionLink: { label: "View Academic Calendar 📅", url: "/calendar" },
     suggestions: ["Midterms Schedule 📝", "Final Exams Schedule 📑", "Attendance Requirement 📋"]
   },
 
@@ -816,7 +816,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "when is the last day of fall 2026 classes"
     ],
     category: "Academic Calendar",
-    actionLink: { label: "View Academic Calendar 📅", url: "#calendar" },
+    actionLink: { label: "View Academic Calendar 📅", url: "/calendar" },
     suggestions: ["Midterm Exams 📝", "Final Exams 📑", "Spring 2027 Registration 🌱"]
   },
 
@@ -845,7 +845,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "mids"
     ],
     category: "Academic Calendar",
-    actionLink: { label: "View Academic Calendar 📅", url: "#calendar" },
+    actionLink: { label: "View Academic Calendar 📅", url: "/calendar" },
     suggestions: ["Final Exams Schedule 📑", "Attendance Policy 📋", "Results Announcement 📊"]
   },
 
@@ -869,7 +869,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "when does the final examination period finish"
     ],
     category: "Academic Calendar",
-    actionLink: { label: "View Academic Calendar 📅", url: "#calendar" },
+    actionLink: { label: "View Academic Calendar 📅", url: "/calendar" },
     suggestions: ["Results Date 📊", "Midterm Exams 📝", "Spring 2027 Registration 🌱"]
   },
 
@@ -893,7 +893,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "attendance"
     ],
     category: "Academic Calendar",
-    actionLink: { label: "View Academic Calendar 📅", url: "#calendar" },
+    actionLink: { label: "View Academic Calendar 📅", url: "/calendar" },
     suggestions: ["Midterms Schedule 📝", "Course Withdrawal ⚠️", "Final Exams 📑"]
   },
 
@@ -919,7 +919,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "gazetted holidays"
     ],
     category: "Academic Calendar",
-    actionLink: { label: "View Academic Calendar 📅", url: "#calendar" },
+    actionLink: { label: "View Academic Calendar 📅", url: "/calendar" },
     suggestions: ["Semester Dates 📅", "Midterm Exams 📝", "Final Exams 📑"]
   },
 
@@ -937,7 +937,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "withdraw deadline"
     ],
     category: "Academic Calendar",
-    actionLink: { label: "View Academic Calendar 📅", url: "#calendar" },
+    actionLink: { label: "View Academic Calendar 📅", url: "/calendar" },
     suggestions: ["Attendance Policy 📋", "Final Exams 📑", "Results Date 📊"]
   },
 
@@ -958,7 +958,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "grades"
     ],
     category: "Academic Calendar",
-    actionLink: { label: "View Academic Calendar 📅", url: "#calendar" },
+    actionLink: { label: "View Academic Calendar 📅", url: "/calendar" },
     suggestions: ["Spring 2027 Registration 🌱", "Final Exams Schedule 📑", "Academic Calendar 📅"]
   },
 
@@ -977,7 +977,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "spring registration"
     ],
     category: "Academic Calendar",
-    actionLink: { label: "View Academic Calendar 📅", url: "#calendar" },
+    actionLink: { label: "View Academic Calendar 📅", url: "/calendar" },
     suggestions: ["Fall 2026 Results 📊", "Academic Calendar 📅", "Fee Structure 💰"]
   },
 
@@ -1001,7 +1001,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "semester working schedule"
     ],
     category: "Academic Calendar",
-    actionLink: { label: "View Academic Calendar 📅", url: "#calendar" },
+    actionLink: { label: "View Academic Calendar 📅", url: "/calendar" },
     suggestions: ["Semester Dates 📅", "Midterm Exams 📝", "Holidays 🏖️"]
   },
 
@@ -1020,7 +1020,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "university instructions calendar"
     ],
     category: "Academic Calendar",
-    actionLink: { label: "View Academic Calendar 📅", url: "#calendar" },
+    actionLink: { label: "View Academic Calendar 📅", url: "/calendar" },
     suggestions: ["Attendance Policy 📋", "Semester Dates 📅", "Campus Life 🎪"]
   },
 
@@ -1057,7 +1057,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "what is ucp"
     ],
     category: "about",
-    actionLink: { label: "Explore Our Legacy ⭐", url: "#legacy" },
+    actionLink: { label: "Explore Our Legacy ⭐", url: "/legacy" },
     suggestions: ["Degree Programmes 🎓", "Admissions 📝", "Location 📍"]
   },
 
@@ -1078,7 +1078,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "leadership team"
     ],
     category: "leadership",
-    actionLink: { label: "View Leadership Profiles 👔", url: "#leadership" },
+    actionLink: { label: "View Leadership Profiles 👔", url: "/#leadership-section" },
     suggestions: ["Principal Message 🎓", "Faculty Details 👨‍🏫", "Admissions 📝"]
   },
 
@@ -1099,7 +1099,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "background"
     ],
     category: "about",
-    actionLink: { label: "Explore Campus Legacy ⭐", url: "#legacy" },
+    actionLink: { label: "Explore Campus Legacy ⭐", url: "/legacy" },
     suggestions: ["Campus Leadership 🏛️", "Degree Programmes 🎓", "Admissions 📝"]
   },
 
@@ -1125,7 +1125,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "infrastructure"
     ],
     category: "campus",
-    actionLink: { label: "Explore Campus Facilities 🚌", url: "#facilities" },
+    actionLink: { label: "Explore Campus Facilities 🚌", url: "/facilities" },
     suggestions: ["Degree Programmes 🎓", "Admissions 📝", "Contact Campus 📞"]
   },
 
@@ -1147,7 +1147,7 @@ export const UCP_KNOWLEDGE_BASE = [
       "market demand"
     ],
     category: "academics",
-    actionLink: { label: "Explore Degree Catalog 🚀", url: "#programmes" },
+    actionLink: { label: "Explore Degree Catalog 🚀", url: "/programs" },
     suggestions: ["Degree Programmes 🎓", "Eligibility Criteria 📋", "Open Admission Form 📝"]
   }
 ];

@@ -45,6 +45,9 @@ const loadCnnAcademyPage = () => import('./components/CnnAcademyPage').then(m =>
 const loadAcademicCalendarSection = () => import('./components/AcademicCalendarSection').then(m => ({ default: m.AcademicCalendarSection }));
 const loadCampusFacilitiesPage = () => import('./components/CampusFacilitiesPage').then(m => ({ default: m.CampusFacilitiesPage }));
 const loadAboutUsPage = () => import('./components/AboutUsPage').then(m => ({ default: m.AboutUsPage }));
+const loadAdmissionsPage = () => import('./components/AdmissionsPage').then(m => ({ default: m.AdmissionsPage }));
+const loadContactPage = () => import('./components/ContactPage').then(m => ({ default: m.ContactPage }));
+const loadNotFoundPage = () => import('./components/NotFoundPage').then(m => ({ default: m.NotFoundPage }));
 const loadAsifaSecretPage = () => import('./components/AsifaSecretPage').then(m => ({ default: m.AsifaSecretPage }));
 
 const FacultyPage = React.lazy(loadFacultyPage);
@@ -57,6 +60,9 @@ const CnnAcademyPage = React.lazy(loadCnnAcademyPage);
 const AcademicCalendarSection = React.lazy(loadAcademicCalendarSection);
 const CampusFacilitiesPage = React.lazy(loadCampusFacilitiesPage);
 const AboutUsPage = React.lazy(loadAboutUsPage);
+const AdmissionsPage = React.lazy(loadAdmissionsPage);
+const ContactPage = React.lazy(loadContactPage);
+const NotFoundPage = React.lazy(loadNotFoundPage);
 const AsifaSecretPage = React.lazy(loadAsifaSecretPage);
 
 export const preloadSubpages = () => {
@@ -69,70 +75,214 @@ export const preloadSubpages = () => {
   loadAcademicCalendarSection();
   loadCampusFacilitiesPage();
   loadAboutUsPage();
+  loadAdmissionsPage();
+  loadContactPage();
 };
 
-export type PageId = 'home' | 'faculty' | 'programmes' | 'legacy' | 'campus-life' | 'scholarships' | 'fee-structure' | 'cnn-academy' | 'calendar' | 'campus-facilities' | 'about-us' | 'developer';
+export type PageId =
+  | 'home'
+  | 'faculty'
+  | 'programmes'
+  | 'legacy'
+  | 'campus-life'
+  | 'scholarships'
+  | 'fee-structure'
+  | 'cnn-academy'
+  | 'calendar'
+  | 'campus-facilities'
+  | 'about-us'
+  | 'admissions'
+  | 'contact'
+  | 'developer'
+  | 'not-found';
 
-const getPageFromHash = (): PageId => {
-  if (typeof window === 'undefined') return 'home';
-  const pathname = (window.location.pathname || '').replace(/^\/+|\/+$/g, '').toLowerCase();
-  const pathSegments = pathname.split('/').filter(Boolean);
-  const lastPathSegment = pathSegments[pathSegments.length - 1] || '';
+export const PAGE_TO_PATH: Record<Exclude<PageId, 'not-found'>, string> = {
+  home: '/',
+  faculty: '/faculty',
+  programmes: '/programs',
+  legacy: '/legacy',
+  'campus-life': '/campus-life',
+  scholarships: '/scholarship',
+  'fee-structure': '/fee-structure',
+  'cnn-academy': '/cnn-academy',
+  calendar: '/calendar',
+  'campus-facilities': '/facilities',
+  'about-us': '/about',
+  admissions: '/admissions',
+  contact: '/contact',
+  developer: '/developer',
+};
 
-  const rawHash = (window.location.hash || '').replace(/^#\/?/, '').toLowerCase();
-  // Strip query parameters if present (e.g. #programmes?category=...)
-  const hash = rawHash.split('?')[0].split('#')[0].trim();
-  const hashSegments = hash.split('/').filter(Boolean);
-  const lastHashSegment = hashSegments[hashSegments.length - 1] || '';
+const HOMEPAGE_ANCHORS = new Set([
+  'top',
+  'welcome-ucp-section',
+  'leadership',
+  'leadership-section',
+  'faculties-section',
+  'what-we-offer',
+  'faculty-section',
+  'our-campus-section',
+  'about-section',
+  'facilities-section',
+  'campus-section',
+  'beyond-the-classroom-section',
+  'vision-rankings-section',
+  'admissions-section',
+  'closing-campus-section',
+  'location-section',
+  'campus-location-section',
+  'contact-section',
+  'footer-section',
+  'scholarship-calculator',
+  'scholarships-section',
+  'bs-programmes',
+  'adp-programmes',
+  'finder-section',
+  'programs-section',
+  'academic-programmes-section',
+  'stats-section',
+]);
 
-  const matchTarget = (target: string): PageId | null => {
-    if (!target) return null;
-    if (
-      target === 'developer' ||
-      target === 'asifa' ||
-      target.startsWith('developer') ||
-      target.startsWith('asifa') ||
-      target.includes('developer') ||
-      target.includes('asifa')
-    ) {
-      return 'developer';
+const matchTargetToPageId = (target: string): PageId | null => {
+  if (!target) return null;
+  const clean = target.trim().toLowerCase();
+  if (clean === 'home' || clean === 'index.html') return 'home';
+  if (clean === 'developer' || clean === 'asifa') return 'developer';
+  if (['campus-facilities', 'facilities', 'facility', 'labs'].includes(clean)) return 'campus-facilities';
+  if (['about-us', 'about'].includes(clean)) return 'about-us';
+  if (['programs', 'programmes', 'academics', 'academic', 'courses', 'degrees'].includes(clean)) return 'programmes';
+  if (['faculty', 'teachers', 'professors'].includes(clean)) return 'faculty';
+  if (['legacy', 'our-legacy', 'history'].includes(clean)) return 'legacy';
+  if (['campus-life', 'campuslife', 'student-life'].includes(clean)) return 'campus-life';
+  if (['scholarship', 'scholarships'].includes(clean)) return 'scholarships';
+  if (['fee-structure', 'fees', 'fee', 'fee-calculator', 'tuition'].includes(clean)) return 'fee-structure';
+  if (['admissions', 'admission'].includes(clean)) return 'admissions';
+  if (['contact', 'contact-us'].includes(clean)) return 'contact';
+  if (['calendar', 'academic-calendar'].includes(clean)) return 'calendar';
+  if (clean === 'cnn-academy') return 'cnn-academy';
+  return null;
+};
+
+interface ResolvedRoute {
+  page: PageId;
+  programId: string | null;
+  category: string | null;
+  anchorId: string | null;
+  shouldNormalizeUrl: boolean;
+}
+
+const resolveRouteFromLocation = (): ResolvedRoute => {
+  if (typeof window === 'undefined') {
+    return { page: 'home', programId: null, category: null, anchorId: null, shouldNormalizeUrl: false };
+  }
+
+  const rawPathname = window.location.pathname || '/';
+  const pathname = rawPathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  const searchParams = new URLSearchParams(window.location.search || '');
+
+  const rawHash = (window.location.hash || '').replace(/^#\/?/, '');
+  const [hashBaseRaw, hashQuery = ''] = rawHash.split('?');
+  const hashBase = (hashBaseRaw || '').split('#')[0].trim().toLowerCase();
+  const hashParams = new URLSearchParams(hashQuery);
+
+  const programId =
+    searchParams.get('program') ||
+    searchParams.get('prog') ||
+    hashParams.get('program') ||
+    hashParams.get('prog') ||
+    null;
+
+  const category =
+    searchParams.get('category') ||
+    searchParams.get('cat') ||
+    hashParams.get('category') ||
+    hashParams.get('cat') ||
+    null;
+
+  const pageQuery = searchParams.get('page');
+
+  // 1. Check clean or aliased pathname first (root '/' has empty pathname)
+  if (pathname && pathname !== 'index.html') {
+    const matchedPath = matchTargetToPageId(pathname);
+    if (matchedPath) {
+      const canonicalPath = PAGE_TO_PATH[matchedPath as Exclude<PageId, 'not-found'>];
+      const needsNormalize =
+        rawPathname !== canonicalPath || Boolean(window.location.hash && !HOMEPAGE_ANCHORS.has(hashBase));
+      return {
+        page: matchedPath,
+        programId,
+        category,
+        anchorId: matchedPath === 'home' && HOMEPAGE_ANCHORS.has(hashBase) ? hashBase : null,
+        shouldNormalizeUrl: needsNormalize,
+      };
     }
-    if (target === 'campus-facilities' || target === 'facilities' || target === 'facility' || target === 'labs') return 'campus-facilities';
-    if (target === 'about-us' || target === 'about') return 'about-us';
-    if (target === 'programmes' || target === 'programs' || target === 'academics' || target === 'academic' || target === 'courses' || target === 'degrees') return 'programmes';
-    if (target === 'faculty' || target === 'teachers' || target === 'professors') return 'faculty';
-    if (target === 'legacy' || target === 'our-legacy' || target === 'history') return 'legacy';
-    if (target === 'campus-life' || target === 'campuslife' || target === 'student-life') return 'campus-life';
-    if (target === 'scholarships' || target === 'scholarship') return 'scholarships';
-    if (target === 'fee-structure' || target === 'fees' || target === 'fee' || target === 'fee-calculator' || target === 'tuition') return 'fee-structure';
-    if (target === 'calendar' || target === 'academic-calendar') return 'calendar';
-    if (target === 'cnn-academy') return 'cnn-academy';
-    return null;
+
+    // Any unknown non-root path renders genuine 404 Not Found state
+    return { page: 'not-found', programId: null, category: null, anchorId: null, shouldNormalizeUrl: false };
+  }
+
+  // 2. Check legacy ?page= query string
+  if (pageQuery) {
+    const matchedQueryPage = matchTargetToPageId(pageQuery);
+    if (matchedQueryPage) {
+      return {
+        page: matchedQueryPage,
+        programId,
+        category,
+        anchorId: null,
+        shouldNormalizeUrl: true,
+      };
+    }
+    return { page: 'not-found', programId: null, category: null, anchorId: null, shouldNormalizeUrl: false };
+  }
+
+  // 3. Check homepage anchor hashes (e.g., /#leadership-section) vs legacy hash routes (e.g., /#faculty)
+  if (hashBase) {
+    if (HOMEPAGE_ANCHORS.has(hashBase)) {
+      const mappedAnchor = hashBase === 'leadership' ? 'leadership-section' : hashBase;
+      return { page: 'home', programId, category, anchorId: mappedAnchor, shouldNormalizeUrl: false };
+    }
+    const matchedHashPage = matchTargetToPageId(hashBase);
+    if (matchedHashPage) {
+      return {
+        page: matchedHashPage,
+        programId,
+        category,
+        anchorId: null,
+        shouldNormalizeUrl: true,
+      };
+    }
+  }
+
+  return {
+    page: 'home',
+    programId,
+    category,
+    anchorId: null,
+    shouldNormalizeUrl: rawPathname === '/index.html',
   };
-
-  return (
-    matchTarget(lastPathSegment) ||
-    matchTarget(pathname) ||
-    matchTarget(lastHashSegment) ||
-    matchTarget(hash) ||
-    'home'
-  );
 };
 
-const getInitialProgramParam = (): string | null => {
-  if (typeof window === 'undefined') return null;
-  const rawHash = window.location.hash || '';
-  const hashQuery = rawHash.includes('?') ? rawHash.split('?')[1] : '';
-  const hashParams = new URLSearchParams(hashQuery);
-  return hashParams.get('program') || hashParams.get('prog') || null;
-};
-
-const getInitialCategoryParam = (): string | null => {
-  if (typeof window === 'undefined') return null;
-  const rawHash = window.location.hash || '';
-  const hashQuery = rawHash.includes('?') ? rawHash.split('?')[1] : '';
-  const hashParams = new URLSearchParams(hashQuery);
-  return hashParams.get('category') || hashParams.get('cat') || null;
+const buildCleanUrl = (
+  page: PageId,
+  options?: { programId?: string | null; category?: string | null }
+): string => {
+  if (page === 'not-found') {
+    return typeof window !== 'undefined' ? window.location.pathname : '/404';
+  }
+  const basePath = PAGE_TO_PATH[page];
+  if (page === 'programmes') {
+    const params = new URLSearchParams();
+    if (options?.category && options.category !== 'All') {
+      params.set('category', options.category);
+    }
+    if (options?.programId) {
+      params.set('program', options.programId);
+    }
+    const qs = params.toString();
+    return qs ? `${basePath}?${qs}` : basePath;
+  }
+  return basePath;
 };
 
 // Lazy-loaded Modals & Chatbot for zero upfront overhead
@@ -145,11 +295,12 @@ const UcpInfoModal = React.lazy(() => import('./components/UcpInfoModal').then(m
 const UcpChatbot = React.lazy(() => import('./components/UcpChatbot').then(m => ({ default: m.UcpChatbot })));
 
 export default function App() {
-  // Navigation / Page state initialized from URL hash or query for direct access and refresh
-  const [currentPage, setCurrentPage] = useState<PageId>(getPageFromHash);
+  const initialRoute = resolveRouteFromLocation();
+  // Navigation / Page state initialized from clean URL path, query, or legacy hash
+  const [currentPage, setCurrentPage] = useState<PageId>(initialRoute.page);
   const [facultyCategory, setFacultyCategory] = useState<string>('all');
-  const [selectedProgrammeId, setSelectedProgrammeId] = useState<string | null>(getInitialProgramParam);
-  const [selectedProgrammeCategory, setSelectedProgrammeCategory] = useState<string | null>(getInitialCategoryParam);
+  const [selectedProgrammeId, setSelectedProgrammeId] = useState<string | null>(initialRoute.programId);
+  const [selectedProgrammeCategory, setSelectedProgrammeCategory] = useState<string | null>(initialRoute.category);
   const [scholarshipSectionId, setScholarshipSectionId] = useState<string | null>(null);
 
   // Modal states
@@ -268,18 +419,17 @@ export default function App() {
     };
   }, [currentPage]);
 
-  // Helper to sync page and history hash for instant client navigation
-  const navigateToPage = (newPage: PageId) => {
+  // Helper to sync page and clean path-based browser URL for instant client navigation
+  const navigateToPage = (
+    newPage: PageId,
+    options?: { programId?: string | null; category?: string | null }
+  ) => {
     scrollToTopInstant();
     setCurrentPage(newPage);
-    if (newPage === 'home') {
-      window.history.pushState(null, '', '/');
-    } else if (newPage === 'developer') {
-      window.history.pushState(null, '', '/developer');
-    } else if (newPage === 'campus-facilities') {
-      window.history.pushState(null, '', '/campus-facilities');
-    } else {
-      window.history.pushState(null, '', `#${newPage}`);
+    const targetUrl = buildCleanUrl(newPage, options);
+    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (currentUrl !== targetUrl) {
+      window.history.pushState(null, '', targetUrl);
     }
     requestAnimationFrame(() => scrollToTopInstant());
   };
@@ -310,7 +460,7 @@ export default function App() {
   const handleOpenProgrammesPage = (progId?: string, category?: string) => {
     setSelectedProgrammeId(progId || null);
     setSelectedProgrammeCategory(category || null);
-    navigateToPage('programmes');
+    navigateToPage('programmes', { programId: progId || null, category: category || null });
   };
 
   const handleOpenProgrammesFromFaculty = (facultyId?: string) => {
@@ -359,6 +509,16 @@ export default function App() {
     navigateToPage('about-us');
   };
 
+  const handleOpenAdmissionsPage = () => {
+    setSelectedProgrammeId(null);
+    navigateToPage('admissions');
+  };
+
+  const handleOpenContactPage = () => {
+    setSelectedProgrammeId(null);
+    navigateToPage('contact');
+  };
+
   const handleOpenFacultyPage = (cat: string = 'all') => {
     setFacultyCategory(cat);
     setSelectedProgrammeId(null);
@@ -372,6 +532,7 @@ export default function App() {
 
   const handleBackToHome = () => {
     setSelectedProgrammeId(null);
+    setSelectedProgrammeCategory(null);
     navigateToPage('home');
   };
 
@@ -480,6 +641,16 @@ export default function App() {
       return;
     }
 
+    if (['admissions', 'admission'].includes(norm)) {
+      handleOpenAdmissionsPage();
+      return;
+    }
+
+    if (['contact', 'contact-us'].includes(norm)) {
+      handleOpenContactPage();
+      return;
+    }
+
     if (['developer', 'asifa'].includes(norm)) {
       navigateToPage('developer');
       return;
@@ -490,7 +661,7 @@ export default function App() {
       return;
     }
 
-    if (['admissions', 'admissions-section'].includes(norm)) {
+    if (['admissions-section'].includes(norm)) {
       handleScrollTo('admissions-section');
       return;
     }
@@ -504,31 +675,53 @@ export default function App() {
     handleScrollTo(baseTarget);
   };
 
-  // Synchronize browser history and hash for back/forward navigation and direct refreshes
+  // Normalize initial legacy hash/alias URLs cleanly & synchronize browser history on popstate/hashchange
   useEffect(() => {
-    const handleHashSync = () => {
-      const rawHash = (window.location.hash || '').replace(/^#\/?/, '');
-      const [baseHash, queryStr] = rawHash.split('?');
-      const hashParams = new URLSearchParams(queryStr || '');
-      const prog = hashParams.get('program') || hashParams.get('prog');
-      const cat = hashParams.get('category') || hashParams.get('cat');
+    if (initialRoute.shouldNormalizeUrl) {
+      const canonicalUrl = buildCleanUrl(initialRoute.page, {
+        programId: initialRoute.programId,
+        category: initialRoute.category,
+      });
+      const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (currentUrl !== canonicalUrl) {
+        window.history.replaceState(null, '', canonicalUrl);
+      }
+    }
 
-      if (prog) setSelectedProgrammeId(prog);
-      if (cat) setSelectedProgrammeCategory(cat);
+    if (initialRoute.anchorId && initialRoute.page === 'home') {
+      setTimeout(() => {
+        if (initialRoute.anchorId === 'top') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          document.getElementById(initialRoute.anchorId!)?.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 180);
+    }
 
-      const pageFromHash = getPageFromHash();
-      setCurrentPage(pageFromHash);
-      scrollToTopInstant();
+    const handleRouteSync = () => {
+      const resolved = resolveRouteFromLocation();
 
-      const norm = baseHash.toLowerCase();
-      if (norm === 'leadership' || norm === 'leadership-section') {
+      setSelectedProgrammeId(resolved.programId);
+      setSelectedProgrammeCategory(resolved.category);
+      setCurrentPage(resolved.page);
+
+      if (resolved.shouldNormalizeUrl) {
+        const canonicalUrl = buildCleanUrl(resolved.page, {
+          programId: resolved.programId,
+          category: resolved.category,
+        });
+        const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+        if (currentUrl !== canonicalUrl) {
+          window.history.replaceState(null, '', canonicalUrl);
+        }
+      }
+
+      if (resolved.anchorId && resolved.page === 'home') {
         setTimeout(() => {
-          document.getElementById('leadership-section')?.scrollIntoView({ behavior: 'smooth' });
+          document.getElementById(resolved.anchorId!)?.scrollIntoView({ behavior: 'smooth' });
         }, 150);
-      } else if (norm === 'admissions' || norm === 'admissions-section') {
-        setTimeout(() => {
-          document.getElementById('admissions-section')?.scrollIntoView({ behavior: 'smooth' });
-        }, 150);
+      } else {
+        scrollToTopInstant();
       }
     };
 
@@ -541,13 +734,13 @@ export default function App() {
     };
 
     (window as any).__ucpNavigate = handleUniversalNavigate;
-    window.addEventListener('hashchange', handleHashSync);
-    window.addEventListener('popstate', handleHashSync);
+    window.addEventListener('hashchange', handleRouteSync);
+    window.addEventListener('popstate', handleRouteSync);
     window.addEventListener('ucp-navigate', handleCustomNavigate);
 
     return () => {
-      window.removeEventListener('hashchange', handleHashSync);
-      window.removeEventListener('popstate', handleHashSync);
+      window.removeEventListener('hashchange', handleRouteSync);
+      window.removeEventListener('popstate', handleRouteSync);
       window.removeEventListener('ucp-navigate', handleCustomNavigate);
       delete (window as any).__ucpNavigate;
     };
@@ -652,6 +845,8 @@ export default function App() {
           onOpenCalendar={handleOpenCalendarPage}
           onOpenCampusFacilitiesPage={handleOpenCampusFacilitiesPage}
           onOpenAboutUsPage={handleOpenAboutUsPage}
+          onOpenAdmissionsPage={handleOpenAdmissionsPage}
+          onOpenContactPage={handleOpenContactPage}
           onBackToHome={handleBackToHome}
           currentPage={currentPage}
         />
@@ -861,7 +1056,7 @@ export default function App() {
               />
             ) : currentPage === 'about-us' ? (
               /* Dedicated Official About Us Page — Success Story, Leadership, Vision & Values */
-              <AboutUsPage
+              <AboutUsPage 
                 onBackToHome={handleBackToHome}
                 onOpenApply={() => handleOpenApply()}
                 onOpenProgrammesPage={handleOpenProgrammesPage}
@@ -869,6 +1064,34 @@ export default function App() {
                 onOpenCampusLifePage={handleOpenCampusLifePage}
                 onOpenLegacyPage={handleOpenLegacyPage}
                 onOpenFacultyPage={() => handleOpenFacultyPage('all')}
+              />
+            ) : currentPage === 'admissions' ? (
+              /* Dedicated Official Admissions Page */
+              <AdmissionsPage
+                onBackToHome={handleBackToHome}
+                onOpenApply={() => handleOpenApply()}
+                onOpenFee={handleOpenFee}
+                onOpenProgrammesPage={() => handleOpenProgrammesPage()}
+                onOpenScholarshipsPage={() => handleOpenScholarshipsPage()}
+              />
+            ) : currentPage === 'contact' ? (
+              /* Dedicated Official Contact Us & Campus Location Page */
+              <ContactPage
+                onBackToHome={handleBackToHome}
+                onOpenApply={() => handleOpenApply()}
+                onOpenAdmissionsPage={handleOpenAdmissionsPage}
+                onOpenProgrammesPage={() => handleOpenProgrammesPage()}
+              />
+            ) : currentPage === 'not-found' ? (
+              /* Genuine 404 Not Found Page */
+              <NotFoundPage
+                onBackToHome={handleBackToHome}
+                onOpenProgrammesPage={() => handleOpenProgrammesPage()}
+                onOpenAdmissionsPage={handleOpenAdmissionsPage}
+                onOpenFacultyPage={() => handleOpenFacultyPage('all')}
+                onOpenFeeStructurePage={handleOpenFeeStructurePage}
+                onOpenScholarshipsPage={() => handleOpenScholarshipsPage()}
+                onOpenContactPage={handleOpenContactPage}
               />
             ) : null}
           </Suspense>
@@ -893,6 +1116,8 @@ export default function App() {
             onOpenCampusLifePage={handleOpenCampusLifePage}
             onOpenFacultyPage={() => handleOpenFacultyPage('all')}
             onOpenCalendar={handleOpenCalendarPage}
+            onOpenAdmissionsPage={handleOpenAdmissionsPage}
+            onOpenContactPage={handleOpenContactPage}
           />
 
           {/* Right Edge Floating Ribbons & WhatsApp Button */}

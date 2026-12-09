@@ -70,13 +70,7 @@ if (typeof window !== 'undefined') {
   console.error = filterMethod(console.error);
   console.debug = filterMethod(console.debug);
 
-  // Sync canonical link dynamically if present
-  try {
-    const canLink = document.getElementById('canonical-url') as HTMLLinkElement | null;
-    if (canLink && window.location.hostname && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-      canLink.href = window.location.origin + window.location.pathname;
-    }
-  } catch {}
+  // Canonical link is strictly managed per-route by SeoHead / useSeoMetadata using https://ucpbwp.pk
 
   // Automatically resolve root-relative asset URLs (/assets/..., /images/...) under subpath deployments like GitHub Pages (/final/)
   const rawBase = import.meta.env.BASE_URL || '/';

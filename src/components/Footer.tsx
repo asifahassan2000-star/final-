@@ -21,6 +21,8 @@ interface FooterProps {
   onOpenCampusLifePage?: () => void;
   onOpenFacultyPage?: () => void;
   onOpenCalendar?: () => void;
+  onOpenAdmissionsPage?: () => void;
+  onOpenContactPage?: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
@@ -38,6 +40,8 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenCampusLifePage,
   onOpenFacultyPage,
   onOpenCalendar,
+  onOpenAdmissionsPage,
+  onOpenContactPage,
 }) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -130,19 +134,34 @@ export const Footer: React.FC<FooterProps> = ({
             <ul className="text-[13px] text-slate-300 space-y-2 font-sans">
               <li>
                 <a 
+                  href="/admissions"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (onOpenAdmissionsPage) onOpenAdmissionsPage();
+                    else onOpenApply();
+                  }}
+                  className="group w-full text-left transition-colors duration-200 flex items-center gap-2 hover:text-white cursor-pointer"
+                >
+                  <span className="text-slate-400 font-bold group-hover:text-white transition-colors">›</span>
+                  <span className="font-medium group-hover:underline">Admissions &amp; Campus Visit</span>
+                </a>
+              </li>
+
+              <li>
+                <a 
                   href="https://admissions.ucpcolleges.pgc.edu/login?returnUrl=%2Flogin%3FreturnUrl%3D%252F"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group w-full text-left transition-colors duration-200 flex items-center gap-2 hover:text-white cursor-pointer"
                 >
                   <span className="text-slate-400 font-bold group-hover:text-white transition-colors">›</span>
-                  <span className="font-medium group-hover:underline">Apply Online (Admissions)</span>
+                  <span className="font-medium group-hover:underline">Apply Online (Admission Portal)</span>
                 </a>
               </li>
 
               <li>
                 <a 
-                  href="#programmes"
+                  href="/programs"
                   onClick={(e) => {
                     e.preventDefault();
                     if (onOpenProgrammesPage) onOpenProgrammesPage();
@@ -157,7 +176,7 @@ export const Footer: React.FC<FooterProps> = ({
 
               <li>
                 <a 
-                  href="#fee-structure"
+                  href="/fee-structure"
                   onClick={(e) => {
                     e.preventDefault();
                     onOpenFee();
@@ -171,7 +190,7 @@ export const Footer: React.FC<FooterProps> = ({
 
               <li>
                 <a 
-                  href="#scholarships"
+                  href="/scholarship"
                   onClick={(e) => {
                     e.preventDefault();
                     if (onOpenScholarshipsPage) onOpenScholarshipsPage();
@@ -185,7 +204,7 @@ export const Footer: React.FC<FooterProps> = ({
 
               <li>
                 <a 
-                  href="#campus-facilities"
+                  href="/facilities"
                   onClick={(e) => {
                     e.preventDefault();
                     if (onOpenCampusFacilitiesPage) onOpenCampusFacilitiesPage();
@@ -199,7 +218,7 @@ export const Footer: React.FC<FooterProps> = ({
 
               <li>
                 <a 
-                  href="#faculty"
+                  href="/faculty"
                   onClick={(e) => {
                     e.preventDefault();
                     if (onOpenFacultyPage) onOpenFacultyPage();
@@ -213,7 +232,7 @@ export const Footer: React.FC<FooterProps> = ({
 
               <li>
                 <a 
-                  href="#campus-life"
+                  href="/campus-life"
                   onClick={(e) => {
                     e.preventDefault();
                     if (onOpenCampusLifePage) onOpenCampusLifePage();
@@ -227,7 +246,7 @@ export const Footer: React.FC<FooterProps> = ({
 
               <li>
                 <a 
-                  href="#calendar"
+                  href="/calendar"
                   onClick={(e) => {
                     e.preventDefault();
                     if (onOpenCalendar) onOpenCalendar();
@@ -242,7 +261,7 @@ export const Footer: React.FC<FooterProps> = ({
 
               <li>
                 <a 
-                  href="#about-us"
+                  href="/about"
                   onClick={(e) => {
                     e.preventDefault();
                     if (onOpenAboutUsPage) onOpenAboutUsPage();
@@ -256,7 +275,7 @@ export const Footer: React.FC<FooterProps> = ({
 
               <li>
                 <a 
-                  href="#legacy"
+                  href="/legacy"
                   onClick={(e) => {
                     e.preventDefault();
                     if (onOpenLegacyPage) onOpenLegacyPage();
@@ -265,6 +284,21 @@ export const Footer: React.FC<FooterProps> = ({
                 >
                   <span className="text-slate-400 font-bold group-hover:text-white transition-colors">›</span>
                   <span className="group-hover:underline">Our Legacy &amp; Campus History</span>
+                </a>
+              </li>
+
+              <li>
+                <a 
+                  href="/contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (onOpenContactPage) onOpenContactPage();
+                    else onScrollTo('location-section');
+                  }}
+                  className="group w-full text-left transition-colors duration-200 flex items-center gap-2 hover:text-white cursor-pointer"
+                >
+                  <span className="text-slate-400 font-bold group-hover:text-white transition-colors">›</span>
+                  <span className="group-hover:underline">Contact Us &amp; Campus Map</span>
                 </a>
               </li>
 

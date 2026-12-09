@@ -340,31 +340,11 @@ export const CampusLifePage: React.FC<CampusLifePageProps> = ({
     imageIndex: number;
   } | null>(null);
 
-  // SEO: Update Page Title, Meta Description for Google Ranking
+  // Ensure view starts at top on mount (title & canonical are managed by SeoHead)
   useEffect(() => {
-    const originalTitle = document.title;
-    document.title = "Campus Life & Events Archive (2025 – 2026) | UCP Bahawalpur";
-
-    let metaDesc = document.querySelector('meta[name="description"]');
-    const originalDesc = metaDesc ? metaDesc.getAttribute('content') : '';
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        'Official collegiate events chronicle of University of Central Punjab (UCP) Bahawalpur Campus. 22 events across 2025 and 2026 featuring alumni reunions, alpine tours, orientations, symposia, and cultural galas.'
-      );
-    }
-
-    // Scroll to top on mount
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
-
-    return () => {
-      document.title = originalTitle;
-      if (metaDesc && originalDesc) {
-        metaDesc.setAttribute('content', originalDesc);
-      }
-    };
   }, []);
 
   // Filtered Events
@@ -444,14 +424,14 @@ export const CampusLifePage: React.FC<CampusLifePageProps> = ({
       "@graph": [
         {
           "@type": "WebPage",
-          "@id": "https://ucp-bahawalpur-campus.vercel.app/campus-life#webpage",
-          "url": "https://ucp-bahawalpur-campus.vercel.app/campus-life",
+          "@id": "https://ucpbwp.pk/campus-life#webpage",
+          "url": "https://ucpbwp.pk/campus-life",
           "name": "Campus Life & Events Archive (2025–2026) | UCP Bahawalpur",
           "description": "Chronological official archive of 22 collegiate events at University of Central Punjab Bahawalpur Campus.",
           "isPartOf": {
             "@type": "WebSite",
             "name": "University of Central Punjab (UCP) Bahawalpur",
-            "url": "https://ucp-bahawalpur-campus.vercel.app"
+            "url": "https://ucpbwp.pk/"
           }
         },
         {
@@ -461,13 +441,13 @@ export const CampusLifePage: React.FC<CampusLifePageProps> = ({
               "@type": "ListItem",
               "position": 1,
               "name": "Home",
-              "item": "https://ucp-bahawalpur-campus.vercel.app"
+              "item": "https://ucpbwp.pk/"
             },
             {
               "@type": "ListItem",
               "position": 2,
               "name": "Campus Life & Events",
-              "item": "https://ucp-bahawalpur-campus.vercel.app/campus-life"
+              "item": "https://ucpbwp.pk/campus-life"
             }
           ]
         },
@@ -498,7 +478,7 @@ export const CampusLifePage: React.FC<CampusLifePageProps> = ({
             "organizer": {
               "@type": "CollegeOrUniversity",
               "name": "University of Central Punjab (UCP) Bahawalpur Campus",
-              "url": "https://ucp-bahawalpur-campus.vercel.app"
+              "url": "https://ucpbwp.pk/"
             }
           }))
         }
