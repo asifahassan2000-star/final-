@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { EffectCoverflow, Autoplay } from 'swiper/modules';
 import { ELITE_NETWORK_IMAGES } from '../data/eliteNetworkData';
+import { optimizeImageUrl } from '../utils/mediaOptimizer';
 
 // Swiper core styles
 import 'swiper/css';
@@ -127,7 +128,7 @@ export const UcpEliteNetworkSection: React.FC = () => {
                     }`}
                   >
                     <img
-                      src={item.localSrc}
+                      src={optimizeImageUrl(item.localSrc, { format: 'webp', quality: 78, width: 480 })}
                       alt={item.alt}
                       loading="lazy"
                       decoding="async"

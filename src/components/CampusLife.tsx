@@ -22,25 +22,25 @@ import studentPortraitImg from '../assets/images/bs_psychology_user.webp';
 import bbaImg from '../assets/images/program_bba.webp';
 import cyberSecurityImg from '../assets/images/program_cyber_security.jpg';
 
-const businessSeminarImg = '/assets/campus/11_academics_classroom.jpg';
-const computingLabImg = '/assets/facilities/comp-lab-1.jpg';
-const libraryImg = '/assets/facilities/library-main-large.jpg';
-const scienceLabImg = '/assets/facilities/comp-lab-2.jpg';
+const businessSeminarImg = '/assets/campus/11_academics_classroom.webp';
+const computingLabImg = '/assets/facilities/comp-lab-1.webp';
+const libraryImg = '/assets/facilities/library-main-large.webp';
+const scienceLabImg = '/assets/facilities/comp-lab-2.webp';
 
 // Authentic campus assets from public/assets/campus
-const concertImg = '/assets/campus/campus-concert-live-music.png';
+const concertImg = '/assets/campus/campus-concert-live-music.webp';
 const concertFallback = '/images/dwVXXsjv_image-11.png';
 const cholistanHaveliSingingImg = 'https://ik.imagekit.io/Muffins/WhatsApp%20Image%202026-10-11%20at%2011.12.56%20PM.jpeg?updatedAt=1792654239523';
 const cholistanHaveliSingingFallback = '/images/7dwzJ7HH_Whats-App-Image-2026-10-11-at-11-12-56-PM.jpg';
-const rhythmCampusLifeImg = '/assets/campus/campus_life_rhythm_featured.jpg';
+const rhythmCampusLifeImg = '/assets/campus/campus_life_rhythm_featured.webp';
 const rhythmCampusLifeFallback = '/images/NBMmfPv_Whats-App-Image-2026-10-09-at-8-49-16-AM.jpg';
-const corridorImg = '/assets/campus/6_campus_life_decorated_corridor.jpg';
-const courtyardImg = '/assets/campus/8_campus_life_courtyard.jpg';
-const nightCampusImg = '/assets/campus/3_campus_after_hours_night.jpg';
-const lawnImg = '/assets/campus/8_campus_life_courtyard.jpg';
-const hallwayImg = '/assets/campus/10_campus_sunlit_hallway.jpg';
-const redCarpetImg = '/assets/campus/4_admissions_entrance_red_carpet.jpg';
-const closingDramaticImg = '/assets/campus/14_closing_dramatic_campus.jpg';
+const corridorImg = '/assets/campus/6_campus_life_decorated_corridor.webp';
+const courtyardImg = '/assets/campus/8_campus_life_courtyard.webp';
+const nightCampusImg = '/assets/campus/3_campus_after_hours_night.webp';
+const lawnImg = '/assets/campus/8_campus_life_courtyard.webp';
+const hallwayImg = '/assets/campus/10_campus_sunlit_hallway.webp';
+const redCarpetImg = '/assets/campus/4_admissions_entrance_red_carpet.webp';
+const closingDramaticImg = '/assets/campus/14_closing_dramatic_campus.webp';
 
 interface CampusLifeProps {
   onOpenCampusLifePage?: () => void;
@@ -72,9 +72,9 @@ export const CampusLife: React.FC<CampusLifeProps> = ({ onOpenCampusLifePage }) 
   };
 
   const corridorList = [
-    '/assets/campus-life/shogran-valley-tour-1.jpg',
-    '/assets/campus-life/campus-life-culture-1.jpg',
-    '/assets/campus-life/campus-life-culture-2.jpg',
+    '/assets/campus-life/shogran-valley-tour-1.webp',
+    '/assets/campus-life/campus-life-culture-1.webp',
+    '/assets/campus-life/campus-life-culture-2.webp',
     cholistanHaveliSingingImg,
     rhythmCampusLifeImg,
     concertImg,
@@ -86,8 +86,8 @@ export const CampusLife: React.FC<CampusLifeProps> = ({ onOpenCampusLifePage }) 
   ];
   const courtyardList = [
     courtyardImg,
-    '/assets/campus-life/shogran-valley-tour-1.jpg',
-    '/assets/campus-life/campus-life-culture-1.jpg',
+    '/assets/campus-life/shogran-valley-tour-1.webp',
+    '/assets/campus-life/campus-life-culture-1.webp',
     concertImg,
     corridorImg,
     hallwayImg,
@@ -391,7 +391,7 @@ export const CampusLife: React.FC<CampusLifeProps> = ({ onOpenCampusLifePage }) 
                     }}
                   >
                     <img 
-                      src={optimizeImageUrl(item.imageSrc, { format: 'webp', quality: 78, width: 640 })}
+                      src={optimizeImageUrl(item.imageSrc, { format: 'webp', quality: 78, width: 480 })}
                       alt={item.alt}
                       loading="lazy"
                       decoding="async"
@@ -436,7 +436,7 @@ export const CampusLife: React.FC<CampusLifeProps> = ({ onOpenCampusLifePage }) 
                     aria-hidden="true"
                   >
                     <img 
-                      src={optimizeImageUrl(item.imageSrc, { format: 'webp', quality: 78, width: 640 })}
+                      src={optimizeImageUrl(item.imageSrc, { format: 'webp', quality: 78, width: 480 })}
                       alt={item.alt}
                       loading="lazy"
                       decoding="async"
@@ -490,13 +490,25 @@ export const CampusLife: React.FC<CampusLifeProps> = ({ onOpenCampusLifePage }) 
     ======================================================================= */}
     <section 
       className="relative w-full py-20 sm:py-28 lg:py-36 px-6 sm:px-10 lg:px-16 overflow-hidden bg-slate-950 flex items-center justify-center min-h-[480px] sm:min-h-[560px] lg:min-h-[620px] border-t border-slate-200 dark:border-white/10"
-      style={{
-        backgroundImage: `linear-gradient(to bottom, rgba(10, 25, 49, 0.45), rgba(3, 7, 18, 0.72)), url('https://ik.imagekit.io/Muffins/image_ca8f0122.jpeg')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-      }}
     >
+      <img
+        src={optimizeImageUrl('https://ik.imagekit.io/Muffins/image_ca8f0122.jpeg', { format: 'webp', quality: 80, width: 1440 })}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+        onError={(e) => {
+          (e.currentTarget as HTMLImageElement).src = 'https://ik.imagekit.io/Muffins/image_ca8f0122.jpeg';
+        }}
+      />
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: 'linear-gradient(to bottom, rgba(10, 25, 49, 0.45), rgba(3, 7, 18, 0.72))',
+        }}
+        aria-hidden="true"
+      />
       <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
         <span className="inline-block px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.22em] bg-white/15 text-amber-300 border border-amber-300/30 backdrop-blur-md drop-shadow-md">
           Life Beyond the Classroom · UCP Bahawalpur

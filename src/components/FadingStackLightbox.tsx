@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { optimizeImageUrl } from '../utils/mediaOptimizer';
 
 export interface StackImageItem {
   src: string;
@@ -184,9 +185,19 @@ export const FadingStackLightbox: React.FC<FadingStackLightboxProps> = ({
                   `}
                 >
                   {/* Clean Picture with NO counting badge and NO text overlaid */}
-                  <img loading="lazy" decoding="async" src={item.src}
+                  <img
+                    loading={offset <= 1 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    src={optimizeImageUrl(item.src, { format: 'webp', quality: 80, width: 960 })}
                     alt={item.title || `Campus Life ${idx + 1}`}
                     className="w-full h-full object-cover object-center select-none pointer-events-none"
+                    onError={(e) => {
+                      const img = e.currentTarget;
+                      if (!img.dataset.fallbackTried && img.src !== item.src) {
+                        img.dataset.fallbackTried = 'true';
+                        img.src = item.src;
+                      }
+                    }}
                   />
 
                   {/* Soft subtle edge glow */}

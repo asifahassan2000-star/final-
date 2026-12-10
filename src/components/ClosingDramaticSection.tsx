@@ -22,11 +22,17 @@ export const ClosingDramaticSection: React.FC<ClosingDramaticSectionProps> = ({
     >
       {/* IMAGE 14: Dramatic Architectural Image without dark mud overlay */}
       <div className="absolute inset-0 overflow-hidden">
-        <img src="/assets/campus/14_closing_dramatic_campus.jpg"
+        <img src="/assets/campus/14_closing_dramatic_campus.webp"
           alt="Dramatic Architectural Perspective of University of Central Punjab Bahawalpur"
           loading="lazy"
           decoding="async"
           className="w-full h-full object-cover object-center scale-100 hover:scale-105 transition-transform duration-1000 ease-out"
+          onError={(e) => {
+            const target = e.currentTarget as HTMLImageElement;
+            if (target.src.endsWith('.webp')) {
+              target.src = '/assets/campus/14_closing_dramatic_campus.jpg';
+            }
+          }}
         />
 
         {/* Luminous, light-balanced transparent gradient scrim (no heavy dark mud) */}

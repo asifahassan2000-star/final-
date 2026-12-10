@@ -174,11 +174,7 @@ export const FacultyProfileModal: React.FC<FacultyProfileModalProps> = ({
                 <div className="w-[140px] h-[140px] sm:w-[155px] sm:h-[155px] rounded-2xl overflow-hidden shadow-lg ring-3 ring-[#C5A059]/40 ring-offset-4 ring-offset-white bg-slate-100 shrink-0">
                   <img
                     decoding={faculty.id === 'mr-ikram-ul-haq-aarbi' || faculty.id === 'admin-miss-alisha-tariq' || faculty.id === 'prof-akkasha-latif' || faculty.id === 'prof-sana-cheema' || faculty.id === 'prof-math-fluid-mechanics' ? 'sync' : 'async'}
-                    src={
-                      faculty.id === 'mr-ikram-ul-haq-aarbi' || faculty.id === 'admin-miss-alisha-tariq' || faculty.id === 'prof-akkasha-latif' || faculty.id === 'prof-sana-cheema' || faculty.id === 'prof-math-fluid-mechanics'
-                        ? optimizeImageUrl(faculty.photoUrl, { format: 'webp', quality: 82, width: 640 })
-                        : faculty.photoUrl
-                    }
+                    src={optimizeImageUrl(faculty.photoUrl, { format: 'webp', quality: 82, width: 640 })}
                     alt={faculty.name}
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     className={`w-full h-full object-cover ${faculty.objectPosition || 'object-top'} ${faculty.imageTransform || ''}`}

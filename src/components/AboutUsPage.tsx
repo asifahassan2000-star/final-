@@ -746,13 +746,27 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
       ======================================================================= */}
       <section 
         className="relative py-20 sm:py-28 lg:py-32 px-6 lg:px-12 border-t border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden bg-slate-950 flex items-center justify-center min-h-[460px]"
-        style={{
-          backgroundImage: `linear-gradient(to bottom, rgba(7, 16, 32, 0.52), rgba(3, 7, 18, 0.70)), url('https://ik.imagekit.io/Muffins/image_ca8f0122.jpeg')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-        }}
       >
+        <img
+          src={optimizeImageUrl('https://ik.imagekit.io/Muffins/image_ca8f0122.jpeg', { format: 'webp', quality: 80, width: 1440 })}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          onError={(e) => {
+            const img = e.currentTarget;
+            if (!img.dataset.fallback) {
+              img.dataset.fallback = '1';
+              img.src = 'https://ik.imagekit.io/Muffins/image_ca8f0122.jpeg';
+            }
+          }}
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: 'linear-gradient(to bottom, rgba(7, 16, 32, 0.52), rgba(3, 7, 18, 0.70))' }}
+        />
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
           <span className="text-[12px] font-sans uppercase tracking-[0.24em] text-amber-300 font-bold block drop-shadow-sm">
             Constituent College · Bahawalpur

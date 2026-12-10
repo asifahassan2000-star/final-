@@ -28,7 +28,7 @@ const BAHAWALPUR_FACULTIES: FacultyCardItem[] = [
     subTitle: 'Computing & Artificial Intelligence',
     keyDegrees: 'BS Computer Science • ADP AI, Cyber Security & Data Science',
     programCount: '6 Programmes',
-    graphicImage: '/assets/faculties/graphic_foit.jpg',
+    graphicImage: '/assets/faculties/graphic_foit.webp',
     accentColor: '#0284c7',
   },
   {
@@ -38,7 +38,7 @@ const BAHAWALPUR_FACULTIES: FacultyCardItem[] = [
     subTitle: 'Business Administration & Analytics',
     keyDegrees: 'BBA (Honours) • BS Business Analytics • BS Accounting & Finance',
     programCount: '6 Programmes',
-    graphicImage: '/assets/faculties/graphic_fms.jpg',
+    graphicImage: '/assets/faculties/graphic_fms.webp',
     accentColor: '#b45309',
   },
   {
@@ -48,7 +48,7 @@ const BAHAWALPUR_FACULTIES: FacultyCardItem[] = [
     subTitle: 'Biotechnology, Chemistry & Natural Sciences',
     keyDegrees: 'BS Biotechnology • BS Biochemistry • BS Chemistry & Zoology',
     programCount: '9 Programmes',
-    graphicImage: '/assets/faculties/graphic_fost.jpg',
+    graphicImage: '/assets/faculties/graphic_fost.webp',
     accentColor: '#059669',
   },
   {
@@ -58,7 +58,7 @@ const BAHAWALPUR_FACULTIES: FacultyCardItem[] = [
     subTitle: 'Applied Psychology & English Linguistics',
     keyDegrees: 'BS Psychology (Clinical) • BS English Literature & Linguistics',
     programCount: '4 Programmes',
-    graphicImage: '/assets/faculties/graphic_fhss.jpg',
+    graphicImage: '/assets/faculties/graphic_fhss.webp',
     accentColor: '#7c3aed',
   },
 ];
@@ -150,6 +150,12 @@ export const FacultiesGrid: React.FC<FacultiesGridProps> = ({
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                    onError={(e) => {
+                      const target = e.currentTarget as HTMLImageElement;
+                      if (target.src.endsWith('.webp')) {
+                        target.src = target.src.replace('.webp', '.jpg');
+                      }
+                    }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
                   

@@ -367,6 +367,8 @@ export const OurLeadershipSection: React.FC<OurLeadershipSectionProps> = () => {
                   <img
                     src="/assets/welcome/ucp_blueprint_lines_clean.png"
                     alt=""
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full max-w-[480px] max-h-[480px] object-contain opacity-[0.25] dark:opacity-[0.14] mix-blend-multiply dark:mix-blend-screen"
                     onError={(e) => {
                       (e.currentTarget as HTMLImageElement).src =
@@ -524,6 +526,8 @@ export const OurLeadershipSection: React.FC<OurLeadershipSectionProps> = () => {
                     <img
                       src="/assets/welcome/ucp_blueprint_lines_clean.png"
                       alt=""
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full max-w-[290px] max-h-[290px] object-contain opacity-[0.38] dark:opacity-[0.22] mix-blend-multiply dark:mix-blend-screen scale-110"
                       onError={(e) => {
                         (e.currentTarget as HTMLImageElement).src =

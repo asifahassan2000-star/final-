@@ -262,13 +262,13 @@ export const FacilitiesSection: React.FC<FacilitiesSectionProps> = ({
                 <div 
                   className="relative w-full aspect-[9/16] overflow-hidden bg-slate-900 cursor-pointer"
                   onClick={() => setSelectedImage({
-                    src: '/assets/facilities/library-reading-2.jpg',
+                    src: '/assets/facilities/library-reading-2.webp',
                     fallback: '/images/369CDwy_Whats-App-Image-2026-10-09-at-3-42-32-AM.jpg',
                     title: 'Individual Study Areas',
                     caption: 'Quiet seating arrangements for individual reading, exam revision, and research work.'
                   })}
                 >
-                  <img decoding="async" src="/assets/facilities/library-reading-2.jpg"
+                  <img decoding="async" src="/assets/facilities/library-reading-2.webp"
                     alt="Quiet Study Desks"
                     loading="lazy"
                     className="w-full h-full object-cover object-center block transition-transform duration-500 ease-out group-hover:scale-102"
@@ -420,13 +420,13 @@ export const FacilitiesSection: React.FC<FacilitiesSectionProps> = ({
                       <div 
                         className="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-slate-900 border border-slate-200 dark:border-[#1e3256] shadow-2xs group cursor-pointer"
                         onClick={() => setSelectedImage({
-                          src: '/assets/facilities/comp-lab-3.jpg',
+                          src: '/assets/facilities/comp-lab-3.webp',
                           fallback: '/images/PZ48d5XF_Whats-App-Image-2026-10-17-at-3-35-03-AM.jpg',
                           title: 'Computer Laboratory & Student Workstation Suite',
                           caption: 'High-density computational workstations equipped for advanced programming, software development, and machine learning.'
                         })}
                       >
-                        <img decoding="async" src="/assets/facilities/comp-lab-3.jpg"
+                        <img decoding="async" src="/assets/facilities/comp-lab-3.webp"
                           alt="High-Performance Computing Lab Workstations"
                           loading="lazy"
                           className="w-full h-full object-cover object-center block group-hover:scale-102 transition-transform duration-500"

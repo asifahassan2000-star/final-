@@ -925,14 +925,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }}
               >
                 <img
-                  src="/assets/ucp-official-logo.png"
+                  src="/assets/ucp-official-logo.webp"
                   alt="UCP Logo"
+                  loading="lazy"
+                  decoding="async"
                   className="w-9 h-9 object-contain shrink-0"
                   onError={(e) => {
                     const img = e.currentTarget;
                     if (!img.dataset.fallbackTried) {
                       img.dataset.fallbackTried = 'true';
-                      img.src = '/images/BVZkCkFf_e4f3a018-e327-765a-db91-e468a8c6672d-4596-F431-6479-4-D27-A36-B-9750-DA25-F303.jpg';
+                      img.src = '/assets/ucp-official-logo.png';
                     }
                   }}
                 />

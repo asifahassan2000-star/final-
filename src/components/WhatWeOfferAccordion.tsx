@@ -516,10 +516,18 @@ export const WhatWeOfferAccordion: React.FC<WhatWeOfferAccordionProps> = ({
                   {/* Official Watermarked University Logo in Background (Subtle & Dignified, Not A Photo) */}
                   <div className="absolute -bottom-8 -right-8 pointer-events-none select-none opacity-[0.09] transition-opacity duration-700">
                     <img
-                      src="/assets/ucp-official-logo.png"
+                      src="/assets/ucp-official-logo.webp"
                       alt=""
                       aria-hidden="true"
+                      loading="lazy"
+                      decoding="async"
                       className="w-56 h-56 object-contain filter invert brightness-200"
+                      onError={(e) => {
+                        const target = e.currentTarget as HTMLImageElement;
+                        if (target.src.endsWith('.webp')) {
+                          target.src = '/assets/ucp-official-logo.png';
+                        }
+                      }}
                     />
                   </div>
 

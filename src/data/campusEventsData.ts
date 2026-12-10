@@ -356,33 +356,33 @@ export const CAMPUS_EVENTS_DATA: CampusEvent[] = [
         alt: 'Hands-on practical masterclass and student skill development in digital studio'
       },
       {
-        src: '/assets/campus-life/tutorial-lecture-2.jpg',
-        fallbackSrc: '/images/k20Sp6Gq_Whats-App-Image-2026-10-08-at-12-46-42-AM-3.jpg',
+        src: '/assets/campus-life/tutorial-lecture-2.webp',
+        fallbackSrc: '/assets/campus-life/tutorial-lecture-2.jpg',
         alt: 'UCP Bahawalpur tutorial lecture session with interactive faculty instruction'
       },
       {
-        src: '/assets/campus-life/tutorial-lecture-3.jpg',
-        fallbackSrc: '/images/JYCmfbX_Whats-App-Image-2026-10-08-at-12-46-43-AM.jpg',
+        src: '/assets/campus-life/tutorial-lecture-3.webp',
+        fallbackSrc: '/assets/campus-life/tutorial-lecture-3.jpg',
         alt: 'Students engaged in collaborative group exercises during academic tutorial session'
       },
       {
-        src: '/assets/campus-life/tutorial-lecture-4.jpg',
-        fallbackSrc: '/images/rKVgFRvy_Whats-App-Image-2026-10-08-at-12-46-42-AM.jpg',
+        src: '/assets/campus-life/tutorial-lecture-4.webp',
+        fallbackSrc: '/assets/campus-life/tutorial-lecture-4.jpg',
         alt: 'Faculty mentor guiding students through analytical problem solving on whiteboard'
       },
       {
-        src: '/assets/campus-life/student-digital-skills-lab.jpg',
-        fallbackSrc: '/images/5x6v5v8X_image-1.jpg',
+        src: '/assets/campus-life/student-digital-skills-lab.webp',
+        fallbackSrc: '/assets/campus-life/student-digital-skills-lab.jpg',
         alt: 'Hands-on digital skills laboratory training in high-tech computer lab'
       },
       {
-        src: '/assets/campus-life/student-recreational-gaming-tutorial.jpg',
-        fallbackSrc: '/images/d0RFqWwY_Whats-App-Image-2026-10-08-at-12-46-41-AM-1.jpg',
+        src: '/assets/campus-life/student-recreational-gaming-tutorial.webp',
+        fallbackSrc: '/assets/campus-life/student-recreational-gaming-tutorial.jpg',
         alt: 'Esports, algorithmic game development, and logic reasoning workshop session'
       },
       {
-        src: '/assets/facilities/comp-lab-1.jpg',
-        fallbackSrc: '/images/ks8XD1L6_Whats-App-Image-2026-10-05-at-2-38-52-AM-2.jpg',
+        src: '/assets/facilities/comp-lab-1.webp',
+        fallbackSrc: '/assets/facilities/comp-lab-1.jpg',
         alt: 'High-speed GPU computing workstations utilized during programming tutorials'
       }
     ]
@@ -822,32 +822,32 @@ export const CAMPUS_EVENTS_DATA: CampusEvent[] = [
     ],
     images: [
       {
-        src: '/assets/events/documentary-competition-1.jpg',
-        fallbackSrc: '/images/Z6gCjzm9_Whats-App-Image-2026-10-11-at-11-08-09-PM.jpg',
+        src: '/assets/events/documentary-competition-1.webp',
+        fallbackSrc: '/assets/events/documentary-competition-1.jpg',
         alt: 'Documentary and Reel Competition main screening hall at UCP Bahawalpur',
         caption: 'Documentary & Reel Competition — Cinematic student films on the big screen'
       },
       {
-        src: '/assets/events/documentary-competition-2.jpg',
-        fallbackSrc: '/images/DPc3whkY_Whats-App-Image-2026-10-11-at-11-06-29-PM.jpg',
+        src: '/assets/events/documentary-competition-2.webp',
+        fallbackSrc: '/assets/events/documentary-competition-2.jpg',
         alt: 'Student directors presenting creative rationale and cinematography techniques to jury',
         caption: 'Filmmaking teams pitching creative concepts and documentary narratives to judges'
       },
       {
-        src: '/assets/events/documentary-competition-3.jpg',
-        fallbackSrc: '/images/JWgxKLmW_Whats-App-Image-2026-10-11-at-11-08-23-PM.jpg',
+        src: '/assets/events/documentary-competition-3.webp',
+        fallbackSrc: '/assets/events/documentary-competition-3.jpg',
         alt: 'Audience applauding winning short film during gala screening ceremony',
         caption: 'Auditorium audience reacting enthusiastically to inspiring reel storylines'
       },
       {
-        src: '/assets/events/documentary-competition-judges.jpg',
-        fallbackSrc: '/images/wFy5dC60_Whats-App-Image-2026-10-11-at-11-09-33-PM.jpg',
+        src: '/assets/events/documentary-competition-judges.webp',
+        fallbackSrc: '/assets/events/documentary-competition-judges.jpg',
         alt: 'Distinguished panel of professional film directors and media anchors judging entries',
         caption: 'Expert media jury critically assessing cinematography, editing, and sound design'
       },
       {
-        src: '/assets/events/documentary-competition-awards.jpg',
-        fallbackSrc: '/images/1t5rZr61_Whats-App-Image-2026-10-11-at-11-09-58-PM.jpg',
+        src: '/assets/events/documentary-competition-awards.webp',
+        fallbackSrc: '/assets/events/documentary-competition-awards.jpg',
         alt: 'Award ceremony presenting cash prizes, trophies, and certificates to winning students',
         caption: 'Trophy presentation celebrating the champion student documentary creators'
       },
@@ -888,20 +888,20 @@ export const CAMPUS_EVENTS_DATA: CampusEvent[] = [
     ],
     images: [
       {
-        src: '/assets/campus-life/village-tour-1.jpg',
-        fallbackSrc: '/images/KxnwgN6v_Whats-App-Image-2026-10-05-at-1-17-53-AM-4-Copy.jpg',
+        src: '/assets/campus-life/village-tour-1.webp',
+        fallbackSrc: '/assets/campus-life/village-tour-1.jpg',
         alt: 'UCP Bahawalpur students arriving in rural Southern Punjab village on heritage excursion',
         caption: 'Village Tour 2026 — Experiencing authentic agrarian traditions and rural warmth'
       },
       {
-        src: '/assets/campus-life/village-tour-3.jpg',
-        fallbackSrc: '/images/hxJ4v4xv_Whats-App-Image-2026-10-11-at-11-30-43-PM.jpg',
+        src: '/assets/campus-life/village-tour-3.webp',
+        fallbackSrc: '/assets/campus-life/village-tour-3.jpg',
         alt: 'Agricultural field research examining organic crop farming and canal irrigation',
         caption: 'Students analyzing crop cycles, drip irrigation, and rural agro-economics'
       },
       {
-        src: '/assets/campus-life/village-tour-4.jpg',
-        fallbackSrc: '/images/W4CphPKd_Whats-App-Image-2026-10-11-at-11-31-06-PM.jpg',
+        src: '/assets/campus-life/village-tour-4.webp',
+        fallbackSrc: '/assets/campus-life/village-tour-4.jpg',
         alt: 'Traditional village courtyard gathering with village elders and organic rural dining',
         caption: 'Enjoying traditional rural tandoori dining and folkloric tales with village elders'
       },
@@ -1253,14 +1253,14 @@ export const CAMPUS_EVENTS_DATA: CampusEvent[] = [
         caption: 'Official MoU signing milestone with TDCP leadership establishing strategic industry collaborations'
       },
       {
-        src: '/assets/campus-life/mou-signing-ceremony.jpg',
-        fallbackSrc: '/images/chjWx2NR_Whats-App-Image-2026-10-13-at-1-06-35-AM.jpg',
+        src: '/assets/campus-life/mou-signing-ceremony.webp',
+        fallbackSrc: '/assets/campus-life/mou-signing-ceremony.jpg',
         alt: 'Historic MOU signing ceremony between UCP Bahawalpur Director and TDCP officials',
         caption: 'MOU Signing Ceremony — Sealing strategic partnerships for student opportunities'
       },
       {
-        src: '/assets/events/mou-haveli-cholistan-jeep-rally.jpg',
-        fallbackSrc: '/images/PshpBWGn_Whats-App-Image-2026-10-05-at-2-39-14-AM.jpg',
+        src: '/assets/events/mou-haveli-cholistan-jeep-rally.webp',
+        fallbackSrc: '/assets/events/mou-haveli-cholistan-jeep-rally.jpg',
         alt: 'Delegates from Haveli Cholistan and university administration finalizing collaboration documents',
         caption: 'Collaborative pact with Haveli Cholistan promoting eco-tourism and cultural research'
       },
@@ -1301,14 +1301,14 @@ export const CAMPUS_EVENTS_DATA: CampusEvent[] = [
     ],
     images: [
       {
-        src: '/assets/campus-life/mothers-day-historic-tribute-1.jpg',
-        fallbackSrc: '/images/pjcYnN2B_Whats-App-Image-2026-10-05-at-2-39-19-AM-2.jpg',
+        src: '/assets/campus-life/mothers-day-historic-tribute-1.webp',
+        fallbackSrc: '/assets/campus-life/mothers-day-historic-tribute-1.jpg',
         alt: 'Mother\'s Day celebration at UCP Bahawalpur with mothers honored on main stage',
         caption: 'Mothers Day 2026 — Celebrating maternal sacrifice, guidance, and endless love'
       },
       {
-        src: '/assets/campus-life/mothers-day-tribute-replacement.jpg',
-        fallbackSrc: '/images/HTqzJNjb_Whats-App-Image-2026-10-05-at-1-12-46-AM.jpg',
+        src: '/assets/campus-life/mothers-day-tribute-replacement.webp',
+        fallbackSrc: '/assets/campus-life/mothers-day-tribute-replacement.jpg',
         alt: 'Students presenting personalized floral bouquets and gratitude letters to mothers',
         caption: 'Students presenting hand-crafted floral bouquets and heartfelt letters of thanks'
       },
@@ -1652,38 +1652,38 @@ export const CAMPUS_EVENTS_DATA: CampusEvent[] = [
     ],
     images: [
       {
-        src: '/assets/events/project-exhibition-top.jpg',
-        fallbackSrc: '/images/Z6gCjzm9_Whats-App-Image-2026-10-11-at-11-08-09-PM.jpg',
+        src: '/assets/events/project-exhibition-top.webp',
+        fallbackSrc: '/assets/events/project-exhibition-top.jpg',
         alt: 'Annual Project Exhibition 2026 exhibition hall buzzing with student tech prototypes',
         caption: 'Annual Project Exhibition 2026 — Pioneering technological innovations on display'
       },
       {
-        src: '/assets/events/project-exhibition.jpg',
-        fallbackSrc: '/images/DPc3whkY_Whats-App-Image-2026-10-11-at-11-06-29-PM.jpg',
+        src: '/assets/events/project-exhibition.webp',
+        fallbackSrc: '/assets/events/project-exhibition.jpg',
         alt: 'Student team demonstrating hardware robotics and autonomous drone control systems',
         caption: 'Robotics and autonomous drone demonstration before tech industry evaluators'
       },
       {
-        src: '/assets/events/project-exhibition-2.jpg',
-        fallbackSrc: '/images/JWgxKLmW_Whats-App-Image-2026-10-11-at-11-08-23-PM.jpg',
+        src: '/assets/events/project-exhibition-2.webp',
+        fallbackSrc: '/assets/events/project-exhibition-2.jpg',
         alt: 'Software engineering team presenting cloud healthcare analytics platform',
         caption: 'Full-stack AI healthcare platform pitched by senior computer science students'
       },
       {
-        src: '/assets/events/project-exhibition-3.jpg',
-        fallbackSrc: '/images/1t5rZr61_Whats-App-Image-2026-10-11-at-11-09-58-PM.jpg',
+        src: '/assets/events/project-exhibition-3.webp',
+        fallbackSrc: '/assets/events/project-exhibition-3.jpg',
         alt: 'Business analytics students showing predictive market forecasting dashboards',
         caption: 'Financial forecasting models and predictive business analytics dashboards'
       },
       {
-        src: '/assets/events/project-exhibition-4.jpg',
-        fallbackSrc: '/images/wFy5dC60_Whats-App-Image-2026-10-11-at-11-09-33-PM.jpg',
+        src: '/assets/events/project-exhibition-4.webp',
+        fallbackSrc: '/assets/events/project-exhibition-4.jpg',
         alt: 'Biotechnology capstone researchers presenting novel antimicrobial compounds',
         caption: 'Biotechnology research posters detailing biological synthesis breakthroughs'
       },
       {
-        src: '/assets/events/project-exhibition-5.jpg',
-        fallbackSrc: '/images/ks8XD1L6_Whats-App-Image-2026-10-05-at-2-38-52-AM-2.jpg',
+        src: '/assets/events/project-exhibition-5.webp',
+        fallbackSrc: '/assets/events/project-exhibition-5.jpg',
         alt: 'Award ceremony honoring best capstone projects with innovation shields and cash prizes',
         caption: 'Distribution of annual excellence trophies and cash awards to winning teams'
       },

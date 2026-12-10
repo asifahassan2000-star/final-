@@ -4,61 +4,61 @@ import { AnimatedEventSection } from './AnimatedEventSection';
 import { EditorialNewspaperSection } from './EditorialNewspaperSection';
 
 // 1. TOP & MAIN FOCUS: Documentary & Short Reel Competition Assets
-const docJudge = '/assets/events/documentary-competition-judges.jpg';
-const docJudgeFallback = '/images/wFy5dC60_Whats-App-Image-2026-10-11-at-11-09-33-PM.jpg';
-const doc1 = '/assets/events/documentary-competition-1.jpg';
-const doc1Fallback = '/images/Z6gCjzm9_Whats-App-Image-2026-10-11-at-11-08-09-PM.jpg';
-const doc2 = '/assets/events/documentary-competition-2.jpg';
-const doc2Fallback = '/images/DPc3whkY_Whats-App-Image-2026-10-11-at-11-06-29-PM.jpg';
-const doc3 = '/assets/events/documentary-competition-3.jpg';
-const doc3Fallback = '/images/JWgxKLmW_Whats-App-Image-2026-10-11-at-11-08-23-PM.jpg';
-const docAwards = '/assets/events/documentary-competition-awards.jpg';
-const docAwardsFallback = '/images/1t5rZr61_Whats-App-Image-2026-10-11-at-11-09-58-PM.jpg';
+const docJudge = '/assets/events/documentary-competition-judges.webp';
+const docJudgeFallback = '/assets/events/documentary-competition-judges.jpg';
+const doc1 = '/assets/events/documentary-competition-1.webp';
+const doc1Fallback = '/assets/events/documentary-competition-1.jpg';
+const doc2 = '/assets/events/documentary-competition-2.webp';
+const doc2Fallback = '/assets/events/documentary-competition-2.jpg';
+const doc3 = '/assets/events/documentary-competition-3.webp';
+const doc3Fallback = '/assets/events/documentary-competition-3.jpg';
+const docAwards = '/assets/events/documentary-competition-awards.webp';
+const docAwardsFallback = '/assets/events/documentary-competition-awards.jpg';
 
 // 2. Community & Cultural Excursions Assets
-const mothersDay1 = '/assets/campus-life/mothers-day-historic-tribute-1.jpg';
-const mothersDay1Fallback = '/images/pjcYnN2B_Whats-App-Image-2026-10-05-at-2-39-19-AM-2.jpg';
-const mothersDay2Replacement = '/assets/campus-life/mothers-day-tribute-replacement.jpg';
-const mothersDay2ReplacementFallback = '/images/HTqzJNjb_Whats-App-Image-2026-10-05-at-1-12-46-AM.jpg';
+const mothersDay1 = '/assets/campus-life/mothers-day-historic-tribute-1.webp';
+const mothersDay1Fallback = '/assets/campus-life/mothers-day-historic-tribute-1.jpg';
+const mothersDay2Replacement = '/assets/campus-life/mothers-day-tribute-replacement.webp';
+const mothersDay2ReplacementFallback = '/assets/campus-life/mothers-day-tribute-replacement.jpg';
 
-const jeepRallyMain = '/assets/campus-life/jeep-rally-main.jpg';
-const jeepRallyMainFallback = '/images/PshpBWGn_Whats-App-Image-2026-10-05-at-2-39-14-AM.jpg';
-const jeepRallyMeeting1 = '/assets/campus-life/jeep-rally-meeting-1.jpg';
-const jeepRallyMeeting1Fallback = '/images/PGGS4ZQ0_Whats-App-Image-2026-10-05-at-1-23-51-AM-1.jpg';
-const jeepRallyMeeting2 = '/assets/campus-life/jeep-rally-meeting-2.jpg';
-const jeepRallyMeeting2Fallback = '/images/VcMt0mZx_Whats-App-Image-2026-10-05-at-1-23-52-AM.jpg';
+const jeepRallyMain = '/assets/campus-life/jeep-rally-main.webp';
+const jeepRallyMainFallback = '/assets/campus-life/jeep-rally-main.jpg';
+const jeepRallyMeeting1 = '/assets/campus-life/jeep-rally-meeting-1.webp';
+const jeepRallyMeeting1Fallback = '/assets/campus-life/jeep-rally-meeting-1.jpg';
+const jeepRallyMeeting2 = '/assets/campus-life/jeep-rally-meeting-2.webp';
+const jeepRallyMeeting2Fallback = '/assets/campus-life/jeep-rally-meeting-2.jpg';
 
-const villageTour1 = '/assets/campus-life/village-tour-1.jpg';
-const villageTour1Fallback = '/images/KxnwgN6v_Whats-App-Image-2026-10-05-at-1-17-53-AM-4-Copy.jpg';
-const villageTour2 = '/assets/campus-life/village-tour-2.jpg';
-const villageTour2Fallback = '/images/bRWh39Z1_Whats-App-Image-2026-10-11-at-11-07-35-PM.jpg';
-const villageTour3 = '/assets/campus-life/village-tour-3.jpg';
-const villageTour3Fallback = '/images/hxJ4v4xv_Whats-App-Image-2026-10-11-at-11-30-43-PM.jpg';
-const villageTour4 = '/assets/campus-life/village-tour-4.jpg';
-const villageTour4Fallback = '/images/W4CphPKd_Whats-App-Image-2026-10-11-at-11-31-06-PM.jpg';
+const villageTour1 = '/assets/campus-life/village-tour-1.webp';
+const villageTour1Fallback = '/assets/campus-life/village-tour-1.jpg';
+const villageTour2 = '/assets/campus-life/village-tour-2.webp';
+const villageTour2Fallback = '/assets/campus-life/village-tour-2.jpg';
+const villageTour3 = '/assets/campus-life/village-tour-3.webp';
+const villageTour3Fallback = '/assets/campus-life/village-tour-3.jpg';
+const villageTour4 = '/assets/campus-life/village-tour-4.webp';
+const villageTour4Fallback = '/assets/campus-life/village-tour-4.jpg';
 
-const innovistaCinemaSinging = '/assets/campus-life/innovista-cholistan-movie-singing.jpg';
-const innovistaCinemaSingingFallback = '/images/F4M5mF0r_Whats-App-Image-2026-10-11-at-11-23-40-PM.jpg';
-const movieDayAddition = '/assets/campus-life/movie-day-addition.jpg';
-const movieDayAdditionFallback = '/images/pjpRGkzG_Whats-App-Image-2026-10-11-at-11-24-05-PM.jpg';
-const mouSigning = '/assets/campus-life/mou-signing-ceremony.jpg';
-const mouSigningFallback = '/images/chjWx2NR_Whats-App-Image-2026-10-13-at-1-06-35-AM.jpg';
-
-// 3. Tutorial Lectures & Recreational Gaming / Skills Assets
-const studentSinging = '/assets/campus-life/student-singing-vocal-performance.jpg';
-const studentSingingFallback = '/images/4RGfzpX8_image-2.jpg';
-const studentDigitalSkills = '/assets/campus-life/student-digital-skills-lab.jpg';
-const studentDigitalSkillsFallback = '/images/5x6v5v8X_image-1.jpg';
+const innovistaCinemaSinging = '/assets/campus-life/innovista-cholistan-movie-singing.webp';
+const innovistaCinemaSingingFallback = '/assets/campus-life/innovista-cholistan-movie-singing.jpg';
+const movieDayAddition = '/assets/campus-life/movie-day-addition.webp';
+const movieDayAdditionFallback = '/assets/campus-life/movie-day-addition.jpg';
+const mouSigning = '/assets/campus-life/mou-signing-ceremony.webp';
+const mouSigningFallback = '/assets/campus-life/mou-signing-ceremony.jpg';
 
 // 3. Tutorial Lectures & Recreational Gaming / Skills Assets
-const tutorialGaming1 = '/assets/campus-life/student-recreational-gaming-tutorial.jpg';
-const tutorialGaming1Fallback = '/images/d0RFqWwY_Whats-App-Image-2026-10-08-at-12-46-41-AM-1.jpg';
-const tutorialLecture2 = '/assets/campus-life/tutorial-lecture-2.jpg';
-const tutorialLecture2Fallback = '/images/k20Sp6Gq_Whats-App-Image-2026-10-08-at-12-46-42-AM-3.jpg';
-const tutorialLecture3 = '/assets/campus-life/tutorial-lecture-3.jpg';
-const tutorialLecture3Fallback = '/images/JYCmfbX_Whats-App-Image-2026-10-08-at-12-46-43-AM.jpg';
-const tutorialLecture4 = '/assets/campus-life/tutorial-lecture-4.jpg';
-const tutorialLecture4Fallback = '/images/rKVgFRvy_Whats-App-Image-2026-10-08-at-12-46-42-AM.jpg';
+const studentSinging = '/assets/campus-life/student-singing-vocal-performance.webp';
+const studentSingingFallback = '/assets/campus-life/student-singing-vocal-performance.jpg';
+const studentDigitalSkills = '/assets/campus-life/student-digital-skills-lab.webp';
+const studentDigitalSkillsFallback = '/assets/campus-life/student-digital-skills-lab.jpg';
+
+// 3. Tutorial Lectures & Recreational Gaming / Skills Assets
+const tutorialGaming1 = '/assets/campus-life/student-recreational-gaming-tutorial.webp';
+const tutorialGaming1Fallback = '/assets/campus-life/student-recreational-gaming-tutorial.jpg';
+const tutorialLecture2 = '/assets/campus-life/tutorial-lecture-2.webp';
+const tutorialLecture2Fallback = '/assets/campus-life/tutorial-lecture-2.jpg';
+const tutorialLecture3 = '/assets/campus-life/tutorial-lecture-3.webp';
+const tutorialLecture3Fallback = '/assets/campus-life/tutorial-lecture-3.jpg';
+const tutorialLecture4 = '/assets/campus-life/tutorial-lecture-4.webp';
+const tutorialLecture4Fallback = '/assets/campus-life/tutorial-lecture-4.jpg';
 
 interface BeyondTheClassroomProps {
   onScrollToCampusLife?: () => void;

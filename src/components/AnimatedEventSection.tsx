@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { optimizeImageUrl } from '../utils/mediaOptimizer';
 
 export interface EventImageItem {
   src: string;
@@ -98,7 +99,7 @@ export const AnimatedEventSection: React.FC<AnimatedEventSectionProps> = ({
               title="Click to view full photograph"
             >
               <img key={activeImage.src}
-                src={activeImage.src}
+                src={optimizeImageUrl(activeImage.src, { format: 'webp', quality: 80, width: 960 })}
                 alt={activeImage.alt}
                 loading="lazy"
                 decoding="async"
@@ -161,7 +162,7 @@ export const AnimatedEventSection: React.FC<AnimatedEventSectionProps> = ({
                         }`}
                         title={img.caption || `View ${idx + 1}`}
                       >
-                        <img loading="lazy" decoding="async" src={img.src}
+                        <img loading="lazy" decoding="async" src={optimizeImageUrl(img.src, { format: 'webp', quality: 75, width: 240 })}
                           alt={img.alt}
                           className="w-full h-full object-cover"
                           onError={(e) => {
@@ -277,7 +278,7 @@ export const AnimatedEventSection: React.FC<AnimatedEventSectionProps> = ({
               {/* Photo Display with Navigation Arrows */}
               <div className="relative bg-slate-950 flex-1 min-h-[300px] max-h-[64vh] flex items-center justify-center overflow-hidden">
                 <img loading="lazy" decoding="async" key={activeImage.src}
-                  src={activeImage.src}
+                  src={optimizeImageUrl(activeImage.src, { format: 'webp', quality: 85, width: 1440 })}
                   alt={activeImage.alt}
                   className="max-h-[64vh] w-auto max-w-full object-contain mx-auto transition-all duration-300"
                   onError={(e) => {

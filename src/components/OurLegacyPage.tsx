@@ -24,7 +24,7 @@ const toSrc = (img: any): string => {
 };
 
 // Authentic visual record of the Cholistan Desert (Rohi)
-const CHOLISTAN_DESERT_IMG = '/images/4nqfrP2k_caption.jpg';
+const CHOLISTAN_DESERT_IMG = '/images/4nqfrP2k_caption.webp';
 const CHOLISTAN_DESERT_FALLBACK = '/images/7dfzm2Qh_caption.jpg';
 
 // Modern Bahawalpur architectural master planning & urban design
@@ -32,16 +32,16 @@ const MODERN_BAHAWALPUR_IMG = '/images/yBh5dy61_DHA-Bahawalpur-design.webp';
 const MODERN_BAHAWALPUR_FALLBACK = '/images/7NgVjWn5_DHA-Bahawalpur-design.webp';
 
 // Central Library Bahawalpur (Historic interior architecture & reading hall)
-const CENTRAL_LIBRARY_IMG = '/images/ZpFGDsb3_Interior-of-Central-Library-Bahawalpur.jpg';
+const CENTRAL_LIBRARY_IMG = '/images/ZpFGDsb3_Interior-of-Central-Library-Bahawalpur.webp';
 const CENTRAL_LIBRARY_FALLBACK = '/images/xtBXTvry_Interior-of-Central-Library-Bahawalpur.jpg';
 
 // Al-Sadiq Mosque (Grand Jamia Mosque of Bahawalpur)
-const AL_SADIQ_MOSQUE_IMG = '/images/7JyHQBjd_504070207-9306697746096496-2110290870646406506-n.jpg';
+const AL_SADIQ_MOSQUE_IMG = '/images/7JyHQBjd_504070207-9306697746096496-2110290870646406506-n.webp';
 const AL_SADIQ_MOSQUE_FALLBACK = '/images/mCzm0dbV_504070207-9306697746096496-2110290870646406506-n.jpg';
 
 // Authentic UCP Bahawalpur Campus Building Photographs
 import ucpBuildingBlueprintImg from '../assets/images/ucp_building_blueprint.jpg';
-const UCP_BWP_BUILDING_1 = '/images/Qv89YHt5_83465e1d-068b-2508-b106-0177842d2b18-25460-F17-EBBC-4-FE6-9900-C688-B2739086.jpg';
+const UCP_BWP_BUILDING_1 = '/images/Qv89YHt5_83465e1d-068b-2508-b106-0177842d2b18-25460-F17-EBBC-4-FE6-9900-C688-B2739086.webp';
 const UCP_BWP_BUILDING_1_FALLBACK = '/images/YBD2fdwr_83465e1d-068b-2508-b106-0177842d2b18-25460-F17-EBBC-4-FE6-9900-C688-B2739086.jpg';
 
 const UCP_BWP_BUILDING_2 = '/images/27R0ggJH_92d98f95-f6b4-b9d1-7c21-1edc80969a4a-177-F3-FFA-C68-F-42-DD-93-B6-62708-B02-B887.jpg';
@@ -61,42 +61,42 @@ const UCP_BWP_BUILDING_PHOTOS = [
     id: 'bwp-main-architecture',
     title: 'UCP Bahawalpur Purpose-Built Campus Facility',
     tag: 'Flagship Architecture',
-    image: '/assets/campus/13_hero_sunset_campus.jpg',
+    image: '/assets/campus/13_hero_sunset_campus.webp',
     fallback: toSrc(ucpBuildingBlueprintImg)
   },
   {
     id: 'bwp-facade',
     title: 'UCP Bahawalpur Close Architectural Exterior',
     tag: 'Exterior Architecture',
-    image: '/assets/campus/12_about_architecture_exterior.jpg',
+    image: '/assets/campus/12_about_architecture_exterior.webp',
     fallback: UCP_BWP_BUILDING_4_FALLBACK
   },
   {
     id: 'bwp-complex',
     title: 'UCP Bahawalpur Campus Grounds & Lawns',
     tag: 'Campus Grounds',
-    image: '/assets/campus/8_campus_life_courtyard.jpg',
+    image: '/assets/campus/8_campus_life_courtyard.webp',
     fallback: UCP_BWP_BUILDING_1_FALLBACK
   },
   {
     id: 'bwp-wing',
     title: 'Grand Staircase & Central Architectural Atrium',
     tag: 'Interior Architecture',
-    image: '/assets/campus/9_facilities_grand_staircase.jpg',
+    image: '/assets/campus/9_facilities_grand_staircase.webp',
     fallback: UCP_BWP_BUILDING_2_FALLBACK
   },
   {
     id: 'bwp-tower',
     title: 'Welcoming Grand Campus Entrance',
     tag: 'Arrival & Welcome',
-    image: '/assets/campus/4_admissions_entrance_red_carpet.jpg',
+    image: '/assets/campus/4_admissions_entrance_red_carpet.webp',
     fallback: UCP_BWP_BUILDING_3_FALLBACK
   },
   {
     id: 'bwp-vista',
     title: 'UCP Bahawalpur Campus After Hours',
     tag: 'Campus Night View',
-    image: '/assets/campus/3_campus_after_hours_night.jpg',
+    image: '/assets/campus/3_campus_after_hours_night.webp',
     fallback: UCP_BWP_BUILDING_5_FALLBACK
   }
 ];
@@ -592,6 +592,8 @@ export const OurLegacyPage: React.FC<OurLegacyPageProps> = ({
                   <img 
                     src={toSrc(nawabFaceSquareImg)} 
                     alt="His Highness The Nawab of Bahawalpur" 
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     onError={(e) => {
                       (e.target as HTMLImageElement).src = NAWAB_BAHAWALPUR_URL;
@@ -628,6 +630,8 @@ export const OurLegacyPage: React.FC<OurLegacyPageProps> = ({
                 <img 
                   src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Front_Elevation_of_Noor_Mahal.jpg/1280px-Front_Elevation_of_Noor_Mahal.jpg" 
                   alt="Noor Mahal Bahawalpur Historical Palace" 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-[460px] sm:h-[520px] object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80';
@@ -710,6 +714,8 @@ export const OurLegacyPage: React.FC<OurLegacyPageProps> = ({
                   <img 
                     src={item.image} 
                     alt={item.name} 
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
                     onError={(e) => {
@@ -836,6 +842,8 @@ export const OurLegacyPage: React.FC<OurLegacyPageProps> = ({
                             <img 
                               src={toSrc(nawabFaceSquareImg)} 
                               alt="His Highness The Nawab of Bahawalpur" 
+                              loading="lazy"
+                              decoding="async"
                               referrerPolicy="no-referrer"
                               onError={(e) => {
                                 (e.target as HTMLImageElement).src = NAWAB_BAHAWALPUR_URL;
@@ -930,6 +938,8 @@ export const OurLegacyPage: React.FC<OurLegacyPageProps> = ({
                           <img 
                             src={MODERN_BAHAWALPUR_IMG}
                             alt="Modern Bahawalpur urban design and master planning"
+                            loading="lazy"
+                            decoding="async"
                             referrerPolicy="no-referrer"
                             className="w-full h-auto aspect-[600/323] object-cover transition-transform duration-500 ease-out group-hover/modern:scale-[1.02]"
                             onError={(e) => {
@@ -1049,6 +1059,8 @@ export const OurLegacyPage: React.FC<OurLegacyPageProps> = ({
                   <img 
                     src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Darbar_Mahal_%28Palace%29%2C_Bahawalpur.jpg/1280px-Darbar_Mahal_%28Palace%29%2C_Bahawalpur.jpg" 
                     alt="Darbar Mahal Historical Architecture" 
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full aspect-square object-cover object-center group-hover:scale-105 transition-transform duration-700 block"
                     onError={(e) => {
                       (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80';
@@ -1068,6 +1080,8 @@ export const OurLegacyPage: React.FC<OurLegacyPageProps> = ({
                   <img 
                     src={UCP_BWP_BUILDING_1} 
                     alt="UCP Bahawalpur Campus Building" 
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full aspect-square object-cover object-center group-hover:scale-105 transition-transform duration-700 block"
                     onError={(e) => {
@@ -1192,6 +1206,8 @@ export const OurLegacyPage: React.FC<OurLegacyPageProps> = ({
                 <img 
                   src="https://upload.wikimedia.org/wikipedia/commons/9/99/Ucplhr.jpg" 
                   alt="University of Central Punjab Campus" 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-[440px] object-cover group-hover:scale-105 transition-transform duration-700"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = 'https://ucp.edu.pk/wp-content/uploads/2025/06/01.webp';
@@ -1448,6 +1464,8 @@ export const OurLegacyPage: React.FC<OurLegacyPageProps> = ({
                 <img 
                   src={UCP_BWP_BUILDING_PHOTOS[selectedBwpBuildingIdx].image} 
                   alt={UCP_BWP_BUILDING_PHOTOS[selectedBwpBuildingIdx].title} 
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-[480px] sm:h-[560px] object-cover object-center group-hover:scale-104 transition-transform duration-700 ease-out"
                   onError={(e) => {
@@ -1502,6 +1520,8 @@ export const OurLegacyPage: React.FC<OurLegacyPageProps> = ({
                       <img 
                         src={bPhoto.image} 
                         alt={bPhoto.title} 
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-300"
                         onError={(e) => {
@@ -1705,6 +1725,7 @@ export const OurLegacyPage: React.FC<OurLegacyPageProps> = ({
                     <img 
                       src={selectedGalleryItem.image} 
                       alt={selectedGalleryItem.name} 
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="max-h-[72vh] w-auto mx-auto object-contain rounded-2xl shadow-2xl border-2 border-amber-400/80 ring-4 ring-amber-400/20"
                       onError={(e) => {
@@ -1773,6 +1794,7 @@ export const OurLegacyPage: React.FC<OurLegacyPageProps> = ({
                   <img 
                     src={selectedGalleryItem.image} 
                     alt={selectedGalleryItem.name} 
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="max-h-[58vh] w-full object-contain"
                     onError={(e) => {

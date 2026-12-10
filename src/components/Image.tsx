@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { optimizeImageUrl } from '../utils/mediaOptimizer';
 
 export interface ImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src: string;
@@ -28,16 +29,26 @@ export const Image: React.FC<ImageProps> = ({
   height,
   fill = false,
   priority = false,
+  quality = 80,
   sizes = '(max-width: 768px) 100vw, 50vw',
   className = '',
   style,
   loading,
-  fallbackSrc = '/assets/campus/student-classroom-presentation-1.jpg',
+  fallbackSrc = '/assets/campus/student-classroom-presentation-1.webp',
   onError,
   onLoad,
+  unoptimized = false,
   ...rest
 }) => {
-  const [currentSrc, setCurrentSrc] = useState(src);
+  const numericWidth = width ? Number(width) : undefined;
+  const resolvedSrc = unoptimized
+    ? src
+    : optimizeImageUrl(src, {
+        format: 'webp',
+        quality,
+        width: numericWidth && !Number.isNaN(numericWidth) ? numericWidth : 960,
+      });
+  const [currentSrc, setCurrentSrc] = useState(resolvedSrc);
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 

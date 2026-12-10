@@ -739,9 +739,16 @@ Campus Phone: 062-2202030 / 062-2202050
       <section className="relative bg-[#0A1931] text-white border-0 py-16 sm:py-24 overflow-hidden">
         {/* Full-width continuous background image with Ken-Burns animation, anchored right */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
-          <img loading="lazy" decoding="async" src="/assets/campus/13_hero_sunset_campus.jpg"
+          <img loading="eager" fetchPriority="high" decoding="sync" src="/assets/campus/13_hero_sunset_campus.webp"
             alt="UCP Bahawalpur Campus Quadrangle"
             referrerPolicy="no-referrer"
+            onError={(e) => {
+              const img = e.currentTarget;
+              if (!img.dataset.fallback) {
+                img.dataset.fallback = '1';
+                img.src = '/assets/campus/13_hero_sunset_campus.jpg';
+              }
+            }}
             className="w-full h-full object-cover object-center md:object-right animate-hero-kenburns brightness-[1.08] contrast-[1.04]"
           />
         </div>

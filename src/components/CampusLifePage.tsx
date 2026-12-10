@@ -51,6 +51,16 @@ const MinimalEventItem: React.FC<MinimalEventItemProps> = ({ event, onOpenLightb
 
   const activeImage = event.images[activeIdx] || event.images[0];
 
+  // Pre-warm next slide on hover or after cycling starts for instant transitions without initial network bloat
+  useEffect(() => {
+    if ((!isHovered && activeIdx === 0) || event.images.length <= 1) return;
+    const nextImg = event.images[(activeIdx + 1) % event.images.length];
+    if (nextImg?.src) {
+      const preloader = new window.Image();
+      preloader.src = optimizeImageUrl(nextImg.src, { format: 'webp', quality: 80, width: 960 });
+    }
+  }, [activeIdx, isHovered, event.images]);
+
   return (
     <article 
       id={event.id}
@@ -200,7 +210,7 @@ const MinimalEventItem: React.FC<MinimalEventItemProps> = ({ event, onOpenLightb
           <AnimatePresence mode="wait">
             <motion.img
               key={`${event.id}-${activeIdx}`}
-              src={optimizeImageUrl(activeImage.src, { format: 'webp', quality: 80, width: 1080 })}
+              src={optimizeImageUrl(activeImage.src, { format: 'webp', quality: 80, width: 960 })}
               alt={activeImage.alt}
               loading="lazy"
               decoding="async"
@@ -274,6 +284,7 @@ const MinimalEventItem: React.FC<MinimalEventItemProps> = ({ event, onOpenLightb
                       src={optimizeImageUrl(img.src, { format: 'webp', quality: 75, width: 240 })} 
                       alt={img.alt || img.caption || `${event.title} photo ${imgIdx + 1}`}
                       loading="lazy"
+                      decoding="async"
                       style={{
                         transform: img.zoom 
                           ? `scale(${typeof img.zoom === 'number' ? img.zoom : 1.18})` 
@@ -425,13 +436,26 @@ export const CampusLifePage: React.FC<CampusLifePageProps> = ({
           ======================================================================= */}
       <section 
         className="relative pt-8 sm:pt-12 lg:pt-16 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-12 text-center border-b border-slate-200 dark:border-white/10 overflow-hidden bg-slate-950"
-        style={{
-          backgroundImage: `linear-gradient(to bottom, rgba(5, 16, 36, 0.62), rgba(7, 25, 47, 0.82)), url('https://ik.imagekit.io/Muffins/image%20(2).png?updatedAt=1792655277317')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-        }}
       >
+        <img
+          src={optimizeImageUrl('https://ik.imagekit.io/Muffins/image%20(2).png?updatedAt=1792655277317', { format: 'webp', quality: 80, width: 1440 })}
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="sync"
+          fetchPriority="high"
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).src = 'https://ik.imagekit.io/Muffins/image%20(2).png?updatedAt=1792655277317';
+          }}
+        />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: 'linear-gradient(to bottom, rgba(5, 16, 36, 0.62), rgba(7, 25, 47, 0.82))',
+          }}
+          aria-hidden="true"
+        />
         <div className="relative z-10 max-w-5xl mx-auto space-y-4 text-center">
           <span className="text-[12px] font-sans uppercase tracking-[0.22em] text-amber-300 font-bold block text-center drop-shadow-sm">
             Collegiate Chronicle · Southern Punjab
@@ -632,13 +656,25 @@ export const CampusLifePage: React.FC<CampusLifePageProps> = ({
       ======================================================================= */}
       <section 
         className="relative w-full py-24 sm:py-32 lg:py-40 px-6 sm:px-10 lg:px-16 overflow-hidden bg-slate-950 flex items-center justify-center min-h-[520px] sm:min-h-[600px] lg:min-h-[660px] border-t border-slate-200 dark:border-white/10"
-        style={{
-          backgroundImage: `linear-gradient(to bottom, rgba(10, 25, 49, 0.45), rgba(3, 7, 18, 0.72)), url('https://ik.imagekit.io/Muffins/image_ca8f0122.jpeg')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-        }}
       >
+        <img
+          src={optimizeImageUrl('https://ik.imagekit.io/Muffins/image_ca8f0122.jpeg', { format: 'webp', quality: 80, width: 1440 })}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).src = 'https://ik.imagekit.io/Muffins/image_ca8f0122.jpeg';
+          }}
+        />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: 'linear-gradient(to bottom, rgba(10, 25, 49, 0.45), rgba(3, 7, 18, 0.72))',
+          }}
+          aria-hidden="true"
+        />
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

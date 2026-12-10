@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { optimizeImageUrl } from '../utils/mediaOptimizer';
 
 interface LeadershipImpactSectionProps {
   onScrollTo?: (id: string) => void;
@@ -61,7 +62,7 @@ export const LeadershipImpactSection: React.FC<LeadershipImpactSectionProps> = (
           >
             <div className="relative rounded-xl overflow-hidden bg-slate-100 shadow-xs w-full aspect-[16/10] sm:aspect-[16/9] max-h-[580px]">
               <img
-                src="https://ik.imagekit.io/Muffins/WhatsApp%20Image%202026-10-11%20at%2011.32.22%20PM.jpeg"
+                src={optimizeImageUrl("https://ik.imagekit.io/Muffins/WhatsApp%20Image%202026-10-11%20at%2011.32.22%20PM.jpeg", { format: 'webp', quality: 80, width: 960 })}
                 alt="Director Prof. Hamid Iqbal inaugurating the UN SDG Tree Plantation Drive at UCP Bahawalpur"
                 loading="lazy"
                 decoding="async"

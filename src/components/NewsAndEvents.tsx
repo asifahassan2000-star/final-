@@ -2,6 +2,7 @@ import React from 'react';
 import { MapPin, Clock } from 'lucide-react';
 import { NEWS_EVENTS } from '../data/ucpData';
 import { NewsEventItem } from '../types';
+import { optimizeImageUrl } from '../utils/mediaOptimizer';
 
 interface NewsAndEventsProps {
   onSelectArticle: (article: NewsEventItem) => void;
@@ -46,7 +47,7 @@ export const NewsAndEvents: React.FC<NewsAndEventsProps> = ({ onSelectArticle })
               <div>
                 <div className="parallax-container relative h-64 sm:h-84 w-full overflow-hidden bg-slate-100 aspect-[16/10]">
                   <img
-                    src={NEWS_EVENTS[0].image}
+                    src={optimizeImageUrl(NEWS_EVENTS[0].image, { format: 'webp', quality: 80, width: 800 })}
                     alt={NEWS_EVENTS[0].title}
                     data-parallax-img
                     loading="lazy"
@@ -107,7 +108,7 @@ export const NewsAndEvents: React.FC<NewsAndEventsProps> = ({ onSelectArticle })
                 {/* Thumbnail */}
                 <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-xl overflow-hidden bg-slate-100 shrink-0 relative">
                   <img
-                    src={item.image}
+                    src={optimizeImageUrl(item.image, { format: 'webp', quality: 80, width: 360 })}
                     alt={item.title}
                     loading="lazy"
                     decoding="async"

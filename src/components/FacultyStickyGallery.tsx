@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { optimizeImageUrl } from '../utils/mediaOptimizer';
 
 // Exactly and exclusively the images specified by the user for Faculty in Action
 export const FACULTY_GALLERY_IMAGES = [
@@ -178,14 +179,14 @@ export const FacultyStickyGallery: React.FC = () => {
     return () => clearInterval(timer);
   }, [isPaused, goToNext]);
 
-  // Fast preloading of next and previous image for instant zero-latency transitions
+  // Fast preloading of next and previous WebP images for instant zero-latency transitions
   useEffect(() => {
     const nextIdx = (currentIndex + 1) % total;
     const prevIdx = (currentIndex - 1 + total) % total;
     const nextImg = new Image();
-    nextImg.src = FACULTY_GALLERY_IMAGES[nextIdx].src;
+    nextImg.src = optimizeImageUrl(FACULTY_GALLERY_IMAGES[nextIdx].src, { format: 'webp', quality: 80, width: 960 });
     const prevImg = new Image();
-    prevImg.src = FACULTY_GALLERY_IMAGES[prevIdx].src;
+    prevImg.src = optimizeImageUrl(FACULTY_GALLERY_IMAGES[prevIdx].src, { format: 'webp', quality: 80, width: 960 });
   }, [currentIndex, total]);
 
   const currentImage = FACULTY_GALLERY_IMAGES[currentIndex];
@@ -255,7 +256,7 @@ export const FacultyStickyGallery: React.FC = () => {
               className="absolute inset-0 w-full h-full"
             >
               <img 
-                src={currentImage.src}
+                src={optimizeImageUrl(currentImage.src, { format: 'webp', quality: 80, width: 960 })}
                 alt={currentImage.alt}
                 loading="lazy"
                 decoding="async"

@@ -12,6 +12,7 @@ import {
   OFFICIAL_BAHAWALPUR_PROGRAMMES, 
   BahawalpurProgramme 
 } from '../data/bahawalpurProgrammesData';
+import { optimizeImageUrl } from '../utils/mediaOptimizer';
 
 // Official course fallback images provided by user
 const COURSE_FALLBACK_URLS: Record<string, string> = {
@@ -557,8 +558,10 @@ export const ProgramFinder: React.FC<ProgramFinderProps> = ({
                       {/* Card Course Image */}
                       <div className="relative aspect-16/10 bg-slate-100 overflow-hidden">
                         <img
-                          src={prog.image || fallbackUrl}
+                          src={optimizeImageUrl(prog.image || fallbackUrl, { format: 'webp', quality: 80, width: 640 })}
                           alt={prog.name}
+                          loading="lazy"
+                          decoding="async"
                           referrerPolicy="no-referrer"
                           onError={(e) => {
                             const target = e.target as HTMLImageElement;

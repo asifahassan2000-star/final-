@@ -41,15 +41,25 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
 
   const totalSlides = HERO_SLIDES.length;
 
-  // On-demand slide loading: add current slide and the upcoming slide to visited set
+  const [heroLoaded, setHeroLoaded] = useState(false);
+
+  // On-demand slide loading: load Slide 0 strictly first for instant LCP, then prefetch current + next slide
   useEffect(() => {
+    if (currentSlide === 0 && !heroLoaded) {
+      const timer = window.setTimeout(() => {
+        setHeroLoaded(true);
+      }, 1200);
+      return () => clearTimeout(timer);
+    }
     setVisitedSlides((prev) => {
+      const nextIdx = (currentSlide + 1) % totalSlides;
+      if (prev.has(currentSlide) && prev.has(nextIdx)) return prev;
       const next = new Set(prev);
       next.add(currentSlide);
-      next.add((currentSlide + 1) % totalSlides);
+      next.add(nextIdx);
       return next;
     });
-  }, [currentSlide, totalSlides]);
+  }, [currentSlide, totalSlides, heroLoaded]);
 
   const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % totalSlides);
@@ -111,10 +121,10 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
       if (slide.id === 'bahawalpur-excellence') raw = '/assets/campus/hero_campus_night_flagship.webp';
       else if (slide.id === 'campus-tomorrow') raw = ucpBuildingBlueprintImg;
       else if (slide.id === 'discover-future') raw = '/assets/facilities/comp-lab-1.jpg';
-      else if (slide.id === 'next-generation') raw = '/assets/hero/hero-journey-community.jpg';
+      else if (slide.id === 'next-generation') raw = '/assets/hero/hero-journey-community.webp';
     }
     const finalUrl = (typeof raw === 'object' && raw?.src) ? raw.src : (typeof raw === 'string' ? raw : String(raw || ''));
-    return optimizeImageUrl(finalUrl, { format: 'webp', quality: 85, width: 1920 });
+    return optimizeImageUrl(finalUrl, { format: 'webp', quality: 80, width: 1440 });
   };
 
   const handleAction = (actionKey: string) => {
@@ -185,13 +195,16 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                   <img
                     src={imageSrc}
                     alt={slide.title}
-                    loading={index === 0 ? "eager" : "lazy"}
-                    decoding="async"
+                    loading="eager"
+                    decoding={index === 0 ? "sync" : "async"}
                     fetchPriority={index === 0 ? "high" : "low"}
-                    sizes="(max-width: 768px) 100vw, 100vw"
+                    sizes="100vw"
                     referrerPolicy="no-referrer"
                     style={{
                       transform: 'none',
+                    }}
+                    onLoad={() => {
+                      if (index === 0) setHeroLoaded(true);
                     }}
                     className="w-full h-full object-cover object-center"
                     onError={(e) => {

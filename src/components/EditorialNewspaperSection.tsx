@@ -22,8 +22,8 @@ export const EditorialNewspaperSection: React.FC = () => {
       id: 'comm-keynote-large',
       title: 'Seminar on Effective Communication',
       subtitle: 'Keynote Address on Executive Oratory, Rhetorical Precision & Leadership Presence',
-      imageSrc: '/assets/events/seminar-comm-keynote-large.jpg',
-      fallbackImage: '/images/4wq6trSW_Whats-App-Image-2026-10-11-at-11-04-13-PM.jpg',
+      imageSrc: '/assets/events/seminar-comm-keynote-large.webp',
+      fallbackImage: '/assets/events/seminar-comm-keynote-large.jpg',
       alt: 'Keynote speaker delivering executive address on effective communication at UCP Bahawalpur',
       caption: 'Distinguished guest speaker addressing students and faculty on high-impact verbal rhetoric, corporate diplomacy, and confident public delivery.',
       dateline: 'EXECUTIVE AUDITORIUM · MAIN LECTURE',
@@ -34,8 +34,8 @@ export const EditorialNewspaperSection: React.FC = () => {
       id: 'seminar-speaker-session',
       title: 'Speaker Lecture & Discourse Session',
       subtitle: 'Mastering Professional Eloquence & Interpersonal Agility',
-      imageSrc: '/assets/events/seminar-speaker-session.jpg',
-      fallbackImage: '/images/LzRyY8vQ_Whats-App-Image-2026-10-12-at-3-48-34-AM.jpg',
+      imageSrc: '/assets/events/seminar-speaker-session.webp',
+      fallbackImage: '/assets/events/seminar-speaker-session.jpg',
       alt: 'Distinguished speaker presenting during executive seminar at UCP Bahawalpur',
       caption: 'Practical exercises in strategic messaging, audience engagement, and confident oral argumentation for collegiate scholars.',
       dateline: 'MAIN AUDITORIUM · PODIUM SESSION',
@@ -46,8 +46,8 @@ export const EditorialNewspaperSection: React.FC = () => {
       id: 'seminar-stage-panel',
       title: 'Executive Stage Panel & Academic Review',
       subtitle: 'Faculty Dignitaries & Invited Guest Speakers in Plenary Discussion',
-      imageSrc: '/assets/events/seminar-stage-panel.jpg',
-      fallbackImage: '/images/Z6LzQgNC_Whats-App-Image-2026-10-12-at-3-50-32-AM.jpg',
+      imageSrc: '/assets/events/seminar-stage-panel.webp',
+      fallbackImage: '/assets/events/seminar-stage-panel.jpg',
       alt: 'Executive seminar stage and distinguished faculty panel at UCP Bahawalpur',
       caption: 'Senior administration, visiting guest educators, and academic leadership presiding over executive communication proceedings.',
       dateline: 'EXECUTIVE STAGE · FORMAL PLENARY',
@@ -58,8 +58,8 @@ export const EditorialNewspaperSection: React.FC = () => {
       id: 'seminar-audience-delegates',
       title: 'Audience Hall & Student Assembly',
       subtitle: 'Active Student Engagement Across Academic Faculties',
-      imageSrc: '/assets/events/seminar-audience-delegates.jpg',
-      fallbackImage: '/images/b58txN9k_Whats-App-Image-2026-10-12-at-3-49-32-AM.jpg',
+      imageSrc: '/assets/events/seminar-audience-delegates.webp',
+      fallbackImage: '/assets/events/seminar-audience-delegates.jpg',
       alt: 'Full audience hall of students and faculty during seminar at UCP Bahawalpur',
       caption: 'Packed lecture theater with students, researchers, and faculty members actively engaged in executive training modules.',
       dateline: 'CENTRAL AUDITORIUM · FULL ASSEMBLY',
@@ -70,8 +70,8 @@ export const EditorialNewspaperSection: React.FC = () => {
       id: 'comm-overview-1',
       title: 'Distinguished Guest Lecture & Faculty Assembly',
       subtitle: 'Interpersonal Dynamics and Scholarly Communication Standards',
-      imageSrc: '/assets/events/seminar-overview-1.jpg',
-      fallbackImage: '/images/p9wFJZF_image-15.jpg',
+      imageSrc: '/assets/events/seminar-overview-1.webp',
+      fallbackImage: '/assets/events/seminar-overview-1.jpg',
       alt: 'Seminar on effective communication audience and executive stage',
       caption: 'Undergraduate student delegations and senior academicians engaged in an intensive seminar exploring contemporary business discourse.',
       dateline: 'EXECUTIVE HALL · SESSION 01',
@@ -82,8 +82,8 @@ export const EditorialNewspaperSection: React.FC = () => {
       id: 'comm-overview-2',
       title: 'Interactive Deliberations & Q&A Discourse',
       subtitle: 'Critical Inquiry, Cross-Examination & Collaborative Speaking Roundtables',
-      imageSrc: '/assets/events/seminar-overview-2.jpg',
-      fallbackImage: '/images/Kpn9Bc8J_Whats-App-Image-2026-10-11-at-11-02-58-PM.jpg',
+      imageSrc: '/assets/events/seminar-overview-2.webp',
+      fallbackImage: '/assets/events/seminar-overview-2.jpg',
       alt: 'Interactive discussion and student participation in communication seminar',
       caption: 'Dynamic participant question-and-answer exchanges refining conversational agility, debate mechanics, and interpersonal clarity.',
       dateline: 'SEMINAR SUITE · WORKSHOP SESSION',
@@ -98,8 +98,8 @@ export const EditorialNewspaperSection: React.FC = () => {
       id: 'symp-ai-secure-1',
       title: 'International Symposium on AI and Secure Systems',
       subtitle: 'Keynote Deliberations & Technical Plenary Sessions',
-      imageSrc: '/assets/events/symposium-ai-secure-systems-1.jpg',
-      fallbackImage: '/images/Z6LzQgNC_Whats-App-Image-2026-10-12-at-3-50-32-AM.jpg',
+      imageSrc: '/assets/events/symposium-ai-secure-systems-1.webp',
+      fallbackImage: '/assets/events/symposium-ai-secure-systems-1.jpg',
       alt: 'International Symposium on AI and Secure Systems Keynote Session at UCP Bahawalpur',
       caption: 'International researchers and computational scientists convening in the Executive Auditorium for keynote deliberations on AI, neural systems, and secure architectures.',
       dateline: 'FLAGSHIP SYMPOSIUM · GRAND AUDITORIUM',
@@ -110,8 +110,8 @@ export const EditorialNewspaperSection: React.FC = () => {
       id: 'symp-ai-secure-2',
       title: 'International Symposium on AI and Secure Systems',
       subtitle: 'International Research Delegates & Academic Colloquium',
-      imageSrc: '/assets/events/symposium-ai-secure-systems-2.jpg',
-      fallbackImage: '/images/ymcGpgCf_Whats-App-Image-2026-10-12-at-3-51-10-AM.jpg',
+      imageSrc: '/assets/events/symposium-ai-secure-systems-2.webp',
+      fallbackImage: '/assets/events/symposium-ai-secure-systems-2.jpg',
       alt: 'Distinguished international delegates attending AI and Secure Systems symposium at UCP Bahawalpur',
       caption: 'Distinguished international scholars and department faculty reviewing breakthroughs in machine learning, cryptographic protocols, and automated secure computing.',
       dateline: 'RESEARCH COUNCIL FORUM · PLENARY',
@@ -126,8 +126,8 @@ export const EditorialNewspaperSection: React.FC = () => {
       id: 'proj-top',
       title: 'Annual Student Project & Innovation Exhibition',
       subtitle: 'Flagship Showcase of Applied Computing, Embedded Hardware & Commercial Innovations',
-      imageSrc: '/assets/events/project-exhibition-top.jpg',
-      fallbackImage: '/images/gLWYH4T1_Whats-App-Image-2026-10-11-at-11-43-36-PM.jpg',
+      imageSrc: '/assets/events/project-exhibition-top.webp',
+      fallbackImage: '/assets/events/project-exhibition-top.jpg',
       alt: 'UCP Bahawalpur Student Project Exhibition Flagship Showcase Arena',
       caption: 'Flagship exhibition hall welcoming academic evaluators, industrial executives, and university delegations reviewing senior capstone innovations.',
       dateline: 'CENTRAL EXHIBITION HALL · LEAD SHOWCASE',
@@ -138,8 +138,8 @@ export const EditorialNewspaperSection: React.FC = () => {
       id: 'proj-1',
       title: 'Applied Engineering, Computing & Commercial Capstones',
       subtitle: 'Cross-Faculty Evaluation with Leading Tech Professionals',
-      imageSrc: '/assets/events/project-exhibition.jpg',
-      fallbackImage: '/images/vvQkvTcd_Whats-App-Image-2026-10-11-at-11-40-34-PM.jpg',
+      imageSrc: '/assets/events/project-exhibition.webp',
+      fallbackImage: '/assets/events/project-exhibition.jpg',
       alt: 'UCP Bahawalpur Student Project Exhibition Main Hall Showcase',
       caption: 'Undergraduate and graduate students presenting working prototypes, embedded systems, and enterprise software systems to evaluation panels.',
       dateline: 'DEPARTMENTAL SHOWCASE · EXHIBITION ARENA',
@@ -150,8 +150,8 @@ export const EditorialNewspaperSection: React.FC = () => {
       id: 'proj-7',
       title: 'Student Innovation Pods & Interactive Live Demos',
       subtitle: 'Hands-on Technical Execution Evaluated by Departmental Juries',
-      imageSrc: '/assets/events/project-exhibition-7.jpg',
-      fallbackImage: '/images/wr04XwP2_Whats-App-Image-2026-10-11-at-11-42-37-PM.jpg',
+      imageSrc: '/assets/events/project-exhibition-7.webp',
+      fallbackImage: '/assets/events/project-exhibition-7.jpg',
       alt: 'Student developers demonstrating active project hardware and software',
       caption: 'Live demonstrations of automated systems, web architectures, and hardware modules undergoing scrutiny by industry panels.',
       dateline: 'ENGINEERING PODS · LIVE DEMO',
@@ -162,8 +162,8 @@ export const EditorialNewspaperSection: React.FC = () => {
       id: 'proj-2',
       title: 'Robotics & Hardware Systems Demonstrations',
       subtitle: 'Microcontroller Firmware & Industrial Automation Frameworks',
-      imageSrc: '/assets/events/project-exhibition-2.jpg',
-      fallbackImage: '/images/wxv8Pzc_Whats-App-Image-2026-10-11-at-11-46-24-PM.jpg',
+      imageSrc: '/assets/events/project-exhibition-2.webp',
+      fallbackImage: '/assets/events/project-exhibition-2.jpg',
       alt: 'Students demonstrating robotics and hardware innovation projects',
       caption: 'Interactive robotics models and automated sensor nodes tested live during peer and faculty review sessions.',
       dateline: 'EMBEDDED SYSTEMS LAB · POD 02',
@@ -174,8 +174,8 @@ export const EditorialNewspaperSection: React.FC = () => {
       id: 'proj-3',
       title: 'Software Architectures & AI Capstone Juries',
       subtitle: 'Technical Rigour Judged by Industrial Software Architects',
-      imageSrc: '/assets/events/project-exhibition-3.jpg',
-      fallbackImage: '/images/KBSTmxb_Whats-App-Image-2026-10-11-at-11-43-53-PM.jpg',
+      imageSrc: '/assets/events/project-exhibition-3.webp',
+      fallbackImage: '/assets/events/project-exhibition-3.jpg',
       alt: 'Student developers explaining cloud and algorithmic solutions to juries',
       caption: 'Senior engineering faculties and industry delegates conducting in-depth technical code audits and viva assessments.',
       dateline: 'INNOVATION ATRIUM · JURY STAGE',
@@ -186,8 +186,8 @@ export const EditorialNewspaperSection: React.FC = () => {
       id: 'proj-4',
       title: 'Smart Automation & IoT Demonstration Pods',
       subtitle: 'Applied Prototypes Addressing Real-World Challenges',
-      imageSrc: '/assets/events/project-exhibition-4.jpg',
-      fallbackImage: '/images/tTkCHVb9_Whats-App-Image-2026-10-11-at-11-46-24-PM.jpg',
+      imageSrc: '/assets/events/project-exhibition-4.webp',
+      fallbackImage: '/assets/events/project-exhibition-4.jpg',
       alt: 'Exhibition project display boards and hardware interfaces',
       caption: 'Telemetry devices, agricultural automation modules, and smart monitors exhibited with live serial data visualization.',
       dateline: 'COMPUTING & ENGINEERING PAVILION',
@@ -198,8 +198,8 @@ export const EditorialNewspaperSection: React.FC = () => {
       id: 'proj-5',
       title: 'Commercial Startup Models & Incubation Pitches',
       subtitle: 'Market Viability & Business Feasibility Formulations',
-      imageSrc: '/assets/events/project-exhibition-5.jpg',
-      fallbackImage: '/images/MDT4rNPv_Whats-App-Image-2026-10-11-at-11-41-20-PM.jpg',
+      imageSrc: '/assets/events/project-exhibition-5.webp',
+      fallbackImage: '/assets/events/project-exhibition-5.jpg',
       alt: 'Students pitching startup models and project feasibility studies',
       caption: 'Teams displaying commercial viability, unit economics, and operational roadmaps to angel investors and visiting venture leaders.',
       dateline: 'ENTREPRENEURSHIP SUITE · DISPLAY POD',
@@ -210,8 +210,8 @@ export const EditorialNewspaperSection: React.FC = () => {
       id: 'proj-6',
       title: 'Engineering Prototyping & Capstone Assembly Arena',
       subtitle: 'Interdisciplinary Collaboration Across Computing & Management',
-      imageSrc: '/assets/events/project-exhibition-6.jpg',
-      fallbackImage: '/images/Y4084CbJ_Whats-App-Image-2026-10-11-at-11-44-52-PM.jpg',
+      imageSrc: '/assets/events/project-exhibition-6.webp',
+      fallbackImage: '/assets/events/project-exhibition-6.jpg',
       alt: 'Students and visitors interacting around project exhibition showcase booths',
       caption: 'Visitors, visiting educators, and students interacting across exhibition stands to evaluate technical execution and market potential.',
       dateline: 'CENTRAL ATRIUM · MAIN ARENA',
@@ -346,13 +346,13 @@ export const EditorialNewspaperSection: React.FC = () => {
                 onClick={() => openLightbox('symp-ai-secure-1')}
                 title="Click to inspect keynote stage"
               >
-                <img src="/assets/events/symposium-ai-secure-systems-1.jpg"
+                <img src="/assets/events/symposium-ai-secure-systems-1.webp"
                   alt="International Symposium on AI and Secure Systems Keynote Stage"
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover/img:scale-103"
                   onError={(e) => {
-                    (e.target as HTMLImageElement).src = '/images/Z6LzQgNC_Whats-App-Image-2026-10-12-at-3-50-32-AM.jpg';
+                    (e.target as HTMLImageElement).src = '/assets/events/symposium-ai-secure-systems-1.jpg';
                   }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-end justify-between p-2.5">
@@ -370,13 +370,13 @@ export const EditorialNewspaperSection: React.FC = () => {
                 onClick={() => openLightbox('symp-ai-secure-2')}
                 title="Click to inspect delegates assembly"
               >
-                <img src="/assets/events/symposium-ai-secure-systems-2.jpg"
+                <img src="/assets/events/symposium-ai-secure-systems-2.webp"
                   alt="International Symposium on AI and Secure Systems Research Delegates"
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover/img:scale-103"
                   onError={(e) => {
-                    (e.target as HTMLImageElement).src = '/images/ymcGpgCf_Whats-App-Image-2026-10-12-at-3-51-10-AM.jpg';
+                    (e.target as HTMLImageElement).src = '/assets/events/symposium-ai-secure-systems-2.jpg';
                   }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-end justify-between p-2.5">

@@ -6,6 +6,7 @@ import {
   X, ShieldCheck, Award, GraduationCap, CheckCircle2, 
   ArrowUpRight
 } from 'lucide-react';
+import { optimizeImageUrl } from '../utils/mediaOptimizer';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -45,7 +46,7 @@ export const WelcomeUcpSection: React.FC<WelcomeUcpSectionProps> = ({
       id: 'mian-amer-mahmood',
       name: 'Mian Amer Mahmood',
       title: 'Chairman, UCP · Founder, PGC & UCP · Hilal-e-Imtiaz',
-      image: 'https://ik.imagekit.io/Muffins/image%20-%202026-10-23T213740.120.png',
+      image: optimizeImageUrl('https://ik.imagekit.io/Muffins/image%20-%202026-10-23T213740.120.png', { format: 'webp', quality: 80, width: 640 }),
       bio: 'We are truly humbled by the trust of millions and take pride in uplifting our social fabric by educating the youth and mentoring them for a better future. Our journey of over 38 years is a reflection of our commitment towards creating a better tomorrow for our society through continuously improving education standards across Pakistan.',
       onOpenModal: () => setIsChairmanProfileOpen(true),
     },
@@ -53,7 +54,7 @@ export const WelcomeUcpSection: React.FC<WelcomeUcpSectionProps> = ({
       id: 'prof-sohail-afzal',
       name: 'Prof. Sohail Afzal',
       title: 'Executive Director, PGC · Academic Excellence Awardee',
-      image: 'https://ik.imagekit.io/Muffins/image%20-%202026-10-24T140135.933.png',
+      image: optimizeImageUrl('https://ik.imagekit.io/Muffins/image%20-%202026-10-24T140135.933.png', { format: 'webp', quality: 80, width: 640 }),
       bio: 'At UCP we are not just means to education but a family that cares, grooms and helps unlock the true potential of our students. We are in a constant relentless pursuit to help provide a better future to our youth and build a society that is wise, intelligent and educated so that every student can shine in every aspect of life.',
       onOpenModal: () => setIsSohailProfileOpen(true),
     },
@@ -339,6 +340,8 @@ export const WelcomeUcpSection: React.FC<WelcomeUcpSectionProps> = ({
                   <img
                     src="/assets/welcome/ucp_blueprint_lines_clean.png"
                     alt=""
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full max-w-[480px] max-h-[480px] object-contain opacity-[0.25] dark:opacity-[0.14] mix-blend-multiply dark:mix-blend-screen"
                     onError={(e) => {
                       (e.currentTarget as HTMLImageElement).src =
@@ -357,7 +360,7 @@ export const WelcomeUcpSection: React.FC<WelcomeUcpSectionProps> = ({
                 >
                   <div className="w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 xl:w-80 xl:h-80 rounded-full overflow-hidden border-[3px] border-[#D4AF37] dark:border-[#D4AF37] shadow-2xl bg-[#0B1A3A] ring-4 ring-white dark:ring-[#080f1d] relative">
                     <img
-                      src="https://ik.imagekit.io/Muffins/image%20-%202026-10-23T213740.120.png"
+                      src={optimizeImageUrl("https://ik.imagekit.io/Muffins/image%20-%202026-10-23T213740.120.png", { format: 'webp', quality: 80, width: 720 })}
                       alt="Mian Amer Mahmood, Chairman UCP"
                       className="w-full h-full object-cover object-[center_top] group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
@@ -469,6 +472,8 @@ export const WelcomeUcpSection: React.FC<WelcomeUcpSectionProps> = ({
                   <img
                     src="/assets/welcome/ucp_blueprint_lines_clean.png"
                     alt=""
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full max-w-[480px] max-h-[480px] object-contain opacity-[0.25] dark:opacity-[0.14] mix-blend-multiply dark:mix-blend-screen"
                     onError={(e) => {
                       (e.currentTarget as HTMLImageElement).src =
@@ -487,7 +492,7 @@ export const WelcomeUcpSection: React.FC<WelcomeUcpSectionProps> = ({
                 >
                   <div className="w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 xl:w-80 xl:h-80 rounded-full overflow-hidden border-[3px] border-[#D4AF37] dark:border-[#D4AF37] shadow-2xl bg-[#0B1A3A] ring-4 ring-white dark:ring-[#080f1d] relative">
                     <img
-                      src="https://ik.imagekit.io/Muffins/image%20-%202026-10-24T140135.933.png"
+                      src={optimizeImageUrl("https://ik.imagekit.io/Muffins/image%20-%202026-10-24T140135.933.png", { format: 'webp', quality: 80, width: 720 })}
                       alt="Prof. Sohail Afzal, Executive Director PGC"
                       className="w-full h-full object-cover object-[center_top] group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
@@ -646,6 +651,8 @@ export const WelcomeUcpSection: React.FC<WelcomeUcpSectionProps> = ({
                       <img
                         src="/assets/welcome/ucp_blueprint_lines_clean.png"
                         alt=""
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full max-w-[290px] max-h-[290px] object-contain opacity-[0.38] dark:opacity-[0.22] mix-blend-multiply dark:mix-blend-screen scale-110"
                         onError={(e) => {
                           (e.currentTarget as HTMLImageElement).src =
@@ -792,8 +799,10 @@ export const WelcomeUcpSection: React.FC<WelcomeUcpSectionProps> = ({
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 pb-6 border-b border-slate-200 dark:border-white/10">
                 <div className="w-32 sm:w-36 aspect-square shrink-0 rounded-full border-2 border-[#D4AF37] overflow-hidden bg-[#0A1931] shadow-md ring-4 ring-slate-100 dark:ring-slate-800">
                   <img
-                    src="https://ik.imagekit.io/Muffins/image%20-%202026-10-23T213740.120.png"
+                    src={optimizeImageUrl("https://ik.imagekit.io/Muffins/image%20-%202026-10-23T213740.120.png", { format: 'webp', quality: 82, width: 400 })}
                     alt="Mian Amer Mahmood"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-[center_top]"
                     onError={(e) => {
                       (e.currentTarget as HTMLImageElement).src = 'https://ik.imagekit.io/Muffins/image%20-%202026-10-23T213740.120.png';
@@ -943,8 +952,10 @@ export const WelcomeUcpSection: React.FC<WelcomeUcpSectionProps> = ({
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 pb-6 border-b border-slate-200 dark:border-white/10">
                 <div className="w-32 sm:w-36 aspect-square shrink-0 rounded-full border-2 border-[#D4AF37] overflow-hidden bg-[#0A1931] shadow-md ring-4 ring-slate-100 dark:ring-slate-800">
                   <img
-                    src="https://ik.imagekit.io/Muffins/image%20-%202026-10-24T140135.933.png"
+                    src={optimizeImageUrl("https://ik.imagekit.io/Muffins/image%20-%202026-10-24T140135.933.png", { format: 'webp', quality: 82, width: 400 })}
                     alt="Prof. Sohail Afzal"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-[center_top]"
                     onError={(e) => {
                       (e.currentTarget as HTMLImageElement).src = 'https://ik.imagekit.io/Muffins/image%20-%202026-10-24T140135.933.png';
