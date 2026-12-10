@@ -11,9 +11,9 @@ export const UcpLogo: React.FC<UcpLogoProps> = ({ variant = 'header', className 
   const isCompact = variant === 'compact';
   const [hasError, setHasError] = useState(false);
 
-  // Official uploaded UCP logo permanent static asset path
-  const officialLogoPath = '/assets/ucp-official-logo.png';
-  const fallbackUrl = '/images/BVZkCkFf_e4f3a018-e327-765a-db91-e468a8c6672d-4596-F431-6479-4-D27-A36-B-9750-DA25-F303.jpg';
+  // Official transparent UCP emblem permanent static asset paths (47KB WebP + lossless PNG fallback)
+  const officialLogoPath = '/assets/ucp-logo-transparent.webp';
+  const fallbackUrl = '/assets/aistudio/image_cf7cec83.png';
 
   return (
     <div 
@@ -21,22 +21,28 @@ export const UcpLogo: React.FC<UcpLogoProps> = ({ variant = 'header', className 
       onClick={onClick}
       title="University of Central Punjab Bahawalpur Campus"
     >
-      {/* Official UCP Logo Asset - Authentic Uploaded Brand Image */}
+      {/* Official UCP Logo Asset - Permanent Transparent White Emblem */}
       <div className="relative shrink-0 flex items-center justify-center">
         {!hasError ? (
           <img
             src={officialLogoPath}
             alt="University of Central Punjab (UCP) Official Logo"
-            className={`transition-transform duration-300 group-hover:scale-[1.01] ${
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
+            className={`transition-transform duration-300 group-hover:scale-[1.02] ${
               isFooter 
-                ? 'w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24' 
+                ? 'w-20 sm:w-24 lg:w-28 xl:w-32' 
                 : isCompact
-                ? 'w-10 h-10'
-                : 'w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 lg:w-18 lg:h-18 xl:w-[80px] xl:h-[80px]'
+                ? 'w-10'
+                : 'w-10 sm:w-12 md:w-14 lg:w-18 xl:w-[80px]'
             }`}
-            style={{ 
+            style={{
               objectFit: 'contain',
-              aspectRatio: '1 / 1',
+              aspectRatio: '1228 / 1281',
+              filter: isFooter
+                ? 'brightness(1.1) contrast(1.08) drop-shadow(0 2px 10px rgba(255, 255, 255, 0.16))'
+                : 'brightness(1.1) contrast(1.08) drop-shadow(0 1px 6px rgba(255, 255, 255, 0.14))',
             }}
             onError={(e) => {
               const imgElement = e.target as HTMLImageElement;
@@ -62,7 +68,7 @@ export const UcpLogo: React.FC<UcpLogoProps> = ({ variant = 'header', className 
           <span 
             className={`text-white leading-tight tracking-[0.02em] transition-colors duration-200 group-hover:text-amber-200 whitespace-nowrap ${
               isFooter
-                ? 'text-lg sm:text-xl md:text-2xl lg:text-[24px] xl:text-[28px] font-normal'
+                ? 'text-lg sm:text-xl md:text-2xl lg:text-[21px] xl:text-[26px] font-normal'
                 : 'text-[15px] sm:text-[18px] md:text-[20px] lg:text-[22px] xl:text-[24px] font-normal'
             }`}
             style={{

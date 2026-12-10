@@ -95,7 +95,7 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 pb-8 items-start">
           
           {/* Left Column: Brand Identity, Slogan & Facebook Page (Clean Text Style) */}
-          <div className="md:col-span-12 lg:col-span-5 space-y-4 pr-2 lg:pr-6">
+          <div className="md:col-span-12 lg:col-span-5 space-y-4 pr-2 lg:pr-2">
             <UcpLogo 
               variant="footer"
               onClick={scrollToTop}
