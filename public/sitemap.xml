@@ -1,86 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- 1. Homepage -->
   <url>
     <loc>https://ucpbwp.pk/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://ucpbwp.pk/assets/campus/hero_campus_night_flagship.webp</image:loc>
-      <image:title>University of Central Punjab UCP Bahawalpur Campus Flagship Building</image:title>
-      <image:caption>Official UCP Bahawalpur Campus portal on Airport Road, Bahawalpur</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ucpbwp.pk/assets/ucp-official-logo.png</image:loc>
-      <image:title>UCP Official Logo</image:title>
-      <image:caption>University of Central Punjab Official Seal</image:caption>
-    </image:image>
   </url>
 
-  <!-- 2. Programs -->
   <url>
     <loc>https://ucpbwp.pk/programs</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://ucpbwp.pk/assets/campus/11_academics_classroom.webp</image:loc>
-      <image:title>UCP Bahawalpur Academic Programmes and Lecture Classrooms</image:title>
-    </image:image>
   </url>
 
-  <!-- 3. About Us -->
   <url>
     <loc>https://ucpbwp.pk/about</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://ucpbwp.pk/assets/campus/12_about_architecture_exterior.webp</image:loc>
-      <image:title>About University of Central Punjab Bahawalpur Campus</image:title>
-    </image:image>
   </url>
 
-  <!-- 4. Faculty -->
   <url>
     <loc>https://ucpbwp.pk/faculty</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://ucpbwp.pk/assets/campus/faculty_foit.webp</image:loc>
-      <image:title>UCP Bahawalpur Faculty Directory</image:title>
-    </image:image>
   </url>
 
-  <!-- 5. Campus Life -->
   <url>
     <loc>https://ucpbwp.pk/campus-life</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://ucpbwp.pk/assets/campus-life/jeep-rally-main.jpg</image:loc>
-      <image:title>UCP Bahawalpur Campus Life and Student Activities</image:title>
-    </image:image>
   </url>
 
-  <!-- 6. Campus Facilities (Canonical route /facilities; /campus-facilities redirects permanently to /facilities) -->
   <url>
     <loc>https://ucpbwp.pk/facilities</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://ucpbwp.pk/assets/facilities/library-main-large-new.jpg</image:loc>
-      <image:title>UCP Bahawalpur Central Library and High-Tech Labs</image:title>
-    </image:image>
   </url>
 
-  <!-- 7. Fee Structure -->
   <url>
     <loc>https://ucpbwp.pk/fee-structure</loc>
     <lastmod>2026-12-09</lastmod>
@@ -88,7 +50,6 @@
     <priority>0.7</priority>
   </url>
 
-  <!-- 8. Scholarship -->
   <url>
     <loc>https://ucpbwp.pk/scholarship</loc>
     <lastmod>2026-12-09</lastmod>
@@ -96,31 +57,20 @@
     <priority>0.7</priority>
   </url>
 
-  <!-- 9. Our Legacy (Canonical route /legacy; /our-legacy normalizes and canonicalizes to /legacy) -->
   <url>
     <loc>https://ucpbwp.pk/legacy</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://ucpbwp.pk/assets/campus/14_closing_dramatic_campus.webp</image:loc>
-      <image:title>UCP Bahawalpur Institutional Legacy</image:title>
-    </image:image>
   </url>
 
-  <!-- 10. Admissions -->
   <url>
     <loc>https://ucpbwp.pk/admissions</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://ucpbwp.pk/assets/campus/4_admissions_entrance_red_carpet.webp</image:loc>
-      <image:title>UCP Bahawalpur Admissions and Campus Welcome</image:title>
-    </image:image>
   </url>
 
-  <!-- 11. Contact Us -->
   <url>
     <loc>https://ucpbwp.pk/contact</loc>
     <lastmod>2026-12-09</lastmod>
@@ -128,7 +78,6 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- 12. Academic Calendar -->
   <url>
     <loc>https://ucpbwp.pk/calendar</loc>
     <lastmod>2026-12-09</lastmod>
@@ -136,7 +85,6 @@
     <priority>0.7</priority>
   </url>
 
-  <!-- 13. CNN Academy Partnership -->
   <url>
     <loc>https://ucpbwp.pk/cnn-academy</loc>
     <lastmod>2026-12-09</lastmod>
