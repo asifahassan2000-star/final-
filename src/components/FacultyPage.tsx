@@ -188,6 +188,7 @@ export const FacultyPage: React.FC<FacultyPageProps> = ({
                     faculty.id === 'prof-akkasha-latif' ||
                     faculty.id === 'prof-sana-cheema' ||
                     faculty.id === 'prof-math-fluid-mechanics';
+                  const isAlinaAsif = faculty.id === 'prof-alina-asif';
                   return (
                   <motion.div
                     key={faculty.id}
@@ -210,18 +211,20 @@ export const FacultyPage: React.FC<FacultyPageProps> = ({
                       <img src={optimizeImageUrl(faculty.photoUrl, { format: 'webp', quality: 82, width: 640 })}
                         alt={faculty.name}
                         style={
-                          isInstantImage
+                          isInstantImage || isAlinaAsif
                             ? { width: '100%', height: '100%', minHeight: '100%', objectFit: 'cover', objectPosition: 'top center', background: '#f1f5f9' }
                             : { objectFit: 'cover', objectPosition: 'top center', background: '#f1f5f9' }
                         }
                         className={`absolute inset-0 w-full h-full object-cover block m-0 p-0 ${faculty.objectPosition || 'object-top'} ${
                           isInstantImage
                             ? 'scale-[1.08] origin-top transition-transform duration-500 ease-out group-hover:scale-[1.14]'
-                            : `${faculty.imageTransform || ''} transition-transform duration-500 ease-out ${faculty.imageTransform ? 'group-hover:scale-[1.34]' : 'group-hover:scale-105'}`
+                            : isAlinaAsif
+                              ? 'transition-transform duration-500 ease-out group-hover:scale-105'
+                              : `${faculty.imageTransform || ''} transition-transform duration-500 ease-out ${faculty.imageTransform ? 'group-hover:scale-[1.34]' : 'group-hover:scale-105'}`
                         }`}
-                        loading={isInstantImage ? 'eager' : 'lazy'}
-                        decoding={isInstantImage ? 'sync' : 'async'}
-                        fetchPriority={isInstantImage ? 'high' : undefined}
+                        loading={isInstantImage || isAlinaAsif ? 'eager' : 'lazy'}
+                        decoding={isInstantImage || isAlinaAsif ? 'sync' : 'async'}
+                        fetchPriority={isInstantImage || isAlinaAsif ? 'high' : undefined}
                         onError={(e) => {
                           (e.target as HTMLImageElement).src = faculty.fallbackPhotoUrl;
                         }}
@@ -291,7 +294,13 @@ export const FacultyPage: React.FC<FacultyPageProps> = ({
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-8 items-stretch">
                 {filteredAdmins.map((admin, idx) => {
-                  const isInstantImage = admin.id === 'admin-miss-alisha-tariq';
+                  const isInstantImage =
+                    admin.id === 'admin-miss-alisha-tariq' ||
+                    admin.id === 'admin-muhammad-dilshad' ||
+                    admin.id === 'admin-romaisa-rehman';
+                  const isNewAdminPortrait =
+                    admin.id === 'admin-muhammad-dilshad' ||
+                    admin.id === 'admin-romaisa-rehman';
                   return (
                   <motion.div
                     key={admin.id}
@@ -317,15 +326,20 @@ export const FacultyPage: React.FC<FacultyPageProps> = ({
                           loading={isInstantImage ? 'eager' : 'lazy'}
                           decoding={isInstantImage ? 'sync' : 'async'}
                           fetchPriority={isInstantImage ? 'high' : undefined}
-                          style={
-                            isInstantImage
-                              ? { width: '100%', height: '100%', minHeight: '100%', objectFit: 'cover', objectPosition: 'top center', background: '#f1f5f9' }
-                              : { objectFit: 'cover', objectPosition: 'top center', background: '#f1f5f9' }
-                          }
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                            minHeight: '100%',
+                            objectFit: 'cover',
+                            objectPosition: admin.objectPosition === 'object-center' ? 'center center' : 'top center',
+                            background: '#f1f5f9'
+                          }}
                           className={`absolute inset-0 w-full h-full object-cover block m-0 p-0 ${admin.objectPosition || 'object-top'} ${
-                            isInstantImage
-                              ? 'scale-[1.08] origin-top transition-transform duration-500 ease-out group-hover:scale-[1.14]'
-                              : `${admin.imageTransform || ''} transition-transform duration-500 ease-out ${admin.imageTransform ? 'group-hover:scale-[1.19]' : 'group-hover:scale-105'}`
+                            isNewAdminPortrait
+                              ? 'scale-[1.10] origin-top transition-transform duration-500 ease-out group-hover:scale-[1.16]'
+                              : isInstantImage
+                                ? 'scale-[1.08] origin-top transition-transform duration-500 ease-out group-hover:scale-[1.14]'
+                                : `${admin.imageTransform || ''} transition-transform duration-500 ease-out ${admin.imageTransform ? 'group-hover:scale-[1.19]' : 'group-hover:scale-105'}`
                           }`}
                           onError={(e) => {
                             (e.target as HTMLImageElement).src = admin.fallbackPhotoUrl;

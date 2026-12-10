@@ -887,8 +887,8 @@ export const ALL_FACULTY_MEMBERS: FacultyMemberData[] = [
     experienceYears: '8 Years',
     specialization: 'Computer Science & IT Education, Object-Oriented Analysis & Design (OOAD), Web Designing & Academic Leadership',
     intro: 'Accomplished Computer Science & IT Lecturer at UCP Bahawalpur with 8 years of teaching, faculty training, and academic leadership experience. Holds an MBA (Finance) and BSIT (Honours), with expertise in Object-Oriented Analysis and Design (OOAD), Web Designing, examination administration, and computer laboratory management.',
-    photoUrl: 'https://ik.imagekit.io/Muffins/WhatsApp%20Image%202026-11-21%20at%2011.22.15%20PM.png',
-    fallbackPhotoUrl: 'https://ik.imagekit.io/Muffins/WhatsApp%20Image%202026-11-21%20at%2011.22.15%20PM.png',
+    photoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-10T061920.904.png',
+    fallbackPhotoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-10T061920.904.png',
     objectPosition: 'object-top',
     qualifications: [
       'MBA (Finance) — Master of Business Administration',
@@ -1170,6 +1170,75 @@ export const ADMINISTRATION_MEMBERS: FacultyMemberData[] = [
       'Student Services & Inquiry Resolution',
       'Data Privacy & Record Confidentiality',
       'System Audit & Regular Maintenance'
+    ]
+  },
+  {
+    id: 'admin-muhammad-dilshad',
+    numericId: 104,
+    name: 'Muhammad Dilshad',
+    designation: 'Student Advisor',
+    department: 'Student Advisory & Campus Administration',
+    highestDegree: 'MA Urdu',
+    experienceYears: '6 Years',
+    specialization: 'Student Advisory, Academic Counseling & Campus Support',
+    intro: 'Dedicated Student Advisor (S/O Khadim Hussain) holding an MA in Urdu with 6 years of experience guiding students through academic advising, admissions support, and campus affairs at UCP Bahawalpur.',
+    photoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-10T061229.942.png',
+    fallbackPhotoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-10T061229.942.png',
+    objectPosition: 'object-top',
+    qualifications: [
+      'MA Urdu',
+      'Student Counseling & Academic Advisory'
+    ],
+    experienceDetails: [
+      'Student Advisor – University of Central Punjab (UCP) Bahawalpur',
+      '6 Years Professional Experience in Student Advisory & Academic Guidance',
+      'Father Name: Khadim Hussain'
+    ],
+    coreTechnicalSkills: [
+      'Student Academic Advising & Mentoring',
+      'Admissions & Program Counseling',
+      'Student Support & Grievance Resolution',
+      'Academic Follow-up & Attendance Coordination'
+    ],
+    managementLeadershipSkills: [
+      'Student Affairs & Campus Coordination',
+      'Parent & Guardian Liaison',
+      'Orientation & Student Onboarding',
+      'Cross-Departmental Collaboration'
+    ]
+  },
+  {
+    id: 'admin-romaisa-rehman',
+    numericId: 105,
+    name: 'Romaisa Rehman',
+    designation: 'Student Coordinator',
+    department: 'Campus Administration & Student Support',
+    highestDegree: 'BS Zoology',
+    experienceYears: '3 Years',
+    specialization: 'Student Coordination, Academic Administration & Campus Operations',
+    intro: 'Campus administration coordinator holding a BS in Zoology with 3 years of experience supporting student affairs, academic documentation, and administrative operations in Bahawalpur.',
+    photoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-10T061845.899.png',
+    fallbackPhotoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-10T061845.899.png',
+    objectPosition: 'object-top',
+    qualifications: [
+      'BS Zoology'
+    ],
+    experienceDetails: [
+      '3 Years Professional Experience in Campus Administration & Coordination',
+      'Student Coordinator – University of Central Punjab (UCP) Bahawalpur',
+      'Address: Rafi Qamar Road, Azeem Chowk, Ice Factory Street, Bahawalpur'
+    ],
+    coreTechnicalSkills: [
+      'Student Coordination & Front-Desk Support',
+      'Academic Records & Documentation',
+      'Admission Inquiry & Guidance Support',
+      'Office Administration & Scheduling'
+    ],
+    managementLeadershipSkills: [
+      'Campus Operations Coordination',
+      'Student & Parent Communication',
+      'Event & Departmental Support',
+      'Record Keeping & Reporting'
     ]
   }
 ];

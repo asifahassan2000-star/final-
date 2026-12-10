@@ -237,8 +237,19 @@ export const FacultySection: React.FC<FacultySectionProps> = ({
                   >
                     <img src={optimizeImageUrl(member.photoUrl, { format: 'webp', quality: 82, width: 640 })}
                       alt={member.name}
-                      style={{ objectFit: 'cover', objectPosition: 'top center', background: '#f1f5f9' }}
-                      className={`absolute inset-0 w-full h-full object-cover block m-0 p-0 ${member.objectPosition || 'object-top'} ${member.imageTransform || ''} transition-transform duration-500 ease-out ${member.id === 'prof-abeer-aslam' ? '' : (member.imageTransform ? 'group-hover:scale-[1.33]' : 'group-hover:scale-105')}`}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        minHeight: '100%',
+                        objectFit: 'cover',
+                        objectPosition: member.objectPosition === 'object-center' ? 'center center' : 'top center',
+                        background: '#f1f5f9'
+                      }}
+                      className={`absolute inset-0 w-full h-full object-cover block m-0 p-0 ${member.objectPosition || 'object-top'} ${
+                        member.id === 'admin-muhammad-dilshad' || member.id === 'admin-romaisa-rehman'
+                          ? 'scale-[1.10] origin-top transition-transform duration-500 ease-out group-hover:scale-[1.16]'
+                          : `${member.imageTransform || ''} transition-transform duration-500 ease-out ${member.id === 'prof-abeer-aslam' ? '' : (member.imageTransform ? 'group-hover:scale-[1.33]' : 'group-hover:scale-105')}`
+                      }`}
                       loading="lazy"
                       decoding="async"
                       onError={(e) => {
