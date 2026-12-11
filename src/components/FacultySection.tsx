@@ -15,10 +15,10 @@ interface FacultySectionProps {
 
 // Featured Faculty on Homepage in Strict Sequence: Professor -> Associate Professor -> Assistant Professor
 const FEATURED_FACULTY_HOMEPAGE_IDS = [
-  'dr-abdul-kareem',     // 1. Professor: Dr. Abdul Kareem Khan
-  'dr-abbas-haider',     // 2. Assistant Professor: Dr. M. Abbas Haider Khan
-  'prof-uzma-zulqurnai', // 3. Assistant Professor: Uzma Zulqurnain
-  'prof-abeer-aslam',    // 4. Assistant Professor: Abeer Aslam (shown on homepage in place of Malik Allah Rakha)
+  'dr-zahoor-ahmad',     // 1. Professor: Dr. Zahoor Ahmad (World's Top 2% Scientists 2025 & 2026)
+  'dr-abdul-kareem',     // 2. Professor & Head QEC: Dr. Abdul Kareem Khan
+  'sibghat',             // 3. Senior Vice Principal: Sibghat
+  'dr-abbas-haider',     // 4. Assistant Professor: Dr. M. Abbas Haider Khan
 ];
 
 const MobileFacultyCarousel: React.FC<{
@@ -129,6 +129,20 @@ export const FacultySection: React.FC<FacultySectionProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'faculty' | 'administration'>('faculty');
   const [selectedFaculty, setSelectedFaculty] = useState<FacultyMemberData | null>(null);
+
+  React.useEffect(() => {
+    const warmIds = new Set(['prof-uzma-zulqurnai', 'dr-abdul-raouf', 'sibghat']);
+    const timer = window.setTimeout(() => {
+      ALL_FACULTY_MEMBERS.forEach((f) => {
+        if (warmIds.has(f.id)) {
+          const img = new Image();
+          img.decoding = 'async';
+          img.src = optimizeImageUrl(f.photoUrl, { format: 'webp', quality: 82, width: 640 });
+        }
+      });
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // Featured faculty members in strict rank sequence for desktop
   const featuredFaculty: FacultyMemberData[] = FEATURED_FACULTY_HOMEPAGE_IDS.map(id => 

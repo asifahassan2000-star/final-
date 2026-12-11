@@ -8,7 +8,8 @@ import { FacultyStickyGallery } from './FacultyStickyGallery';
 import { 
   ALL_FACULTY_MEMBERS, 
   ADMINISTRATION_MEMBERS, 
-  FacultyMemberData 
+  FacultyMemberData,
+  getFacultyRankWeight
 } from '../data/facultyData';
 import { optimizeImageUrl } from '../utils/mediaOptimizer';
 
@@ -29,15 +30,6 @@ export const FacultyPage: React.FC<FacultyPageProps> = ({
   );
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedFaculty, setSelectedFaculty] = useState<FacultyMemberData | null>(null);
-  const getRankWeight = (f: FacultyMemberData): number => {
-    const des = f.designation.toLowerCase();
-    if (des.includes('associate professor')) return 2;
-    if (des.includes('assistant professor')) return 3;
-    if (des.includes('lecturer')) return 4;
-    if (des.includes('professor')) return 1;
-    return 5;
-  };
-
   const filteredFaculty = ALL_FACULTY_MEMBERS
     .filter(faculty => {
       const q = searchQuery.toLowerCase();
@@ -48,7 +40,7 @@ export const FacultyPage: React.FC<FacultyPageProps> = ({
         (faculty.highestDegree && faculty.highestDegree.toLowerCase().includes(q)) ||
         (faculty.specialization && faculty.specialization.toLowerCase().includes(q));
     })
-    .sort((a, b) => getRankWeight(a) - getRankWeight(b));
+    .sort((a, b) => getFacultyRankWeight(a.designation) - getFacultyRankWeight(b.designation));
 
   const filteredAdmins = ADMINISTRATION_MEMBERS
     .filter(admin => {
@@ -60,6 +52,27 @@ export const FacultyPage: React.FC<FacultyPageProps> = ({
         (admin.highestDegree && admin.highestDegree.toLowerCase().includes(q)) ||
         (admin.specialization && admin.specialization.toLowerCase().includes(q));
     });
+
+  // Pre-warm key faculty portraits immediately on FacultyPage mount for instant display
+  useEffect(() => {
+    const priorityIds = new Set([
+      'dr-zahoor-ahmad',
+      'dr-abdul-kareem',
+      'sibghat',
+      'dr-abbas-haider',
+      'prof-uzma-zulqurnai',
+      'prof-abeer-aslam',
+      'dr-mushtaq',
+      'dr-abdul-raouf',
+    ]);
+    ALL_FACULTY_MEMBERS.forEach((f) => {
+      if (priorityIds.has(f.id)) {
+        const img = new Image();
+        img.decoding = 'sync';
+        img.src = optimizeImageUrl(f.photoUrl, { format: 'webp', quality: 82, width: 640 });
+      }
+    });
+  }, []);
 
   return (
     <div className="bg-white dark:bg-[#080f1d] min-h-screen text-slate-800 dark:text-[#f8fafc]">
@@ -188,13 +201,22 @@ export const FacultyPage: React.FC<FacultyPageProps> = ({
                     faculty.id === 'prof-akkasha-latif' ||
                     faculty.id === 'prof-sana-cheema' ||
                     faculty.id === 'prof-math-fluid-mechanics';
-                  const isAlinaAsif = faculty.id === 'prof-alina-asif';
+                  const isCleanPortraitInstant =
+                    faculty.id === 'prof-alina-asif' ||
+                    faculty.id === 'dr-zahoor-ahmad' ||
+                    faculty.id === 'sibghat';
+                  const isImmediateDisplay =
+                    isInstantImage ||
+                    isCleanPortraitInstant ||
+                    faculty.id === 'prof-uzma-zulqurnai' ||
+                    faculty.id === 'dr-abdul-raouf' ||
+                    index < 12;
                   return (
                   <motion.div
                     key={faculty.id}
-                    initial={isInstantImage ? false : { opacity: 0, y: 20 }}
+                    initial={isImmediateDisplay ? false : { opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    transition={isInstantImage ? { duration: 0 } : {
+                    transition={isImmediateDisplay ? { duration: 0 } : {
                       duration: 0.5,
                       delay: (index % 4) * 0.06,
                       ease: [0.22, 1, 0.36, 1],
@@ -210,21 +232,24 @@ export const FacultyPage: React.FC<FacultyPageProps> = ({
                     >
                       <img src={optimizeImageUrl(faculty.photoUrl, { format: 'webp', quality: 82, width: 640 })}
                         alt={faculty.name}
-                        style={
-                          isInstantImage || isAlinaAsif
-                            ? { width: '100%', height: '100%', minHeight: '100%', objectFit: 'cover', objectPosition: 'top center', background: '#f1f5f9' }
-                            : { objectFit: 'cover', objectPosition: 'top center', background: '#f1f5f9' }
-                        }
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                          minHeight: '100%',
+                          objectFit: 'cover',
+                          objectPosition: faculty.objectPosition === 'object-center' ? 'center center' : 'top center',
+                          background: '#f1f5f9'
+                        }}
                         className={`absolute inset-0 w-full h-full object-cover block m-0 p-0 ${faculty.objectPosition || 'object-top'} ${
                           isInstantImage
                             ? 'scale-[1.08] origin-top transition-transform duration-500 ease-out group-hover:scale-[1.14]'
-                            : isAlinaAsif
+                            : isCleanPortraitInstant
                               ? 'transition-transform duration-500 ease-out group-hover:scale-105'
                               : `${faculty.imageTransform || ''} transition-transform duration-500 ease-out ${faculty.imageTransform ? 'group-hover:scale-[1.34]' : 'group-hover:scale-105'}`
                         }`}
-                        loading={isInstantImage || isAlinaAsif ? 'eager' : 'lazy'}
-                        decoding={isInstantImage || isAlinaAsif ? 'sync' : 'async'}
-                        fetchPriority={isInstantImage || isAlinaAsif ? 'high' : undefined}
+                        loading={isImmediateDisplay ? 'eager' : 'lazy'}
+                        decoding={isImmediateDisplay ? 'sync' : 'async'}
+                        fetchPriority={isImmediateDisplay ? 'high' : undefined}
                         onError={(e) => {
                           (e.target as HTMLImageElement).src = faculty.fallbackPhotoUrl;
                         }}
@@ -297,7 +322,8 @@ export const FacultyPage: React.FC<FacultyPageProps> = ({
                   const isInstantImage =
                     admin.id === 'admin-miss-alisha-tariq' ||
                     admin.id === 'admin-muhammad-dilshad' ||
-                    admin.id === 'admin-romaisa-rehman';
+                    admin.id === 'admin-romaisa-rehman' ||
+                    admin.id === 'admin-syed-shakeel-abbas';
                   const isNewAdminPortrait =
                     admin.id === 'admin-muhammad-dilshad' ||
                     admin.id === 'admin-romaisa-rehman';

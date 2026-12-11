@@ -28,6 +28,18 @@ export interface FacultyMemberData {
   programmingSkills?: string[];
   networkingSecuritySkills?: string[];
   googleScholarUrl?: string;
+  researchGateUrl?: string;
+  honorBadge?: string;
+  contactPhone?: string;
+  contactEmail?: string;
+  secondaryEmail?: string;
+  officeAddress?: string;
+  publicationStats?: {
+    researchPapers: number;
+    bookChapters: number;
+    total: number;
+    note?: string;
+  };
 }
 
 /**
@@ -39,7 +51,7 @@ export interface FacultyMemberData {
  */
 export const getFacultyRankWeight = (designation: string): number => {
   const des = designation.toLowerCase();
-  if (des.includes('associate professor')) return 2;
+  if (des.includes('associate professor') || des.includes('senior vice principal') || des.includes('vice principal')) return 2;
   if (des.includes('assistant professor')) return 3;
   if (des.includes('lecturer')) return 4;
   if (des.includes('professor')) return 1;
@@ -55,11 +67,112 @@ export const ALL_FACULTY_MEMBERS: FacultyMemberData[] = [
   // 1. PROFESSORS
   // =========================================================================
   {
+    id: 'dr-zahoor-ahmad',
+    numericId: 0,
+    name: 'Dr. Zahoor Ahmad',
+    designation: 'Professor',
+    cardDesignation: 'Professor',
+    department: 'Department of Botany · UCP Constituent College, Bahawalpur',
+    highestDegree: 'PhD (Crop Physiology) | Post-Doctorate',
+    experienceYears: '10+ Years Teaching, Research & QEC Leadership',
+    specialization: 'Crop Physiology, Crop Productivity & Plant Responses to Abiotic Stresses',
+    academicPillarBullet: 'Teaching & Academic Leadership · Crop & Plant Stress Research · Research Supervision & Scholarly Publication · QEC & Academic Quality Processes',
+    researchArea: 'Physiological limitations to crop productivity; foliar application of macro-/micronutrients & trace elements; plant responses to drought, salinity, heavy metals & heat stress; germplasm screening',
+    honorBadge: "World's Top 2% Scientists – 2025 & 2026",
+    contactPhone: '+92 300 6878455',
+    contactEmail: 'zahoorahmad@ucp.edu.pk',
+    secondaryEmail: 'zahoorahmadbwp@gmail.com',
+    officeAddress: 'Department of Botany, University of Central Punjab, Constituent College, Yazman Road, Bahawalpur 63100, Pakistan',
+    researchGateUrl: 'https://www.researchgate.net/profile/Zahoor-Ahmad-30',
+    publicationStats: {
+      researchPapers: 77,
+      bookChapters: 44,
+      total: 121
+    },
+    intro: "Dr. Zahoor Ahmad is an Associate Professor and Academic Head / QEC at the Constituent College of the University of Central Punjab, Bahawalpur, and is recognized among the World's Top 2% Scientists for 2025 and 2026. Holding a PhD in Crop Physiology from the University of Agriculture Faisalabad (2015) and a Post-Doctorate from Cukurova University, Adana, Türkiye (2020), his work advances crop productivity, foliar nutrient management, and plant tolerance to drought, salinity, heavy metals, and heat stress, backed by 121 scholarly publications (77 research papers and 44 book chapters).",
+    photoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-11T062312.157.png?updatedAt=1796999197435',
+    fallbackPhotoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-11T062312.157.png?updatedAt=1796999197435',
+    objectPosition: 'object-top',
+    areaOfInterest: [
+      'Crop Physiology & Productivity',
+      'Drought, Salinity, Heavy-Metal & Heat Stress',
+      'Foliar Macro/Micronutrients & Trace Elements',
+      'Morphological, Physiological & Biochemical Stress Tolerance',
+      'Germplasm Screening & Methodologies',
+      'QEC & Academic Quality Processes'
+    ],
+    qualifications: [
+      'Post-Doctorate — Department of Field Crops, Faculty of Agriculture, Cukurova University, Adana, Türkiye (17 January – 17 September 2020).',
+      'Ph.D. in Crop Physiology — Department of Agronomy, University of Agriculture Faisalabad (UAF), Pakistan (2015). PhD Thesis: "Maize (Zea mays L.) Responses to Supplemental Foliar Applied Phosphorus Under Drought Stress".',
+      'M.Sc. (Hons.) Agriculture (Agronomy / Crop Physiology) — University of Agriculture Faisalabad (UAF), Pakistan (2011). Thesis: "Response of Cotton (Gossypium hirsutum L.) to Foliar Applied Potassium Sulphate (K2SO4)".',
+      'B.Sc. (Hons.) Agriculture (Agronomy / Crop Physiology) — University of Agriculture Faisalabad (UAF), Pakistan (2009).',
+      'F.Sc. (Pre-Medical) — BISE Bahawalpur (2005).',
+      'Matriculation (Science) — BISE Bahawalpur (2002).'
+    ],
+    certificationsTraining: [
+      'Postdoctoral Research Fellowship — Cukurova University, Adana, Türkiye (17 January – 17 September 2020)',
+      'International Academic Tours & Foreign Research Visits — Thailand and Türkiye',
+      'HEC Indigenous PhD Scholarship Fellow — University of Agriculture Faisalabad (September 2011 – 2015)',
+      'Quality Enhancement Cell (QEC) & Academic Quality Assurance Processes',
+      'MS/MPhil & Undergraduate Thesis and Practical Training Supervision'
+    ],
+    experienceDetails: [
+      'Associate Professor and Academic Head / QEC — Constituent College of the University of Central Punjab, Bahawalpur Campus (Department of Botany, Yazman Road, Bahawalpur) — 2 October 2020 to Present.',
+      'Postdoctoral Researcher — Department of Field Crops, Faculty of Agriculture, Cukurova University, Adana, Türkiye — 17 January to 17 September 2020.',
+      'Visiting Faculty — Department of Life Sciences (Botany), The Islamia University of Bahawalpur (IUB) — 4 October 2017 to 10 January 2020.',
+      'Permanent Lecturer (Botany) — Allama Iqbal College, Bahawalpur — 15 September 2017 to 31 December 2019.',
+      'Assistant Professor — Cholistan Institute of Desert Studies (CIDS), The Islamia University of Bahawalpur — 19 July 2016 to 18 July 2017.',
+      'Research Supervision & Foreign Academic Visits — Thesis supervision / co-supervision and training supervision at MS/MPhil and undergraduate levels, with professional training and foreign tours to Thailand and Türkiye.'
+    ],
+    academicAdministration: [
+      'Academic Head & Quality Enhancement Cell (QEC) Responsibilities — UCP Constituent College, Bahawalpur (2 October 2020 to Present)',
+      'Four Academic Pillars: (1) Teaching & Academic Leadership, (2) Crop Physiology & Plant Stress Research, (3) Research Supervision & Scholarly Publication, (4) QEC & Academic Quality Processes',
+      'Completed Research Project under HEC Startup Research Grant Program (2016–2017): "Stimulating Drought Tolerance in Camelina and Canola through Supplemental Foliar Application of Selenium (Se)"',
+      'Peer Reviewer for International Journals: Ecotoxicology and Environmental Safety; Silicon; Environmental Science and Pollution Research; and Polish Journal of Environmental Studies',
+      'Submitted Research Proposal (2017): Pakistan Agricultural Research Council (PARC) Agricultural Linkages Programme (recorded as not approved at final stage)',
+      'Postdoctoral Research Completion (2020): Cukurova University, Adana, Türkiye & International Visits to Thailand and Türkiye'
+    ],
+    coreTechnicalSkills: [
+      'Crop Physiology & Plant Stress Physiology',
+      'Drought, Salinity, Heavy-Metal & Heat Stress Research',
+      'Foliar Nutrient Application & Plant Nutrition (Macro/Micronutrients & Trace Elements)',
+      'Morphological, Physiological & Biochemical Assessment of Crop Stress Tolerance',
+      'Germplasm Screening & Screening-Methodology Development',
+      'Field & Wire-House Crop Productivity Enhancement'
+    ],
+    managementLeadershipSkills: [
+      'Teaching & Academic Leadership (Academic Head)',
+      'Quality Enhancement Cell (QEC) & Academic Quality Administration',
+      'MS/MPhil & Undergraduate Research Supervision and Training',
+      'Scholarly Publication & International Peer Review'
+    ],
+    achievements: [
+      "Listed in the World's Top 2% Scientists for 2025 and 2026.",
+      'Best Paper Award 2022 — Phyton – International Journal of Experimental Botany.',
+      'Outstanding Reviewer Award 2022 — Phyton – International Journal of Experimental Botany.',
+      'HEC Indigenous PhD Scholarship for doctoral studies at the University of Agriculture Faisalabad (September 2011 – 2015).',
+      'Completed Postdoctoral Research Fellowship at Cukurova University, Adana, Türkiye (17 January – 17 September 2020).',
+      'Completed HEC Startup Research Grant Program Project (2016–2017): "Stimulating Drought Tolerance in Camelina and Canola through Supplemental Foliar Application of Selenium (Se)".',
+      'International Scientific Tours & Professional Training Visits to Thailand and Türkiye.',
+      '121 Total Publications (77 Peer-Reviewed Research Papers + 44 Book Chapters).'
+    ],
+    researchPublications: [
+      'Publication Summary: 77 Peer-Reviewed Research Papers + 44 Book Chapters = 121 Total Publications.',
+      'PhD Dissertation (2015, UAF): "Maize (Zea mays L.) Responses to Supplemental Foliar Applied Phosphorus Under Drought Stress".',
+      'MSc (Hons.) Thesis (2011, UAF): "Response of Cotton (Gossypium hirsutum L.) to Foliar Applied Potassium Sulphate (K2SO4)".',
+      'HEC Startup Research Grant Project (2016–2017, Completed): "Stimulating Drought Tolerance in Camelina and Canola through Supplemental Foliar Application of Selenium (Se)".',
+      'Pakistan Agricultural Research Council (PARC) Agricultural Linkages Programme Proposal (Submitted 2017; not approved at the final stage).',
+      'International Journal Peer Reviewer: Ecotoxicology and Environmental Safety; Silicon; Environmental Science and Pollution Research; and Polish Journal of Environmental Studies.',
+      'Supervision & Global Academic Contributions: Thesis supervision / co-supervision and training supervision at MS/MPhil and undergraduate levels, with professional training and foreign visits to Thailand and Türkiye.'
+    ]
+  },
+  {
     id: 'dr-abdul-kareem',
     numericId: 2,
     name: 'Dr. Abdul Kareem Khan',
-    designation: 'Professor',
-    department: 'Quality Enhancement Cell & Department of Physics',
+    designation: 'Professor & Head QEC',
+    cardDesignation: 'Professor & Head QEC',
+    department: 'Head of Quality Enhancement Cell (QEC) & Department of Physics',
     highestDegree: 'Ph.D. in Physics (Nuclear Medicine)',
     experienceYears: '24 Years',
     specialization: 'Diagnostic Radiology, Safe Handling of Radioactive Materials & Academic Quality Assurance',
@@ -86,9 +199,15 @@ export const ALL_FACULTY_MEMBERS: FacultyMemberData[] = [
       'University Management & Quality Enhancement Cell (QEC) Leadership'
     ],
     experienceDetails: [
+      'Head of Quality Enhancement Cell (QEC) — UCP Bahawalpur Campus',
       '24 Years of Teaching and Academic Research Experience in Higher Education',
       'Executive Leadership of Quality Enhancement Cell (QEC) ensuring HEC accreditation and institutional standards',
       'Supervision of Advanced Radiological and Medical Physics Research'
+    ],
+    academicAdministration: [
+      'Head of Quality Enhancement Cell (QEC) — UCP Bahawalpur Campus',
+      'Institutional Quality Assurance, Accreditation Protocols & HEC Compliance',
+      'University Examinations Architecture & Academic Governance'
     ],
     managementLeadershipSkills: [
       'Institutional Quality Assurance & Accreditation Protocols',
@@ -98,7 +217,56 @@ export const ALL_FACULTY_MEMBERS: FacultyMemberData[] = [
   },
 
   // =========================================================================
-  // 2. ASSOCIATE / ASSISTANT PROFESSORS
+  // 2. SENIOR LEADERSHIP / VICE PRINCIPAL
+  // =========================================================================
+  {
+    id: 'sibghat',
+    numericId: 3,
+    name: 'Sibghat Sajjad',
+    designation: 'Assistant Professor • Senior Vice Principal',
+    cardDesignation: 'Assistant Professor',
+    department: 'Campus Leadership & Academic Management',
+    highestDegree: 'M.Sc. Botany, B.Ed.',
+    experienceYears: '19 Years (Schools & Colleges)',
+    specialization: 'Academic Leadership & Campus Management · Admissions Coordination, Student Affairs & Institutional Operations',
+    academicPillarBullet: 'Academic Leadership & Campus Management · Admissions Coordination, Student Affairs & Institutional Operations',
+    researchArea: 'Academic Leadership, Institutional Operations & Botanical Sciences',
+    intro: 'Senior Vice Principal bringing 19 years of dedicated teaching and leadership experience across schools and colleges. Having joined Punjab College on 27 January 2012, she leads campus management, admissions coordination, student affairs, and institutional operations with academic precision.',
+    photoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-11T062331.439.png?updatedAt=1796999197363',
+    fallbackPhotoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-11T062331.439.png?updatedAt=1796999197363',
+    objectPosition: 'object-top',
+    qualifications: [
+      'M.Sc. Botany',
+      'B.Ed. (Bachelor of Education)'
+    ],
+    experienceDetails: [
+      'Senior Vice Principal — 19 Years of Experience in Schools and Colleges',
+      'Date of Joining in Punjab College: 27 January 2012',
+      'Academic Leadership & Campus Management across Institutional Operations',
+      'Admissions Coordination & Student Affairs Administration'
+    ],
+    academicAdministration: [
+      'Senior Vice Principal Leadership & Campus Operations',
+      'Admissions Coordination & Enrollment Management',
+      'Student Affairs, Discipline & Academic Support',
+      'Institutional Operations & Faculty Coordination (Punjab College since 27 Jan 2012)'
+    ],
+    coreTechnicalSkills: [
+      'Academic Leadership & Campus Management',
+      'Admissions Coordination',
+      'Student Affairs & Counseling',
+      'Institutional Operations',
+      'Botany & Pedagogical Instruction (M.Sc. Botany, B.Ed.)'
+    ],
+    managementLeadershipSkills: [
+      'Academic Leadership & Campus Management',
+      'Admissions Coordination, Student Affairs & Institutional Operations',
+      '19 Years of School & College Educational Administration'
+    ]
+  },
+
+  // =========================================================================
+  // 3. ASSOCIATE / ASSISTANT PROFESSORS
   // =========================================================================
   {
     id: 'dr-abbas-haider',
@@ -1059,41 +1227,41 @@ export const ALL_FACULTY_MEMBERS: FacultyMemberData[] = [
  */
 export const ADMINISTRATION_MEMBERS: FacultyMemberData[] = [
   {
-    id: 'admin-faheem-fazal-qureshi',
+    id: 'admin-mr-hafiz-nadeem',
     numericId: 101,
-    name: 'Faheem Fazal Qureshi',
-    designation: 'Academic Followup Incharge',
-    department: 'Campus Administration & Academic Affairs',
-    highestDegree: 'MBA & M.Sc (Hons) Agriculture',
-    experienceYears: '13 Years',
-    specialization: 'Academic Followup, Financial Operations & Institutional Coordination',
-    intro: 'Experienced administrative leader with 11 years banking experience as OG-1 and 2 years at PGC Main Cluster Office, Bahawalpur. Holds MBA and M.Sc (Hons) in Agriculture.',
-    photoUrl: 'https://ik.imagekit.io/Muffins/WhatsApp%20Image%202026-10-15%20at%2010.32.37%20PM.jpeg',
-    fallbackPhotoUrl: '/images/7JVX7DYr_Whats-App-Image-2026-10-15-at-10-32-37-PM.jpg',
-    objectPosition: 'object-top',
+    name: 'Hafiz Nadeem',
+    designation: 'Portal Manager',
+    department: 'Student Information Systems & Portal Management',
+    highestDegree: 'B.Sc Sciences',
+    experienceYears: '10 Years',
+    specialization: 'Student Portal Management, Academic Database Administration & IT Support',
+    intro: 'Senior systems and portal administrator with 10 years of proven experience managing student information systems, academic credentials, online portal services, and student technical assistance.',
+    photoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-10-29T155246.221.png',
+    fallbackPhotoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-10-29T155246.221.png',
+    objectPosition: 'object-center',
     qualifications: [
-      'MBA (Master of Business Administration)',
-      'M.Sc (Hons) Agriculture',
-      'Professional Banking & Administrative Certifications'
+      'B.Sc Sciences',
+      'Database Management & Portal Administration',
+      'Student Information Systems (SIS) Certification'
     ],
     experienceDetails: [
-      'Academic Followup Incharge – UCP Bahawalpur Campus',
-      '11 Years Professional Banking Experience as Officer Grade 1 (OG-1)',
-      '2 Years Administrative Experience at Punjab Group of Colleges (PGC) Main Cluster Office, Bahawalpur',
-      'Institutional operations, academic monitoring & student coordination'
+      '10 Years Professional Experience in Portal & Systems Management',
+      'Portal Manager – University of Central Punjab (UCP) Bahawalpur',
+      'Supervision of Student Portal (mcom.pgc.edu.pk / UCP Portal)',
+      'Academic results processing, attendance tracking & fee status verification'
     ],
     coreTechnicalSkills: [
-      'Academic Followup & Progress Monitoring',
-      'Banking & Financial Compliance (OG-1)',
-      'Cluster Office Administration',
-      'Student Academic Guidance & Records',
-      'Inter-Departmental Coordination'
+      'Student Portal (SIS) Administration',
+      'Student Login Credential Management',
+      'Academic Records & Transcript Verification',
+      'Portal Troubleshooting & Student Helpdesk',
+      'Database Ingestion & Attendance Systems'
     ],
     managementLeadershipSkills: [
-      'Institutional Operations Management',
-      'Academic Followup & Student Advisory',
-      'Executive Reporting & Cluster Communication',
-      'Conflict Resolution & Problem Solving'
+      'Portal Systems Operations & Technical Support',
+      'Student Services & Inquiry Resolution',
+      'Data Privacy & Record Confidentiality',
+      'System Audit & Regular Maintenance'
     ]
   },
   {
@@ -1135,46 +1303,116 @@ export const ADMINISTRATION_MEMBERS: FacultyMemberData[] = [
     ]
   },
   {
-    id: 'admin-mr-hafiz-nadeem',
+    id: 'admin-faheem-fazal-qureshi',
     numericId: 103,
-    name: 'Hafiz Nadeem',
-    designation: 'Portal Manager',
-    department: 'Student Information Systems & Portal Management',
-    highestDegree: 'B.Sc Sciences',
-    experienceYears: '10 Years',
-    specialization: 'Student Portal Management, Academic Database Administration & IT Support',
-    intro: 'Senior systems and portal administrator with 10 years of proven experience managing student information systems, academic credentials, online portal services, and student technical assistance.',
-    photoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-10-29T155246.221.png',
-    fallbackPhotoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-10-29T155246.221.png',
-    objectPosition: 'object-center',
+    name: 'Faheem Fazal Qureshi',
+    designation: 'Academic Followup Incharge',
+    department: 'Campus Administration & Academic Affairs',
+    highestDegree: 'MBA & M.Sc (Hons) Agriculture',
+    experienceYears: '13 Years',
+    specialization: 'Academic Followup, Financial Operations & Institutional Coordination',
+    intro: 'Experienced administrative leader with 11 years banking experience as OG-1 and 2 years at PGC Main Cluster Office, Bahawalpur. Holds MBA and M.Sc (Hons) in Agriculture.',
+    photoUrl: 'https://ik.imagekit.io/Muffins/WhatsApp%20Image%202026-10-15%20at%2010.32.37%20PM.jpeg',
+    fallbackPhotoUrl: '/images/7JVX7DYr_Whats-App-Image-2026-10-15-at-10-32-37-PM.jpg',
+    objectPosition: 'object-top',
     qualifications: [
-      'B.Sc Sciences',
-      'Database Management & Portal Administration',
-      'Student Information Systems (SIS) Certification'
+      'MBA (Master of Business Administration)',
+      'M.Sc (Hons) Agriculture',
+      'Professional Banking & Administrative Certifications'
     ],
     experienceDetails: [
-      '10 Years Professional Experience in Portal & Systems Management',
-      'Portal Manager – University of Central Punjab (UCP) Bahawalpur',
-      'Supervision of Student Portal (mcom.pgc.edu.pk / UCP Portal)',
-      'Academic results processing, attendance tracking & fee status verification'
+      'Academic Followup Incharge – UCP Bahawalpur Campus',
+      '11 Years Professional Banking Experience as Officer Grade 1 (OG-1)',
+      '2 Years Administrative Experience at Punjab Group of Colleges (PGC) Main Cluster Office, Bahawalpur',
+      'Institutional operations, academic monitoring & student coordination'
     ],
     coreTechnicalSkills: [
-      'Student Portal (SIS) Administration',
-      'Student Login Credential Management',
-      'Academic Records & Transcript Verification',
-      'Portal Troubleshooting & Student Helpdesk',
-      'Database Ingestion & Attendance Systems'
+      'Academic Followup & Progress Monitoring',
+      'Banking & Financial Compliance (OG-1)',
+      'Cluster Office Administration',
+      'Student Academic Guidance & Records',
+      'Inter-Departmental Coordination'
     ],
     managementLeadershipSkills: [
-      'Portal Systems Operations & Technical Support',
-      'Student Services & Inquiry Resolution',
-      'Data Privacy & Record Confidentiality',
-      'System Audit & Regular Maintenance'
+      'Institutional Operations Management',
+      'Academic Followup & Student Advisory',
+      'Executive Reporting & Cluster Communication',
+      'Conflict Resolution & Problem Solving'
+    ]
+  },
+  {
+    id: 'admin-romaisa-rehman',
+    numericId: 104,
+    name: 'Romaisa Rehman',
+    designation: 'Student Coordinator',
+    department: 'Campus Administration & Student Support',
+    highestDegree: 'BS Zoology',
+    experienceYears: '3 Years',
+    specialization: 'Student Coordination, Academic Administration & Campus Operations',
+    intro: 'Campus administration coordinator holding a BS in Zoology with 3 years of experience supporting student affairs, academic documentation, and administrative operations in Bahawalpur.',
+    photoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-10T061845.899.png',
+    fallbackPhotoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-10T061845.899.png',
+    objectPosition: 'object-top',
+    qualifications: [
+      'BS Zoology'
+    ],
+    experienceDetails: [
+      '3 Years Professional Experience in Campus Administration & Coordination',
+      'Student Coordinator – University of Central Punjab (UCP) Bahawalpur',
+      'Address: Rafi Qamar Road, Azeem Chowk, Ice Factory Street, Bahawalpur'
+    ],
+    coreTechnicalSkills: [
+      'Student Coordination & Front-Desk Support',
+      'Academic Records & Documentation',
+      'Admission Inquiry & Guidance Support',
+      'Office Administration & Scheduling'
+    ],
+    managementLeadershipSkills: [
+      'Campus Operations Coordination',
+      'Student & Parent Communication',
+      'Event & Departmental Support',
+      'Record Keeping & Reporting'
+    ]
+  },
+  {
+    id: 'admin-syed-shakeel-abbas',
+    numericId: 105,
+    name: 'Syed Shakeel Abbas',
+    designation: 'Computer Lab Incharge & Teacher Assistant',
+    department: 'Computing Laboratories & Academic Administration',
+    highestDegree: 'BS Software Engineer',
+    experienceYears: 'Fresher',
+    specialization: 'MERN Stack Developer, Full-Stack Web Applications & Computer Lab Administration',
+    intro: 'BS Software Engineering graduate serving as Computer Lab Incharge & Teacher Assistant at UCP Bahawalpur Campus, bringing MERN Stack development skills to laboratory instruction and student technical support.',
+    photoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-11T062242.513.png?updatedAt=1796999197616',
+    fallbackPhotoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-11T062242.513.png?updatedAt=1796999197616',
+    objectPosition: 'object-top',
+    qualifications: [
+      'BS Software Engineer'
+    ],
+    experienceDetails: [
+      'Computer Lab Incharge & Teacher Assistant – University of Central Punjab (UCP) Bahawalpur Campus',
+      'Experience: Fresher',
+      'Computing laboratory supervision, practical lab setup, and student technical assistance'
+    ],
+    coreTechnicalSkills: [
+      'MERN Stack Developer',
+      'Full-Stack Web Development (MongoDB, Express.js, React.js, Node.js)',
+      'Computer Laboratory Management & Troubleshooting',
+      'Student Lab Guidance & Academic Assistance'
+    ],
+    programmingSkills: [
+      'MongoDB',
+      'Express.js',
+      'React.js',
+      'Node.js',
+      'JavaScript',
+      'HTML5 & CSS3'
     ]
   },
   {
     id: 'admin-muhammad-dilshad',
-    numericId: 104,
+    numericId: 106,
     name: 'Muhammad Dilshad',
     designation: 'Student Advisor',
     department: 'Student Advisory & Campus Administration',
@@ -1205,40 +1443,6 @@ export const ADMINISTRATION_MEMBERS: FacultyMemberData[] = [
       'Parent & Guardian Liaison',
       'Orientation & Student Onboarding',
       'Cross-Departmental Collaboration'
-    ]
-  },
-  {
-    id: 'admin-romaisa-rehman',
-    numericId: 105,
-    name: 'Romaisa Rehman',
-    designation: 'Student Coordinator',
-    department: 'Campus Administration & Student Support',
-    highestDegree: 'BS Zoology',
-    experienceYears: '3 Years',
-    specialization: 'Student Coordination, Academic Administration & Campus Operations',
-    intro: 'Campus administration coordinator holding a BS in Zoology with 3 years of experience supporting student affairs, academic documentation, and administrative operations in Bahawalpur.',
-    photoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-10T061845.899.png',
-    fallbackPhotoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-10T061845.899.png',
-    objectPosition: 'object-top',
-    qualifications: [
-      'BS Zoology'
-    ],
-    experienceDetails: [
-      '3 Years Professional Experience in Campus Administration & Coordination',
-      'Student Coordinator – University of Central Punjab (UCP) Bahawalpur',
-      'Address: Rafi Qamar Road, Azeem Chowk, Ice Factory Street, Bahawalpur'
-    ],
-    coreTechnicalSkills: [
-      'Student Coordination & Front-Desk Support',
-      'Academic Records & Documentation',
-      'Admission Inquiry & Guidance Support',
-      'Office Administration & Scheduling'
-    ],
-    managementLeadershipSkills: [
-      'Campus Operations Coordination',
-      'Student & Parent Communication',
-      'Event & Departmental Support',
-      'Record Keeping & Reporting'
     ]
   }
 ];
