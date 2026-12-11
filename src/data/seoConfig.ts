@@ -47,7 +47,7 @@ export const SEO_PAGES_CONFIG: Record<string, PageSeoConfig> = {
             'University of Central Punjab Bahawalpur'
           ],
           url: `${BASE_SITE_URL}/`,
-          logo: `${BASE_SITE_URL}/assets/ucp-official-logo.png`,
+          logo: `${BASE_SITE_URL}/logo.png`,
           image: DEFAULT_OG_IMAGE,
           description: 'Official UCP Bahawalpur Campus (Constituent College) offering HEC-recognized undergraduate BS and Associate Degree (ADP) programs under the University of Central Punjab and Punjab Group of Colleges.',
           parentOrganization: {

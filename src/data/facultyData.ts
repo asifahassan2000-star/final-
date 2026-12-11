@@ -896,7 +896,7 @@ export const ALL_FACULTY_MEMBERS: FacultyMemberData[] = [
     ],
     achievements: [
       'Successfully completed a two-day professional workshop on Object-Oriented Analysis and Design (OOAD) at The Islamia University of Bahawalpur.',
-      'Completed specialized training in Web Designing through the Computer Science Department.',
+      'Completed specialized training in Web Designing from The Islamia University of Bahawalpur.',
       'Represented Punjab College for Women as a teacher at the South Punjab Science Fair 2014, securing a Good Position.',
       'Participated in the Bahawalpur Science Fair 2013, representing Punjab College for Women.',
       'Completed professional development training in Active Learning and Effective Teaching Strategies at Beaconhouse School System.'
