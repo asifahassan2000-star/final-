@@ -12,6 +12,7 @@ import {
   getFacultyRankWeight
 } from '../data/facultyData';
 import { optimizeImageUrl } from '../utils/mediaOptimizer';
+import { preloadPdfDocument } from '../utils/pdfPreloader';
 
 export type FacultySlot = FacultyMemberData;
 export const OFFICIAL_FACULTY_MEMBERS = ALL_FACULTY_MEMBERS;
@@ -72,6 +73,15 @@ export const FacultyPage: React.FC<FacultyPageProps> = ({
         img.src = optimizeImageUrl(f.photoUrl, { format: 'webp', quality: 82, width: 640 });
       }
     });
+
+    const pdfTimer = window.setTimeout(() => {
+      ALL_FACULTY_MEMBERS.forEach((f) => {
+        if (f.cvLocalPdfUrl || f.cvPdfUrl) {
+          preloadPdfDocument(f.cvLocalPdfUrl || f.cvPdfUrl!, f.cvPdfUrl);
+        }
+      });
+    }, 600);
+    return () => window.clearTimeout(pdfTimer);
   }, []);
 
   return (
@@ -321,6 +331,7 @@ export const FacultyPage: React.FC<FacultyPageProps> = ({
                 {filteredAdmins.map((admin, idx) => {
                   const isInstantImage =
                     admin.id === 'admin-miss-alisha-tariq' ||
+                    admin.id === 'admin-irfan' ||
                     admin.id === 'admin-muhammad-dilshad' ||
                     admin.id === 'admin-romaisa-rehman' ||
                     admin.id === 'admin-syed-shakeel-abbas';
@@ -347,7 +358,7 @@ export const FacultyPage: React.FC<FacultyPageProps> = ({
                         style={{ aspectRatio: '4/5', background: '#f1f5f9' }}
                         className="w-full aspect-[4/5] rounded-xl sm:rounded-2xl overflow-hidden bg-[#f1f5f9] border border-slate-200/90 shadow-2xs group-hover:shadow-xs group-hover:border-[#C5A059]/60 transition-all duration-300 relative p-0 m-0"
                       >
-                        <img src={optimizeImageUrl(admin.photoUrl, { format: 'webp', quality: 82, width: 640 })}
+                        <img key={admin.photoUrl} src={optimizeImageUrl(admin.photoUrl, { format: 'webp', quality: 82, width: 640 })}
                           alt={admin.name}
                           loading={isInstantImage ? 'eager' : 'lazy'}
                           decoding={isInstantImage ? 'sync' : 'async'}

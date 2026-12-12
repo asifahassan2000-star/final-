@@ -4,10 +4,12 @@ import {
   X, Award, BookOpen, GraduationCap, CheckCircle2, 
   Briefcase, ShieldCheck, Trophy, Sparkles, Terminal, 
   Cpu, FileText, Check, ChevronRight, UserCheck,
-  Mail, Phone, MapPin, ExternalLink
+  Mail, Phone, MapPin, ExternalLink, Download, Eye
 } from 'lucide-react';
 import { FacultyMemberData } from '../data/facultyData';
 import { optimizeImageUrl } from '../utils/mediaOptimizer';
+import { PdfCanvasViewer } from './PdfCanvasViewer';
+import { preloadPdfDocument } from '../utils/pdfPreloader';
 
 export type FacultyProfileModalData = FacultyMemberData;
 
@@ -23,13 +25,18 @@ export const FacultyProfileModal: React.FC<FacultyProfileModalProps> = ({
   onClose,
 }) => {
   const [activeTab, setActiveTab] = useState<'profile' | 'qualifications' | 'experience' | 'skills' | 'achievements'>('profile');
+  const [showCvPreview, setShowCvPreview] = useState(false);
 
-  // Reset tab when modal opens or faculty changes
+  // Reset tab and CV preview when modal opens or faculty changes, and warm CV PDF immediately
   useEffect(() => {
     if (isOpen) {
       setActiveTab('profile');
+      setShowCvPreview(false);
+      if (faculty?.cvPdfUrl || faculty?.cvLocalPdfUrl) {
+        preloadPdfDocument(faculty.cvLocalPdfUrl || faculty.cvPdfUrl!, faculty.cvPdfUrl);
+      }
     }
-  }, [isOpen, faculty?.id]);
+  }, [isOpen, faculty?.id, faculty?.cvLocalPdfUrl, faculty?.cvPdfUrl]);
 
   // Close on Escape key and robust background scroll lock
   useEffect(() => {
@@ -201,9 +208,18 @@ export const FacultyProfileModal: React.FC<FacultyProfileModalProps> = ({
                       {faculty.designation}
                     </span>
                     {faculty.honorBadge && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide bg-[#C5A059] text-[#092242] border border-[#E6C98A] shadow-xs">
-                        <Trophy size={10} className="text-[#092242] shrink-0" />
-                        <span>{faculty.honorBadge}</span>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-[10px] font-bold tracking-wide bg-[#C5A059] text-[#092242] border border-[#E6C98A] shadow-xs text-center leading-snug">
+                        <Trophy size={11} className="text-[#092242] shrink-0" />
+                        <span>
+                          {faculty.headerCredential ? (
+                            <>
+                              <span className="block">{faculty.headerCredential}</span>
+                              <span className="block">{faculty.honorBadge}</span>
+                            </>
+                          ) : (
+                            faculty.honorBadge
+                          )}
+                        </span>
                       </span>
                     )}
                   </div>
@@ -430,7 +446,7 @@ export const FacultyProfileModal: React.FC<FacultyProfileModalProps> = ({
                         </div>
                         <div className="bg-white rounded-lg border border-slate-200/80 p-3 text-center">
                           <div className="text-lg sm:text-xl font-bold text-[#0F2C61]">{faculty.publicationStats.bookChapters}</div>
-                          <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mt-0.5">Book Chapters</div>
+                          <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mt-0.5">International Books</div>
                         </div>
                         <div className="bg-[#0F2C61] rounded-lg border border-[#092242] p-3 text-center shadow-xs">
                           <div className="text-lg sm:text-xl font-bold text-white">{faculty.publicationStats.total}</div>
@@ -445,8 +461,70 @@ export const FacultyProfileModal: React.FC<FacultyProfileModalProps> = ({
                     </div>
                   )}
 
+                  {/* Attached Curriculum Vitae (PDF) */}
+                  {faculty.cvPdfUrl && (
+                    <div className="p-4 sm:p-5 rounded-xl border border-[#0F2C61]/20 bg-[#0F2C61]/[0.04]">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2">
+                            <FileText size={15} className="text-[#0F2C61] shrink-0" />
+                            <h4 className="text-[11px] font-mono uppercase font-bold tracking-wider text-[#0F2C61]">
+                              Official Curriculum Vitae (PDF)
+                            </h4>
+                          </div>
+                          <p className="text-xs text-slate-600 leading-snug">
+                            Complete academic record, peer-reviewed publications, supervision history, and training credentials in PDF format.
+                          </p>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                          <a
+                            href={faculty.cvPdfUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#0F2C61] hover:bg-[#092242] text-white transition-colors shadow-2xs"
+                          >
+                            <ExternalLink size={13} />
+                            <span>Open CV (PDF)</span>
+                          </a>
+                          <a
+                            href={faculty.cvLocalPdfUrl || faculty.cvPdfUrl}
+                            download={`${faculty.name.replace(/\s+/g, '-')}-CV-2026.pdf`}
+                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-slate-50 text-[#0F2C61] border border-[#0F2C61]/25 transition-colors shadow-2xs"
+                          >
+                            <Download size={13} />
+                            <span>Download</span>
+                          </a>
+                          <button
+                            type="button"
+                            onMouseEnter={() => {
+                              if (faculty.cvPdfUrl || faculty.cvLocalPdfUrl) {
+                                preloadPdfDocument(faculty.cvLocalPdfUrl || faculty.cvPdfUrl!, faculty.cvPdfUrl);
+                              }
+                            }}
+                            onClick={() => setShowCvPreview((prev) => !prev)}
+                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[#C5A059]/20 hover:bg-[#C5A059]/30 text-[#092242] border border-[#C5A059]/50 transition-colors cursor-pointer"
+                          >
+                            <Eye size={13} />
+                            <span>{showCvPreview ? 'Hide Preview' : 'Preview PDF'}</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      {showCvPreview && (
+                        <div className="mt-4">
+                          <PdfCanvasViewer
+                            primaryUrl={faculty.cvLocalPdfUrl || faculty.cvPdfUrl}
+                            fallbackUrl={faculty.cvPdfUrl}
+                            title={`${faculty.name} CV (2026)`}
+                          />
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   {/* Official Contact & Research Profiles (if present) */}
-                  {(faculty.contactPhone || faculty.contactEmail || faculty.officeAddress || faculty.researchGateUrl) && (
+                  {(faculty.contactPhone || faculty.contactEmail || faculty.officeAddress || faculty.researchGateUrl || faculty.cvPdfUrl) && (
                     <div className="p-4 sm:p-5 rounded-xl border border-slate-200/80 bg-white space-y-2.5 text-xs text-slate-600">
                       <h4 className="text-[11px] font-mono uppercase font-bold tracking-wider text-[#0F2C61] mb-1">
                         Official Contact &amp; Academic Links
@@ -481,6 +559,14 @@ export const FacultyProfileModal: React.FC<FacultyProfileModalProps> = ({
                             <ExternalLink size={13} className="text-[#0F2C61] shrink-0" />
                             <a href={faculty.researchGateUrl} target="_blank" rel="noopener noreferrer" className="text-[#0F2C61] font-semibold hover:underline truncate">
                               ResearchGate: Zahoor-Ahmad-30
+                            </a>
+                          </div>
+                        )}
+                        {faculty.cvPdfUrl && (
+                          <div className="flex items-center gap-2">
+                            <FileText size={13} className="text-[#C5A059] shrink-0" />
+                            <a href={faculty.cvPdfUrl} target="_blank" rel="noopener noreferrer" className="text-[#0F2C61] font-semibold hover:underline truncate">
+                              Complete Academic CV (PDF)
                             </a>
                           </div>
                         )}

@@ -29,7 +29,10 @@ export interface FacultyMemberData {
   networkingSecuritySkills?: string[];
   googleScholarUrl?: string;
   researchGateUrl?: string;
+  cvPdfUrl?: string;
+  cvLocalPdfUrl?: string;
   honorBadge?: string;
+  headerCredential?: string;
   contactPhone?: string;
   contactEmail?: string;
   secondaryEmail?: string;
@@ -73,23 +76,26 @@ export const ALL_FACULTY_MEMBERS: FacultyMemberData[] = [
     designation: 'Professor',
     cardDesignation: 'Professor',
     department: 'Department of Botany · UCP Constituent College, Bahawalpur',
-    highestDegree: 'PhD (Crop Physiology) | Post-Doctorate',
-    experienceYears: '10+ Years Teaching, Research & QEC Leadership',
+    highestDegree: 'PhD (Crop Physiology), Post-Doctorate',
+    experienceYears: '10+ Years Teaching & Research Leadership',
     specialization: 'Crop Physiology, Crop Productivity & Plant Responses to Abiotic Stresses',
-    academicPillarBullet: 'Teaching & Academic Leadership · Crop & Plant Stress Research · Research Supervision & Scholarly Publication · QEC & Academic Quality Processes',
+    academicPillarBullet: 'Teaching & Academic Leadership · Crop & Plant Stress Research · Research Supervision & Scholarly Publication',
     researchArea: 'Physiological limitations to crop productivity; foliar application of macro-/micronutrients & trace elements; plant responses to drought, salinity, heavy metals & heat stress; germplasm screening',
     honorBadge: "World's Top 2% Scientists – 2025 & 2026",
+    headerCredential: 'PhD (Crop Physiology), Post-Doctorate',
     contactPhone: '+92 300 6878455',
     contactEmail: 'zahoorahmad@ucp.edu.pk',
     secondaryEmail: 'zahoorahmadbwp@gmail.com',
     officeAddress: 'Department of Botany, University of Central Punjab, Constituent College, Yazman Road, Bahawalpur 63100, Pakistan',
     researchGateUrl: 'https://www.researchgate.net/profile/Zahoor-Ahmad-30',
+    cvPdfUrl: 'https://ik.imagekit.io/Muffins/ZAHOOR%20CV-2026.pdf?updatedAt=1797068431465',
+    cvLocalPdfUrl: '/assets/cv/dr-zahoor-ahmad-cv-2026.pdf',
     publicationStats: {
       researchPapers: 77,
       bookChapters: 44,
       total: 121
     },
-    intro: "Dr. Zahoor Ahmad is an Associate Professor and Academic Head / QEC at the Constituent College of the University of Central Punjab, Bahawalpur, and is recognized among the World's Top 2% Scientists for 2025 and 2026. Holding a PhD in Crop Physiology from the University of Agriculture Faisalabad (2015) and a Post-Doctorate from Cukurova University, Adana, Türkiye (2020), his work advances crop productivity, foliar nutrient management, and plant tolerance to drought, salinity, heavy metals, and heat stress, backed by 121 scholarly publications (77 research papers and 44 book chapters).",
+    intro: "Dr. Zahoor Ahmad is a Professor at the Constituent College of the University of Central Punjab, Bahawalpur, recognized among the World's Top 2% Scientists for 2025 and 2026. Holding a PhD in Crop Physiology (UAF, 2015) and a Post-Doctorate from Cukurova University, Adana, Türkiye (2020), his work advances crop productivity, foliar nutrient management, and tolerance to drought, salinity, heavy metals, and heat stress, backed by 121 scholarly publications (77 papers, 44 international books) and an international academic training tour to Bangkok, Thailand (2016).",
     photoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-11T062312.157.png?updatedAt=1796999197435',
     fallbackPhotoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-11T062312.157.png?updatedAt=1796999197435',
     objectPosition: 'object-top',
@@ -99,7 +105,7 @@ export const ALL_FACULTY_MEMBERS: FacultyMemberData[] = [
       'Foliar Macro/Micronutrients & Trace Elements',
       'Morphological, Physiological & Biochemical Stress Tolerance',
       'Germplasm Screening & Methodologies',
-      'QEC & Academic Quality Processes'
+      'Abiotic Stress Mitigation & Plant Nutrition'
     ],
     qualifications: [
       'Post-Doctorate — Department of Field Crops, Faculty of Agriculture, Cukurova University, Adana, Türkiye (17 January – 17 September 2020).',
@@ -111,26 +117,26 @@ export const ALL_FACULTY_MEMBERS: FacultyMemberData[] = [
     ],
     certificationsTraining: [
       'Postdoctoral Research Fellowship — Cukurova University, Adana, Türkiye (17 January – 17 September 2020)',
-      'International Academic Tours & Foreign Research Visits — Thailand and Türkiye',
+      'Agriculture & Food Risk Assessment Training Tour — University of Tennessee Program in Bangkok, Thailand (24–28 October 2016)',
       'HEC Indigenous PhD Scholarship Fellow — University of Agriculture Faisalabad (September 2011 – 2015)',
-      'Quality Enhancement Cell (QEC) & Academic Quality Assurance Processes',
+      'International Academic Tours & Foreign Research Visits — Bangkok, Thailand and Adana, Türkiye',
       'MS/MPhil & Undergraduate Thesis and Practical Training Supervision'
     ],
     experienceDetails: [
-      'Associate Professor and Academic Head / QEC — Constituent College of the University of Central Punjab, Bahawalpur Campus (Department of Botany, Yazman Road, Bahawalpur) — 2 October 2020 to Present.',
+      'Professor — Constituent College of the University of Central Punjab, Bahawalpur Campus (Department of Botany, Yazman Road, Bahawalpur) — 2 October 2020 to Present.',
       'Postdoctoral Researcher — Department of Field Crops, Faculty of Agriculture, Cukurova University, Adana, Türkiye — 17 January to 17 September 2020.',
       'Visiting Faculty — Department of Life Sciences (Botany), The Islamia University of Bahawalpur (IUB) — 4 October 2017 to 10 January 2020.',
       'Permanent Lecturer (Botany) — Allama Iqbal College, Bahawalpur — 15 September 2017 to 31 December 2019.',
-      'Assistant Professor — Cholistan Institute of Desert Studies (CIDS), The Islamia University of Bahawalpur — 19 July 2016 to 18 July 2017.',
-      'Research Supervision & Foreign Academic Visits — Thesis supervision / co-supervision and training supervision at MS/MPhil and undergraduate levels, with professional training and foreign tours to Thailand and Türkiye.'
+      'International Training Tour to Bangkok, Thailand (24–28 October 2016) & Assistant Professor — Cholistan Institute of Desert Studies (CIDS), The Islamia University of Bahawalpur (19 July 2016 to 18 July 2017).',
+      'Research Supervision & Foreign Academic Visits — Thesis supervision / co-supervision and training supervision at MS/MPhil and undergraduate levels, with professional training tours to Thailand and Türkiye.'
     ],
     academicAdministration: [
-      'Academic Head & Quality Enhancement Cell (QEC) Responsibilities — UCP Constituent College, Bahawalpur (2 October 2020 to Present)',
-      'Four Academic Pillars: (1) Teaching & Academic Leadership, (2) Crop Physiology & Plant Stress Research, (3) Research Supervision & Scholarly Publication, (4) QEC & Academic Quality Processes',
+      'Academic & Research Leadership — Department of Botany, UCP Constituent College, Bahawalpur (2 October 2020 to Present)',
+      'Core Academic Pillars: Teaching & Academic Leadership, Crop Physiology & Plant Stress Research, and Research Supervision & Scholarly Publication',
       'Completed Research Project under HEC Startup Research Grant Program (2016–2017): "Stimulating Drought Tolerance in Camelina and Canola through Supplemental Foliar Application of Selenium (Se)"',
       'Peer Reviewer for International Journals: Ecotoxicology and Environmental Safety; Silicon; Environmental Science and Pollution Research; and Polish Journal of Environmental Studies',
       'Submitted Research Proposal (2017): Pakistan Agricultural Research Council (PARC) Agricultural Linkages Programme (recorded as not approved at final stage)',
-      'Postdoctoral Research Completion (2020): Cukurova University, Adana, Türkiye & International Visits to Thailand and Türkiye'
+      'Postdoctoral Research Completion (2020): Cukurova University, Adana, Türkiye & International Training Tour to Bangkok, Thailand (2016)'
     ],
     coreTechnicalSkills: [
       'Crop Physiology & Plant Stress Physiology',
@@ -141,10 +147,10 @@ export const ALL_FACULTY_MEMBERS: FacultyMemberData[] = [
       'Field & Wire-House Crop Productivity Enhancement'
     ],
     managementLeadershipSkills: [
-      'Teaching & Academic Leadership (Academic Head)',
-      'Quality Enhancement Cell (QEC) & Academic Quality Administration',
+      'Teaching & Academic Leadership',
       'MS/MPhil & Undergraduate Research Supervision and Training',
-      'Scholarly Publication & International Peer Review'
+      'Scholarly Publication & International Peer Review',
+      'International Academic Collaboration & Scientific Training'
     ],
     achievements: [
       "Listed in the World's Top 2% Scientists for 2025 and 2026.",
@@ -153,17 +159,17 @@ export const ALL_FACULTY_MEMBERS: FacultyMemberData[] = [
       'HEC Indigenous PhD Scholarship for doctoral studies at the University of Agriculture Faisalabad (September 2011 – 2015).',
       'Completed Postdoctoral Research Fellowship at Cukurova University, Adana, Türkiye (17 January – 17 September 2020).',
       'Completed HEC Startup Research Grant Program Project (2016–2017): "Stimulating Drought Tolerance in Camelina and Canola through Supplemental Foliar Application of Selenium (Se)".',
-      'International Scientific Tours & Professional Training Visits to Thailand and Türkiye.',
-      '121 Total Publications (77 Peer-Reviewed Research Papers + 44 Book Chapters).'
+      'International Academic Training Tour to Bangkok, Thailand (October 2016) & Postdoctoral Research Visit to Türkiye (2020).',
+      '121 Total Publications (77 Peer-Reviewed Research Papers + 44 International Books).'
     ],
     researchPublications: [
-      'Publication Summary: 77 Peer-Reviewed Research Papers + 44 Book Chapters = 121 Total Publications.',
+      'Publication Summary: 77 Peer-Reviewed Research Papers + 44 International Books = 121 Total Publications.',
       'PhD Dissertation (2015, UAF): "Maize (Zea mays L.) Responses to Supplemental Foliar Applied Phosphorus Under Drought Stress".',
       'MSc (Hons.) Thesis (2011, UAF): "Response of Cotton (Gossypium hirsutum L.) to Foliar Applied Potassium Sulphate (K2SO4)".',
       'HEC Startup Research Grant Project (2016–2017, Completed): "Stimulating Drought Tolerance in Camelina and Canola through Supplemental Foliar Application of Selenium (Se)".',
       'Pakistan Agricultural Research Council (PARC) Agricultural Linkages Programme Proposal (Submitted 2017; not approved at the final stage).',
       'International Journal Peer Reviewer: Ecotoxicology and Environmental Safety; Silicon; Environmental Science and Pollution Research; and Polish Journal of Environmental Studies.',
-      'Supervision & Global Academic Contributions: Thesis supervision / co-supervision and training supervision at MS/MPhil and undergraduate levels, with professional training and foreign visits to Thailand and Türkiye.'
+      'Supervision & Global Academic Contributions: Thesis supervision / co-supervision and training supervision at MS/MPhil and undergraduate levels, with professional training tour to Bangkok, Thailand and postdoctoral visit to Türkiye.'
     ]
   },
   {
@@ -1303,8 +1309,41 @@ export const ADMINISTRATION_MEMBERS: FacultyMemberData[] = [
     ]
   },
   {
-    id: 'admin-faheem-fazal-qureshi',
+    id: 'admin-irfan',
     numericId: 103,
+    name: 'Irfan Haider',
+    designation: 'Sports Instructor',
+    department: 'Sports, Athletics & Campus Administration',
+    highestDegree: 'BS Physical Education and Sports Sciences',
+    experienceYears: 'Since September 2025 (PGC)',
+    specialization: 'Sports Coaching, Physical Education, Athletic Training & Campus Sports Coordination',
+    intro: 'Qualified Sports Instructor holding a BS in Physical Education and Sports Sciences, working with Punjab Group of Colleges (PGC) since September 2025 to lead student athletics, fitness programs, and inter-campus sports activities.',
+    photoUrl: 'https://ik.imagekit.io/Muffins/WhatsApp%20Image%202026-12-12%20at%202.11.24%20AM.jpeg',
+    fallbackPhotoUrl: 'https://ik.imagekit.io/Muffins/WhatsApp%20Image%202026-12-12%20at%202.11.24%20AM.jpeg',
+    objectPosition: 'object-top',
+    qualifications: [
+      'BS Physical Education and Sports Sciences'
+    ],
+    experienceDetails: [
+      'Working in PGC since September 2025 as Sports Instructor',
+      'Sports Instructor – University of Central Punjab (UCP) & PGC Bahawalpur',
+      'Campus athletic coaching, student fitness coordination & tournament management'
+    ],
+    coreTechnicalSkills: [
+      'Sports Coaching & Athletic Conditioning',
+      'Physical Education & Fitness Training',
+      'Inter-Campus Sports & Tournament Organization',
+      'Student Sports Coordination & Team Management'
+    ],
+    managementLeadershipSkills: [
+      'Campus Athletics & Sports Administration',
+      'Student Team Discipline & Mentorship',
+      'Sports Gala & Event Execution'
+    ]
+  },
+  {
+    id: 'admin-faheem-fazal-qureshi',
+    numericId: 104,
     name: 'Faheem Fazal Qureshi',
     designation: 'Academic Followup Incharge',
     department: 'Campus Administration & Academic Affairs',
@@ -1342,7 +1381,7 @@ export const ADMINISTRATION_MEMBERS: FacultyMemberData[] = [
   },
   {
     id: 'admin-romaisa-rehman',
-    numericId: 104,
+    numericId: 105,
     name: 'Romaisa Rehman',
     designation: 'Student Coordinator',
     department: 'Campus Administration & Student Support',
@@ -1376,7 +1415,7 @@ export const ADMINISTRATION_MEMBERS: FacultyMemberData[] = [
   },
   {
     id: 'admin-syed-shakeel-abbas',
-    numericId: 105,
+    numericId: 106,
     name: 'Syed Shakeel Abbas',
     designation: 'Computer Lab Incharge & Teacher Assistant',
     department: 'Computing Laboratories & Academic Administration',
@@ -1384,8 +1423,8 @@ export const ADMINISTRATION_MEMBERS: FacultyMemberData[] = [
     experienceYears: 'Fresher',
     specialization: 'MERN Stack Developer, Full-Stack Web Applications & Computer Lab Administration',
     intro: 'BS Software Engineering graduate serving as Computer Lab Incharge & Teacher Assistant at UCP Bahawalpur Campus, bringing MERN Stack development skills to laboratory instruction and student technical support.',
-    photoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-11T062242.513.png?updatedAt=1796999197616',
-    fallbackPhotoUrl: 'https://ik.imagekit.io/Muffins/image%20-%202026-12-11T062242.513.png?updatedAt=1796999197616',
+    photoUrl: 'https://ik.imagekit.io/Muffins/WhatsApp%20Image%202026-12-12%20at%202.16.54%20AM.jpeg?updatedAt=1797071200',
+    fallbackPhotoUrl: 'https://ik.imagekit.io/Muffins/WhatsApp%20Image%202026-12-12%20at%202.16.54%20AM.jpeg?updatedAt=1797071200',
     objectPosition: 'object-top',
     qualifications: [
       'BS Software Engineer'
@@ -1412,7 +1451,7 @@ export const ADMINISTRATION_MEMBERS: FacultyMemberData[] = [
   },
   {
     id: 'admin-muhammad-dilshad',
-    numericId: 106,
+    numericId: 107,
     name: 'Muhammad Dilshad',
     designation: 'Student Advisor',
     department: 'Student Advisory & Campus Administration',
@@ -1429,8 +1468,7 @@ export const ADMINISTRATION_MEMBERS: FacultyMemberData[] = [
     ],
     experienceDetails: [
       'Student Advisor – University of Central Punjab (UCP) Bahawalpur',
-      '6 Years Professional Experience in Student Advisory & Academic Guidance',
-      'Father Name: Khadim Hussain'
+      '6 Years Professional Experience in Student Advisory & Academic Guidance'
     ],
     coreTechnicalSkills: [
       'Student Academic Advising & Mentoring',
