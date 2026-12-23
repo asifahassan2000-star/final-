@@ -1194,8 +1194,8 @@ export const ALL_FACULTY_MEMBERS: FacultyMemberData[] = [
     specialization: 'Fluid Mechanics, Mathematical Modelling, Differential Equations & Numerical Analysis',
     researchArea: 'Fluid Mechanics, Fluid Dynamics, Differential Equations & Computational Mathematics',
     intro: 'Arshad Ali is a Senior Mathematics Lecturer with 17 years of teaching experience at dynamic academic and educational institutions. Holds an M.Phil. in Mathematics with specialization in Fluid Mechanics and advanced mathematical analysis, with expertise in applied mathematics, scientific computing, MATLAB, Mathematica, and LaTeX.',
-    photoUrl: 'https://ik.imagekit.io/Muffins/WhatsApp%20Image%202026-11-26%20at%206.35.23%20AM.jpeg',
-    fallbackPhotoUrl: 'https://ik.imagekit.io/Muffins/WhatsApp%20Image%202026-11-26%20at%206.35.23%20AM.jpeg',
+    photoUrl: 'https://ik.imagekit.io/Muffins/WhatsApp%20Image%202026-12-21%20at%2012.17.08%20AM.jpeg',
+    fallbackPhotoUrl: 'https://ik.imagekit.io/Muffins/WhatsApp%20Image%202026-12-21%20at%2012.17.08%20AM.jpeg',
     objectPosition: 'object-top',
     qualifications: [
       'M.Phil. in Mathematics, with specialization in Fluid Mechanics and advanced mathematical analysis.',
