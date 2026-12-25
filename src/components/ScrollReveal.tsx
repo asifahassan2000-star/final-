@@ -103,11 +103,20 @@ export const ScrollRevealManager: React.FC = () => {
 
     // 5. Lightweight debounced MutationObserver for dynamic page transitions & tab changes
     let timeoutId: number | null = null;
-    const mutationObserver = new MutationObserver(() => {
-      if (timeoutId) cancelAnimationFrame(timeoutId);
-      timeoutId = requestAnimationFrame(() => {
+    const mutationObserver = new MutationObserver((mutations) => {
+      let hasAddedElement = false;
+      for (let i = 0; i < mutations.length; i++) {
+        if (mutations[i].addedNodes.length > 0) {
+          hasAddedElement = true;
+          break;
+        }
+      }
+      if (!hasAddedElement) return;
+      if (timeoutId !== null) window.clearTimeout(timeoutId);
+      timeoutId = window.setTimeout(() => {
+        timeoutId = null;
         observeAll();
-      });
+      }, 180);
     });
 
     mutationObserver.observe(document.body, {
@@ -119,7 +128,7 @@ export const ScrollRevealManager: React.FC = () => {
     return () => {
       observer.disconnect();
       mutationObserver.disconnect();
-      if (timeoutId) cancelAnimationFrame(timeoutId);
+      if (timeoutId !== null) window.clearTimeout(timeoutId);
     };
   }, []);
 

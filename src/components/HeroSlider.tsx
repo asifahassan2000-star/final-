@@ -3,9 +3,6 @@ import {
   ChevronLeft, ChevronRight, ArrowRight, Search, User
 } from 'lucide-react';
 import { HERO_SLIDES } from '../data/ucpData';
-import ucpBwpBuilding5Local from '../assets/images/ucp_bwp_building_5.jpg';
-import heroCampusHighlightImg from '../assets/images/hero_campus_highlight.jpg';
-import ucpBuildingBlueprintImg from '../assets/images/ucp_building_blueprint.jpg';
 import { optimizeImageUrl } from '../utils/mediaOptimizer';
 
 interface HeroSliderProps {
@@ -114,17 +111,31 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
     touchEndXRef.current = null;
   };
 
-  // Resolve slide image (handling local asset references and WebP optimization)
-  const getSlideImage = (slide: typeof HERO_SLIDES[0]): string => {
+  // Resolve raw slide image URL (handling local asset references)
+  const getRawSlideImage = (slide: typeof HERO_SLIDES[0]): string => {
     let raw: any = slide.image;
     if (!raw) {
       if (slide.id === 'bahawalpur-excellence') raw = '/assets/campus/hero_campus_night_flagship.webp';
-      else if (slide.id === 'campus-tomorrow') raw = ucpBuildingBlueprintImg;
+      else if (slide.id === 'campus-tomorrow') raw = '/assets/campus/hero_campus_night_flagship.webp';
       else if (slide.id === 'discover-future') raw = '/assets/facilities/comp-lab-1.jpg';
       else if (slide.id === 'next-generation') raw = '/assets/hero/hero-journey-community.webp';
     }
-    const finalUrl = (typeof raw === 'object' && raw?.src) ? raw.src : (typeof raw === 'string' ? raw : String(raw || ''));
-    return optimizeImageUrl(finalUrl, { format: 'webp', quality: 80, width: 1440 });
+    return (typeof raw === 'object' && raw?.src) ? raw.src : (typeof raw === 'string' ? raw : String(raw || ''));
+  };
+
+  const getSlideImage = (slide: typeof HERO_SLIDES[0]): string => {
+    const finalUrl = getRawSlideImage(slide);
+    return optimizeImageUrl(finalUrl, { format: 'webp', quality: 75, width: 960 });
+  };
+
+  const getSlideSrcSet = (slide: typeof HERO_SLIDES[0]): string => {
+    const finalUrl = getRawSlideImage(slide);
+    if (!finalUrl.includes('ik.imagekit.io')) return '';
+    return [
+      `${optimizeImageUrl(finalUrl, { format: 'webp', quality: 70, width: 640 })} 640w`,
+      `${optimizeImageUrl(finalUrl, { format: 'webp', quality: 75, width: 960 })} 960w`,
+      `${optimizeImageUrl(finalUrl, { format: 'webp', quality: 78, width: 1440 })} 1440w`,
+    ].join(', ');
   };
 
   const handleAction = (actionKey: string) => {
@@ -194,8 +205,9 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                 {visitedSlides.has(index) ? (
                   <img
                     src={imageSrc}
+                    srcSet={getSlideSrcSet(slide) || undefined}
                     alt={slide.title}
-                    loading="eager"
+                    loading={index === 0 ? "eager" : "lazy"}
                     decoding={index === 0 ? "sync" : "async"}
                     fetchPriority={index === 0 ? "high" : "low"}
                     sizes="100vw"

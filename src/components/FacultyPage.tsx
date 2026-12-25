@@ -12,7 +12,6 @@ import {
   getFacultyRankWeight
 } from '../data/facultyData';
 import { optimizeImageUrl } from '../utils/mediaOptimizer';
-import { preloadPdfDocument } from '../utils/pdfPreloader';
 
 export type FacultySlot = FacultyMemberData;
 export const OFFICIAL_FACULTY_MEMBERS = ALL_FACULTY_MEMBERS;
@@ -73,15 +72,6 @@ export const FacultyPage: React.FC<FacultyPageProps> = ({
         img.src = optimizeImageUrl(f.photoUrl, { format: 'webp', quality: 82, width: 640 });
       }
     });
-
-    const pdfTimer = window.setTimeout(() => {
-      ALL_FACULTY_MEMBERS.forEach((f) => {
-        if (f.cvLocalPdfUrl || f.cvPdfUrl) {
-          preloadPdfDocument(f.cvLocalPdfUrl || f.cvPdfUrl!, f.cvPdfUrl);
-        }
-      });
-    }, 600);
-    return () => window.clearTimeout(pdfTimer);
   }, []);
 
   return (

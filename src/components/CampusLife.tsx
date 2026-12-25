@@ -1,12 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, Suspense } from 'react';
 import { 
   ArrowRight, Users, Sparkles, Calendar, MapPin, 
   Compass, Award, BookOpen, Music, Flag, Maximize2
 } from 'lucide-react';
 import { FadingStackLightbox } from './FadingStackLightbox';
-import { UcpEliteNetworkSection } from './UcpEliteNetworkSection';
 import { CAMPUS_EVENTS_DATA } from '../data/campusEventsData';
 import { optimizeImageUrl } from '../utils/mediaOptimizer';
+
+const UcpEliteNetworkSection = React.lazy(() =>
+  import('./UcpEliteNetworkSection').then((m) => ({ default: m.UcpEliteNetworkSection }))
+);
 
 export interface EventMarqueeMoment {
   id: string;
@@ -482,7 +485,9 @@ export const CampusLife: React.FC<CampusLifeProps> = ({ onOpenCampusLifePage }) 
     </section>
 
     {/* UCP ELITE STUDENT NETWORK — Volunteer Team Members Section */}
-    <UcpEliteNetworkSection />
+    <Suspense fallback={null}>
+      <UcpEliteNetworkSection />
+    </Suspense>
 
     {/* =======================================================================
         CAMPUS LIFE GRAND FINALE BANNER: Full-size Flagship Campus Panorama

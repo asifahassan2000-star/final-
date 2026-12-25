@@ -4,6 +4,7 @@ import { createServer as createViteServer } from 'vite';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import fs from 'fs';
+import zlib from 'zlib';
 import dotenv from 'dotenv';
 import { GoogleGenAI } from '@google/genai';
 import { searchUcpKnowledge, UCP_KNOWLEDGE_BASE } from './ucp-knowledge.js';
@@ -22,6 +23,81 @@ const isProd = process.env.NODE_ENV === 'production';
 
 app.use(express.json({ limit: '25mb' }));
 app.use(express.urlencoded({ extended: true, limit: '25mb' }));
+
+// Lightweight zero-dependency gzip compression for text/JS/CSS/JSON/SVG/XML responses
+const COMPRESSIBLE_RE = /^(text\/|application\/(javascript|json|xml|manifest\+json)|image\/svg\+xml)/i;
+app.use((req, res, next) => {
+  const acceptEncoding = req.headers['accept-encoding'];
+  if (!acceptEncoding || typeof acceptEncoding !== 'string' || !acceptEncoding.includes('gzip')) {
+    return next();
+  }
+  if (req.method === 'HEAD' || req.headers.range) {
+    return next();
+  }
+
+  let gzipStream: zlib.Gzip | null = null;
+  let bypass = false;
+  const origWrite = res.write.bind(res);
+  const origEnd = res.end.bind(res);
+
+  const shouldCompress = () => {
+    if (res.statusCode === 204 || res.statusCode === 304) return false;
+    if (res.getHeader('Content-Encoding')) return false;
+    const ct = res.getHeader('Content-Type');
+    if (!ct || typeof ct !== 'string') return false;
+    return COMPRESSIBLE_RE.test(ct);
+  };
+
+  const ensureStream = () => {
+    if (bypass) return false;
+    if (gzipStream) return true;
+    if (!shouldCompress()) {
+      bypass = true;
+      return false;
+    }
+    res.removeHeader('Content-Length');
+    res.setHeader('Content-Encoding', 'gzip');
+    res.setHeader('Vary', 'Accept-Encoding');
+    gzipStream = zlib.createGzip({ level: 6 });
+    gzipStream.on('data', (chunk) => origWrite(chunk));
+    gzipStream.on('end', () => origEnd());
+    res.once('close', () => {
+      if (gzipStream && !res.writableEnded) {
+        gzipStream.destroy();
+      }
+    });
+    return true;
+  };
+
+  res.write = ((chunk: any, encoding?: any, callback?: any) => {
+    if (ensureStream() && gzipStream) {
+      return gzipStream.write(chunk, encoding, callback);
+    }
+    return origWrite(chunk, encoding, callback);
+  }) as typeof res.write;
+
+  res.end = ((chunk?: any, encoding?: any, callback?: any) => {
+    if (typeof chunk === 'function') {
+      callback = chunk;
+      chunk = undefined;
+      encoding = undefined;
+    } else if (typeof encoding === 'function') {
+      callback = encoding;
+      encoding = undefined;
+    }
+    if (ensureStream() && gzipStream) {
+      if (chunk !== undefined) {
+        gzipStream.end(chunk, encoding, callback);
+      } else {
+        gzipStream.end(callback);
+      }
+      return res;
+    }
+    return origEnd(chunk, encoding, callback);
+  }) as typeof res.end;
+
+  next();
+});
 
 // CORS & Security headers (allowing cross-origin API calls from live sites, CSP protection, and iframe embedding in AI Studio)
 app.use((req, res, next) => {

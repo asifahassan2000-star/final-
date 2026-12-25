@@ -313,23 +313,51 @@ export default function App() {
   const [preselectedProgramName, setPreselectedProgramName] = useState<string>('');
   const [mountChat, setMountChat] = useState(false);
 
-  // Idle preloader: Delay warming subpage bundles until after initial render is fully idle
+  // Idle preloader: Only warm subpages in background on fast non-touch desktop connections
   useEffect(() => {
     (window as any).__preloadSubpages = preloadSubpages;
+    const nav = navigator as any;
+    const connection = nav?.connection;
+    const isSlowOrSaveData =
+      Boolean(connection?.saveData) ||
+      ['slow-2g', '2g', '3g'].includes(connection?.effectiveType);
+    const isTouchOrSmall =
+      'ontouchstart' in window || navigator.maxTouchPoints > 0 || window.innerWidth < 1024;
+    if (isTouchOrSmall || isSlowOrSaveData) {
+      return;
+    }
     const timer = setTimeout(() => {
       if ('requestIdleCallback' in window) {
-        (window as any).requestIdleCallback(preloadSubpages);
+        (window as any).requestIdleCallback(preloadSubpages, { timeout: 2000 });
       } else {
         preloadSubpages();
       }
-    }, 3000);
+    }, 3500);
     return () => clearTimeout(timer);
   }, []);
 
-  // Defer chatbot mount to keep critical first paint completely free
+  // Defer chatbot mount until first interaction or idle delay so first paint is completely unblocked
   useEffect(() => {
-    const timer = setTimeout(() => setMountChat(true), 2500);
-    return () => clearTimeout(timer);
+    const isTouchOrSmall =
+      'ontouchstart' in window || navigator.maxTouchPoints > 0 || window.innerWidth < 1024;
+    let mounted = false;
+    const triggerMount = () => {
+      if (mounted) return;
+      mounted = true;
+      setMountChat(true);
+      cleanup();
+    };
+    const cleanup = () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('scroll', triggerMount);
+      window.removeEventListener('pointerdown', triggerMount);
+      window.removeEventListener('touchstart', triggerMount);
+    };
+    const timer = window.setTimeout(triggerMount, isTouchOrSmall ? 4500 : 2500);
+    window.addEventListener('scroll', triggerMount, { passive: true, once: true });
+    window.addEventListener('pointerdown', triggerMount, { passive: true, once: true });
+    window.addEventListener('touchstart', triggerMount, { passive: true, once: true });
+    return cleanup;
   }, []);
 
   // Lenis ref to programmatically control smooth scrolling during route transitions

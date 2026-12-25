@@ -1,14 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { 
   X, ShieldCheck, Award, GraduationCap, CheckCircle2, 
   ArrowUpRight
 } from 'lucide-react';
 import { optimizeImageUrl } from '../utils/mediaOptimizer';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface WelcomeUcpSectionProps {
   onOpenLegacyPage?: () => void;
@@ -193,41 +189,54 @@ export const WelcomeUcpSection: React.FC<WelcomeUcpSectionProps> = ({
     };
   }, [isChairmanProfileOpen, isSohailProfileOpen]);
 
-  // Subtle GSAP scroll parallax for blueprint watermarks behind portraits
+  // Subtle GSAP scroll parallax for blueprint watermarks behind portraits (desktop/tablet only, lazy-loaded)
   useEffect(() => {
     const root = rootRef.current;
     const section = sectionRef.current;
     if (!root || !section) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    const isDesktopOrTablet = window.matchMedia('(min-width: 768px)').matches;
+    if (prefersReducedMotion || !isDesktopOrTablet) return;
 
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      mm.add('(min-width: 768px)', () => {
-        [mianBlueprintRef.current, sohailBlueprintRef.current].forEach((bp) => {
-          if (!bp) return;
-          gsap.fromTo(
-            bp,
-            { y: -12, scale: 0.98 },
-            {
-              y: 18,
-              scale: 1.02,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: section,
-                start: 'top 85%',
-                end: 'bottom 15%',
-                scrub: 1.6,
-                invalidateOnRefresh: true,
-              },
-            }
-          );
-        });
-      });
-    }, root);
+    let cancelled = false;
+    let ctx: { revert: () => void } | null = null;
 
-    return () => ctx.revert();
+    const timer = window.setTimeout(() => {
+      Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(
+        ([{ default: gsap }, { ScrollTrigger }]) => {
+          if (cancelled || !rootRef.current || !sectionRef.current) return;
+          gsap.registerPlugin(ScrollTrigger);
+          ctx = gsap.context(() => {
+            [mianBlueprintRef.current, sohailBlueprintRef.current].forEach((bp) => {
+              if (!bp) return;
+              gsap.fromTo(
+                bp,
+                { y: -12, scale: 0.98 },
+                {
+                  y: 18,
+                  scale: 1.02,
+                  ease: 'none',
+                  scrollTrigger: {
+                    trigger: section,
+                    start: 'top 85%',
+                    end: 'bottom 15%',
+                    scrub: 1.6,
+                    invalidateOnRefresh: true,
+                  },
+                }
+              );
+            });
+          }, root);
+        }
+      );
+    }, 600);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      ctx?.revert();
+    };
   }, []);
 
   return (

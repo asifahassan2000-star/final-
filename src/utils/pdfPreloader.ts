@@ -1,14 +1,25 @@
-import * as pdfjsLib from 'pdfjs-dist';
-import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
+import type { PDFDocumentProxy } from 'pdfjs-dist';
 
 interface CachedPdfEntry {
-  doc: pdfjsLib.PDFDocumentProxy;
+  doc: PDFDocumentProxy;
   page1DataUrl?: string;
 }
 
 const pdfEntryCache = new Map<string, Promise<CachedPdfEntry | null>>();
+let pdfjsPromise: Promise<typeof import('pdfjs-dist')> | null = null;
+
+async function getPdfjs() {
+  if (!pdfjsPromise) {
+    pdfjsPromise = Promise.all([
+      import('pdfjs-dist'),
+      import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
+    ]).then(([pdfjsLib, workerModule]) => {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = workerModule.default;
+      return pdfjsLib;
+    });
+  }
+  return pdfjsPromise;
+}
 
 function getCacheKey(primaryUrl: string, fallbackUrl?: string): string {
   return `${primaryUrl}||${fallbackUrl || ''}`;
@@ -29,7 +40,7 @@ async function fetchPdfBuffer(urls: string[]): Promise<ArrayBuffer | null> {
 }
 
 async function renderPageToDataUrl(
-  doc: pdfjsLib.PDFDocumentProxy,
+  doc: PDFDocumentProxy,
   pageNum: number,
   scale = 1.25
 ): Promise<string | undefined> {
@@ -53,8 +64,8 @@ async function renderPageToDataUrl(
 }
 
 /**
- * Fetches, parses, and pre-renders Page 1 of a PDF into memory so that clicking
- * "Preview PDF" opens immediately with zero loading lag.
+ * Lazily loads pdfjs-dist and caches Page 1 in memory so clicking "Preview PDF"
+ * stays fast without bloating the initial page load on mobile or desktop.
  */
 export function preloadPdfDocument(
   primaryUrl: string,
@@ -66,7 +77,10 @@ export function preloadPdfDocument(
 
   const promise = (async (): Promise<CachedPdfEntry | null> => {
     const urls = [primaryUrl, fallbackUrl].filter((u): u is string => Boolean(u));
-    const buffer = await fetchPdfBuffer(urls);
+    const [pdfjsLib, buffer] = await Promise.all([
+      getPdfjs(),
+      fetchPdfBuffer(urls),
+    ]);
     if (!buffer) {
       pdfEntryCache.delete(key);
       return null;

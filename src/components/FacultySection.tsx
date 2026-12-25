@@ -1,10 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { FacultyProfileModal } from './FacultyProfileModal';
 import { FacultyStickyGallery } from './FacultyStickyGallery';
 import { ALL_FACULTY_MEMBERS, ADMINISTRATION_MEMBERS, FacultyMemberData } from '../data/facultyData';
 import { optimizeImageUrl } from '../utils/mediaOptimizer';
+
+const FacultyProfileModal = React.lazy(() =>
+  import('./FacultyProfileModal').then((m) => ({ default: m.FacultyProfileModal }))
+);
 
 export type FacultyMember = FacultyMemberData;
 export const FACULTY_MEMBERS = ALL_FACULTY_MEMBERS;
@@ -299,12 +302,16 @@ export const FacultySection: React.FC<FacultySectionProps> = ({
         <FacultyStickyGallery />
       </div>
 
-      {/* Full Faculty Profile Dossier Modal */}
-      <FacultyProfileModal
-        faculty={selectedFaculty}
-        isOpen={!!selectedFaculty}
-        onClose={() => setSelectedFaculty(null)}
-      />
+      {/* Full Faculty Profile Dossier Modal (loaded on demand) */}
+      {selectedFaculty && (
+        <Suspense fallback={null}>
+          <FacultyProfileModal
+            faculty={selectedFaculty}
+            isOpen={!!selectedFaculty}
+            onClose={() => setSelectedFaculty(null)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 };
