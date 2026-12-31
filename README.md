@@ -10,7 +10,8 @@
 
 > **Official web portal and digital academic ecosystem for the University of Central Punjab (UCP) Bahawalpur Campus** — Constituent College of UCP Lahore, chartered under the Punjab Group of Colleges (PGC). Engineered to deliver an Ivy League–grade editorial digital presence with zero compromise on performance, security, and search engine discoverability.
 
-🌐 **Live URL:** [https://ucp-bahawalpur-campus.vercel.app](https://ucp-bahawalpur-campus.vercel.app)  
+🌐 **Live URL: ucpbwp.pk
+
 📍 **Campus Location:** Constituent College, UCP Campus, Airport Road, Bahawalpur, Punjab, Pakistan  
 📞 **Admissions Helpline:** 062-2202030 / 062-2202050 | Toll-Free: 0800-00827  
 
